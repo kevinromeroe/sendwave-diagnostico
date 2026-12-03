@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SendWave · Dashboard de Redes Sociales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#3C0F19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --brand: #3C0F19;
+    --accent: #FFEC00;
+    --ink: #111111;
+    --ink-soft: #444444;
+    --muted: #808080;
+    --line: #ECE6DA;
+    --bg: #ffffff;
+    --bg-soft: #FAF6EC;
+    --bg-soft-2: #FDFBF5;
+    --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --font-body: 'Inter', -apple-system, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; max-width: 100vw; overflow-x: clip; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg); color: var(--ink);
+    line-height: 1.55; font-size: 15px; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; }
+  .chart-wrap, .chart-card { min-width: 0; max-width: 100%; }
+
+  /* Info icon + tooltip */
+  .info-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; border-radius: 50%; background: var(--line);
+    color: var(--ink-soft); font-size: 10px; font-weight: 700; font-style: normal;
+    cursor: help; margin-left: 6px; user-select: none; vertical-align: middle;
+    font-family: -apple-system, sans-serif; transition: background .15s, color .15s;
+  }
+  .info-icon:hover, .info-icon.active { background: var(--brand); color: #fff; }
+  .global-tooltip {
+    position: fixed; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 6px;
+    font-size: 12px; line-height: 1.5; max-width: 280px; text-align: left; text-transform: none;
+    letter-spacing: normal; font-weight: 400; box-shadow: 0 6px 24px rgba(0,0,0,.22);
+    opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 1000; top: 0; left: 0;
+  }
+  .global-tooltip.visible { opacity: 1; }
+  .global-tooltip::after { content: ""; position: absolute; left: var(--arrow-x, 50%); transform: translateX(-50%); border: 6px solid transparent; }
+  .global-tooltip:not(.below)::after { top: 100%; border-top-color: var(--ink); }
+  .global-tooltip.below::after { bottom: 100%; border-bottom-color: var(--ink); }
+
+  /* Hamburger + drawer (solo mobile) */
+  .menu-toggle { display: none; background: transparent; border: 0; cursor: pointer; width: 40px; height: 40px;
+    padding: 8px; flex-direction: column; gap: 5px; justify-content: center; align-items: center; }
+  .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 1px; transition: transform .2s, opacity .2s; }
+  .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 99; }
+  .menu-backdrop.open { display: block; }
+  .menu-drawer { display: none; position: fixed; top: 0; right: 0; height: 100vh; width: 300px; max-width: 88vw;
+    background: var(--bg); z-index: 100; transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+    box-shadow: -4px 0 24px rgba(0,0,0,.12); flex-direction: column; overflow-y: auto; }
+  .menu-drawer.open { transform: translateX(0); }
+  .menu-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px;
+    border-bottom: 1px solid var(--line); font-family: var(--font-display); font-weight: 700; font-size: 15px;
+    text-transform: uppercase; letter-spacing: 1.2px; color: var(--brand); }
+  .menu-close { background: transparent; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: 0 8px; }
+  .menu-drawer button[data-tab] { background: transparent; border: 0; text-align: left; padding: 16px 24px; font-size: 15px;
+    color: var(--ink); cursor: pointer; font-family: inherit; border-bottom: 1px solid var(--line); display: block; width: 100%; }
+  .menu-drawer button[data-tab].active { color: var(--brand); font-weight: 700; border-left: 3px solid var(--brand); padding-left: 21px; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 56px;
+    border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 50; gap: 32px; }
+  .topbar .brand { display: flex; align-items: center; gap: 24px; flex: 1; min-width: 0; }
+  .wordmark { font-family: var(--font-display); font-weight: 800; font-size: 26px; color: var(--brand); letter-spacing: -.5px; white-space: nowrap; }
+  .topbar .title-block { display: flex; flex-direction: column; gap: 2px; }
+  .topbar .title-block .eyebrow { font-size: 10px; color: var(--brand); text-transform: uppercase; letter-spacing: 1.6px; font-weight: 700; }
+  .topbar .title-block .title { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .topbar .title-block .title em { color: var(--brand); font-style: normal; }
+  .topbar .divider { width: 1px; height: 36px; background: var(--line); }
+  .logo-dtl { height: 30px; display: block; }
+  .logo-agency { height: 34px; width: auto; display: block; flex: none; mix-blend-mode: multiply; }
+  .topbar .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .topbar .meta .period-selector, .topbar .meta .pdf-btn, .topbar .meta .lang-switch { height: 34px; margin: 0; box-sizing: border-box; }
+  .topbar .meta .lang-switch a { display: inline-flex; align-items: center; height: 100%; padding: 0 11px; }
+  @media screen { .print-only { display: none !important; } }
+  .aud-cities { columns: 2; column-gap: 40px; margin-top: 8px; }
+  .aud-city { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; break-inside: avoid; }
+  .aud-city strong { font-weight: 700; }
+  .topbar .title-block .title { white-space: nowrap; }
+  .topbar .meta strong { color: var(--brand); display: block; font-size: 13px; font-family: var(--font-display); font-weight: 700; }
+  .period-selector { display: inline-block; margin-left: 14px; padding: 6px 28px 6px 12px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--ink);
+    cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3e%3cpath fill='%231a1a1a' d='M0 0l5 6 5-6z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 10px center; }
+  .period-selector:hover, .period-selector:focus { border-color: var(--brand); outline: none; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 6px 12px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; font-family: inherit; font-size: 12px;
+    font-weight: 500; color: var(--ink); cursor: pointer; }
+  .pdf-btn:hover, .pdf-btn:focus { border-color: var(--brand); color: var(--brand); outline: none; }
+
+  /* Nav */
+  nav.tabs { display: flex; padding: 0 56px; border-bottom: 1px solid var(--line); background: var(--bg);
+    overflow-x: auto; position: sticky; top: 81px; z-index: 49; }
+  nav.tabs button { background: transparent; border: 0; color: var(--muted); cursor: pointer; padding: 14px 22px;
+    font-size: 13px; font-weight: 500; border-bottom: 3px solid transparent; white-space: nowrap; font-family: var(--font-body); }
+  nav.tabs button.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 700; }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
+  .tab { display: none; padding: 48px 0; }
+  .tab.active { display: block; }
+
+  /* Hero */
+  .resumen-corp { margin: 0 0 18px; padding: 22px 26px; background: var(--bg-soft-2); border: 1px solid var(--line); border-radius: 4px; }
+  .resumen-corp .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600; margin-bottom: 10px; }
+  .resumen-corp p { margin: 0; font-size: 15px; line-height: 1.7; }
+  .resumen-text { font-size: 15px; line-height: 1.7; }
+  .insights { margin: 0; padding-left: 22px; }
+  .insights li { margin: 0 0 10px; padding-left: 4px; }
+  .insights li:last-child { margin-bottom: 0; }
+  .insights li::marker { font-weight: 700; color: var(--acc, var(--brand)); }
+  .hero { padding: 56px 0 56px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 12px; color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .hero h1 { font-size: 52px; line-height: 1.05; margin: 0 0 24px; max-width: 900px; letter-spacing: -1px; }
+  .hero h1 em { color: var(--brand); font-style: normal; }
+  .hero .lead { font-size: 19px; color: var(--ink-soft); max-width: 760px; margin: 0 0 40px; line-height: 1.5; }
+
+  /* KPI grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .kpi { padding: 26px 22px; border-right: 1px solid var(--line); }
+  .kpi:last-child { border-right: 0; }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 12px; }
+  .kpi .value { font-family: var(--font-display); font-size: 34px; font-weight: 800; line-height: 1; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .kpi.accent { background: var(--brand); color: #fff; }
+  .kpi.accent .label, .kpi.accent .sub { color: rgba(255,255,255,.75); }
+  .kpi.accent .value { color: #fff; }
+
+  /* Section heads */
+  .section-head { margin: 64px 0 28px; }
+  .section-head .num { font-family: var(--font-display); font-weight: 300; font-size: 14px; color: var(--brand); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .section-head h2 { font-size: 34px; margin: 0 0 12px; letter-spacing: -.5px; }
+  .section-head .desc { color: var(--ink-soft); font-size: 16px; max-width: 760px; }
+
+  /* Ranking */
+  .ranking { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 16px; margin: 24px 0; }
+  .net-card { padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); position: relative; }
+  .net-card .rank { position: absolute; top: 16px; right: 20px; font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--line); line-height: 1; }
+  .net-card .net-name { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  .net-card .stat { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1; margin: 8px 0; }
+  .net-card .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .net-card .row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .net-card .row .k { color: var(--muted); }
+  .net-card .row .v { font-weight: 600; }
+
+  /* Charts */
+  .chart-grid { display: grid; gap: 20px; }
+  .chart-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .chart-card { padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+  .chart-card h3 { margin: 0 0 16px; font-size: 13px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-body); font-weight: 600; }
+  .chart-wrap { position: relative; height: 280px; }
+  .learn { margin-top: 16px; padding: 14px 18px; background: var(--bg-soft-2); border-left: 3px solid var(--brand); border-radius: 0 4px 4px 0; font-size: 13px; line-height: 1.55; }
+  .learn p { margin: 0; }
+  .learn:empty { display: none; }
+  .note { margin-top: 20px; padding: 12px 16px; background: var(--bg-soft-2); border: 1px solid var(--line); border-radius: 4px; font-size: 11.5px; color: #6a6a6a; line-height: 1.55; }
+  .note strong { color: var(--ink-soft); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table th { text-align: left; padding: 12px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); }
+  table td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table tr:hover td { background: var(--bg-soft-2); }
+  table a { color: var(--brand); text-decoration: none; font-weight: 500; }
+  table a:hover { text-decoration: underline; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: var(--line); color: var(--ink-soft); white-space: nowrap; }
+  .tag-pill { display: inline-block; padding: 2px 8px; margin: 1px 4px 1px 0; border-radius: 12px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+  .post-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; background: var(--bg-soft); display: block; }
+  .post-thumb-placeholder { width: 110px; height: 110px; border-radius: 8px; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 28px; border: 1px solid var(--line); }
+  .caption { min-width: 220px; max-width: 420px; }
+
+  .platform-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; padding-left: 14px; border-left: 6px solid var(--brand); }
+  .platform-header h2 { margin: 0; font-size: 30px; }
+  .platform-header .meta { color: var(--muted); font-size: 14px; }
+  .platform-header .meta a { color: inherit; }
+
+  /* Heatmaps */
+  .hm-grid { display: grid; grid-template-columns: 40px repeat(24, 1fr); gap: 1px; background: var(--line); padding: 1px; border-radius: 4px; }
+  .hm-cell { background: #fff; padding: 4px 0; text-align: center; font-size: 9px; min-height: 22px; display: flex; align-items: center; justify-content: center; }
+  .hm-corner { background: transparent; }
+  .hm-h { color: var(--muted); font-weight: 600; font-size: 8px; }
+  .hm-d { color: var(--ink-soft); font-weight: 700; font-size: 10px; background: var(--bg-soft-2); }
+  .hm-v { font-size: 8px; font-weight: 600; }
+
+  /* Hashtags */
+  .hashtags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hashtags .ht { padding: 6px 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 13px; }
+  .hashtags .ht strong { color: var(--brand); margin-left: 6px; }
+
+  /* Hallazgos */
+  .finding { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .finding:last-child { border-bottom: 0; }
+  .finding .num { font-family: var(--font-display); font-size: 44px; font-weight: 300; color: var(--brand); line-height: 1; min-width: 60px; }
+  .finding h4 { margin: 0 0 8px; font-size: 18px; }
+  .finding p { margin: 0 0 6px; color: var(--ink-soft); font-size: 15px; }
+  .finding .action { margin-top: 10px; padding: 10px 14px; background: var(--bg-soft-2); border-radius: 4px; font-size: 14px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin: 8px 6px 0 0; background: var(--line); color: var(--ink-soft); }
+  .badge.alta { background: var(--brand); color: #fff; }
+  .badge.media { background: var(--accent); color: var(--ink); }
+  .reco { display: grid; grid-template-columns: 60px 1fr; gap: 24px; padding: 24px; background: var(--bg-soft); border-radius: 6px; margin: 16px 0; border-left: 4px solid var(--brand); }
+  .reco .num { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--brand); }
+  .reco h4 { margin: 0 0 8px; font-size: 18px; }
+  .reco p { margin: 0; color: var(--ink-soft); }
+  .reco .tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .reco .tag { padding: 4px 10px; background: #fff; border: 1px solid var(--line); border-radius: 20px; font-size: 11px; color: var(--ink-soft); }
+
+  /* Footer */
+  footer { margin-top: 80px; padding: 36px 56px; border-top: 1px solid var(--line); background: var(--bg-soft); }
+  footer .footer-grid { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  footer .powered { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+  footer details { margin-top: 4px; font-size: 11px; color: var(--muted); }
+  footer summary { cursor: pointer; color: var(--ink-soft); }
+  footer .logo-dtl { height: 26px; }
+
+
+  /* Selector de cuenta */
+  .account-bar { display: flex; align-items: center; gap: 14px; padding: 12px 56px; background: var(--bg-soft-2);
+    border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .account-bar .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 700; }
+  .acc-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .acc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--line);
+    border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .acc-btn .h { color: var(--muted); font-size: 12px; font-weight: 400; }
+  .acc-btn .dot { margin-right: 0; }
+  .acc-btn:hover { border-color: var(--c); }
+  .acc-btn.active { border-color: var(--c); background: var(--c); color: #fff; }
+  .acc-btn.active .h { color: rgba(255,255,255,.8); }
+  .menu-drawer a.drawer-acc { display: flex; align-items: center; padding: 14px 24px; font-size: 14px; color: var(--ink);
+    text-decoration: none; border-bottom: 1px solid var(--line); background: var(--bg-soft-2); }
+  .menu-drawer a.drawer-acc.active { font-weight: 700; }
+  .delta { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 700;
+    font-family: var(--font-body); vertical-align: middle; }
+  .delta-abs { font-weight: 600; margin-left: 4px; }
+  .kpi.accent { background: var(--acc, var(--brand)); }
+  .hero h1 em { color: var(--acc, var(--brand)); }
+
+
+
+  /* Tendencia mensual */
+  .trend-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .trend-card { border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 10px; background: var(--bg); }
+  .trend-card .t-label { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .trend-card .t-val { font-family: var(--font-display); font-size: 26px; margin-top: 6px; }
+  .trend-card .t-delta { font-size: 12px; font-weight: 600; min-height: 18px; }
+  .trend-card .t-delta.up { color: #2f7d32; } .trend-card .t-delta.down { color: #c33; }
+  .trend-card .t-delta span { color: var(--muted); font-weight: 400; }
+  .trend-card .t-chart { position: relative; height: 90px; margin-top: 8px; }
+  .trend-card .t-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .perf-points { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; }
+  @media (max-width: 1000px) { .trend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .trend-grid { grid-template-columns: 1fr; } }
+  @media print { .trend-card .t-chart { height: 70px; } .trend-grid { break-inside: avoid; } }
+
+
+  /* Selector de idioma */
+  .lang-switch { display: inline-flex; margin-left: 8px; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; vertical-align: middle; }
+  .lang-switch a { padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none; background: #fff; }
+  .lang-switch a + a { border-left: 1px solid var(--ink); }
+  .lang-switch a.active { background: var(--ink); color: #fff; }
+  .lang-switch a:not(.active):hover { background: var(--accent); }
+
+  /* ===== Look & feel SendWave ===== */
+  h1, h2, .wordmark, .kpi .value, .finding .num, .reco .num, .net-card .stat {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: .2px; }
+  h1, h2, .wordmark { text-transform: uppercase; }
+  h3, h4 { font-family: var(--font-body); font-weight: 700; }
+  .hero h1 { letter-spacing: 0; line-height: 1.02; }
+  .wordmark { font-size: 30px; color: var(--brand); letter-spacing: .5px; }
+  .topbar .title-block .title { font-family: var(--font-body); font-weight: 800; font-size: 20px; }
+  .topbar .title-block .title em, .hero h1 em { color: var(--acc); }
+  .topbar .title-block .eyebrow, .eyebrow, .section-head .num { color: var(--ink-soft); }
+  .topbar .meta strong { font-family: var(--font-body); font-weight: 800; }
+  .section-head .num { font-family: var(--font-body); font-weight: 700; font-size: 12px; }
+  .account-bar { background: var(--accent); border-bottom: 0; }
+  .account-bar .lbl { color: var(--ink); }
+  .acc-btn { border-color: transparent; }
+  .acc-btn.active { box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  nav.tabs button.active { color: var(--ink); border-bottom-color: var(--ink); }
+  .learn { border-left-color: var(--acc); }
+  .kpi .label { color: var(--ink-soft); }
+  .pdf-btn { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+  .pdf-btn:hover, .pdf-btn:focus { border-color: var(--ink); color: var(--ink); }
+  .badge.media { background: var(--accent); color: var(--ink); }
+  footer { background: var(--bg-soft); }
+
+  @media (max-width: 1000px) {
+    .kpi-grid, .kpi-grid.cols-5, .chart-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 38px; }
+    main, .topbar, nav.tabs, footer, .account-bar { padding-left: 24px; padding-right: 24px; }
+  }
+  @media (max-width: 720px) {
+    .menu-toggle { display: flex; position: absolute; top: 14px; right: 16px; }
+    .menu-drawer { display: flex; }
+    nav.tabs { display: none; }
+    .account-bar { padding: 10px 16px; }
+    .acc-btn .h { display: none; }
+    .topbar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 56px 14px 16px; position: relative; }
+    .topbar .brand { gap: 12px; flex-wrap: wrap; }
+    .topbar .divider { display: none; }
+    .topbar .title-block .title { font-size: 18px; }
+    .topbar .meta { flex-wrap: wrap; white-space: normal; }
+    main { padding: 0 16px; }
+    .tab { padding: 24px 0; }
+    .hero { padding: 32px 0; }
+    .hero h1 { font-size: 26px; }
+    .hero .lead { font-size: 15px; margin-bottom: 24px; }
+    .section-head { margin: 36px 0 20px; }
+    .section-head h2 { font-size: 22px; }
+    .kpi-grid, .kpi-grid.cols-5, .ranking, .chart-grid.cols-2 { grid-template-columns: 1fr; }
+    .aud-cities { columns: 1; }
+    .kpi { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+    .kpi .value { font-size: 28px; }
+    .chart-card { padding: 16px; }
+    .chart-wrap { height: 240px; }
+    .tab table { display: block; overflow-x: auto; white-space: nowrap; }
+    .caption { white-space: normal; min-width: 220px; }
+    .post-thumb, .post-thumb-placeholder { width: 80px; height: 80px; }
+    .finding { gap: 14px; }
+    .finding .num { font-size: 30px; min-width: 36px; }
+    .reco { grid-template-columns: 40px 1fr; gap: 14px; padding: 18px; }
+    .platform-header h2 { font-size: 22px; }
+    footer { padding: 24px 16px; }
+  }
+
+  /* ===== Impresión / PDF (A4 horizontal; lo usa scripts/render_pdf.py) ===== */
+  @media print {
+    @page { size: A4 landscape; margin: .8cm; }
+    html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10.5px !important; }
+    .menu-toggle, .menu-drawer, .menu-backdrop, .period-selector, .pdf-btn, .lang-switch, nav.tabs, .account-bar, .info-icon, .global-tooltip { display: none !important; }
+    .topbar { position: static; padding: 6px 0 10px !important; border-bottom: 2px solid var(--brand) !important; }
+    .print-only { display: inline !important; }
+    .topbar .meta { flex-direction: column; align-items: flex-end; gap: 2px; }
+    section.tab { display: block !important; break-before: page; padding-top: 4px !important; }
+    section.tab:first-of-type { break-before: avoid; }
+    .tab[hidden] { display: none !important; }
+    .resumen-corp { margin: 0 0 8px !important; padding: 14px 18px !important; }
+    .hero { padding: 4px 0 8px !important; }
+    .hero h1 { font-size: 20px !important; margin: 4px 0 6px !important; }
+    .hero .lead { font-size: 11px !important; margin: 0 0 6px !important; }
+    .section-head { margin: 0 0 8px !important; break-after: avoid; }
+    .section-head h2 { font-size: 15px !important; margin: 2px 0 !important; }
+    .section-head .desc { font-size: 10px !important; }
+    h1, h2, h3 { break-after: avoid; }
+    .platform-header { background: #F4F5F7 !important; padding: 10px 14px !important; margin: 0 0 10px !important; border-radius: 4px; }
+    .platform-header h2 { font-size: 20px !important; }
+    .kpi-grid, .ranking, .chart-card, table, .net-card, .finding, .reco { break-inside: avoid; }
+    .kpi { padding: 12px 14px !important; }
+    .kpi .value { font-size: 22px !important; }
+    .chart-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-top: 12px !important; }
+    .chart-card { margin: 0 0 8px !important; padding: 10px !important; }
+    .chart-wrap { height: 165px !important; }
+    canvas { max-width: 100% !important; max-height: 165px !important; }
+    table { font-size: 9px !important; }
+    table th, table td { padding: 4px 6px !important; }
+    .post-thumb, .post-thumb-placeholder { width: 54px !important; height: 54px !important; }
+    .hm-cell { font-size: 7px !important; min-height: 15px !important; }
+    footer { display: none !important; }  /* evita una última página solo con el pie */
+  }
+  .cr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+  .cr-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; background: #fff; }
+  .cr-card h4 { margin: 0 0 6px; font-size: 15px; }
+  .cr-card .cr-nums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+  .cr-card .cr-nums strong { color: var(--ink); }
+  .cr-card .cr-vs { margin-top: 10px; font-size: 13px; }
+  .cr-card blockquote { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--line); font-size: 12.5px; color: #444; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="wordmark" id="wordmark"></span>
+    <div class="divider"></div>
+    <img class="logo-agency" src="/assets/logo-felipe-agency.png" alt="Felipe Agency">
+    <div class="divider"></div>
+    <div class="title-block">
+      <span class="title"><span data-en="Social Media Dashboard">Dashboard de Redes Sociales</span><span class="print-only"> · <em id="title-account"></em></span></span>
+    </div>
+  </div>
+  <div class="meta">
+    <strong id="meta-period" class="print-only"></strong>
+    <select id="period-selector" class="period-selector" aria-label="Período / Period"
+            onchange="if(this.value)window.location.href=this.value"></select>
+    <button class="pdf-btn" type="button" id="pdf-btn" aria-label="PDF">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6l4 4v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm6 1.5V5h2.5L11 2.5zM6 10h4v1H6v-1zm0-2h4v1H6V8z"/></svg>
+      <span>PDF</span>
+    </button>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <a id="lang-es" href="#" hreflang="es">ES</a><a id="lang-en" href="#" hreflang="en">EN</a>
+    </div>
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Menú / Menu"><span></span><span></span><span></span></button>
+</div>
+
+<!-- Selector de cuenta: cada cuenta es un reporte independiente -->
+<div class="account-bar" role="tablist">
+  <span class="lbl" data-en="Account">Cuenta</span>
+  <div id="account-buttons" class="acc-buttons"></div>
+</div>
+
+<div class="menu-backdrop" id="menu-backdrop"></div>
+<aside class="menu-drawer" id="menu-drawer">
+  <div class="menu-drawer-head"><span data-en="Sections">Secciones</span><button class="menu-close" id="menu-close" aria-label="×">×</button></div>
+</aside>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main id="main">
+
+<!-- ============ RESUMEN ============ -->
+<section class="tab active" id="tab-resumen">
+  <div class="resumen-corp">
+    <div class="lbl" data-en="Executive summary">Resumen ejecutivo</div>
+    <div id="resumen-text" class="resumen-text"></div>
+  </div>
+  <div class="hero">
+    <div class="eyebrow" id="hero-eyebrow"></div>
+    <h1 id="hero-h1"></h1>
+    <p class="lead" id="hero-lead"></p>
+    <div class="kpi-grid cols-5" id="kpi-main"></div>
+    <div class="note" id="parcial-note" hidden></div>
+  </div>
+
+  <div class="section-head">
+    <div class="num" data-en="Trend">Tendencia</div>
+    <h2 data-en="How the metrics evolve month by month">Cómo evolucionan los indicadores mes a mes</h2>
+    <div class="desc" id="trend-desc"></div>
+  </div>
+  <div class="trend-grid" id="trend-grid"></div>
+  <div class="learn" id="l-trend"></div>
+  <div class="note" data-en="<strong>About these metrics</strong> · KPIs and charts are calculated on <strong>regular posts</strong> only. Outliers (engagement far above the rest: more than the third quartile + 3 times the interquartile range, usually paid media or an isolated viral) are excluded so they don't distort trends, and are listed separately under Posts. Engagement = likes + comments. Engagement rate = average engagement per post ÷ followers."><strong>Sobre estas métricas</strong> · Los KPIs y las gráficas se calculan solo sobre las <strong>publicaciones típicas</strong>. Se excluyen las atípicas (engagement muy por encima del resto: más que el tercer cuartil + 3 veces el rango intercuartílico; suele ser pauta o un viral aislado) para que no distorsionen las tendencias; se listan aparte en Publicaciones. Engagement = likes + comentarios. Tasa de engagement = engagement promedio por publicación ÷ seguidores.</div>
+</section>
+
+<!-- ============ DESEMPEÑO ============ -->
+<section class="tab" id="tab-desempeno">
+  <div class="section-head">
+    <div class="num" data-en="Performance">Desempeño</div>
+    <h2 data-en="Cadence, formats and posting times">Ritmo, formatos y momentos de publicación</h2>
+    <div class="desc" data-en="When and how the account posts, and which combinations drive the most interaction. Times in Bogotá time zone.">Cuándo y cómo publica la cuenta, y qué combinaciones obtienen más interacción. Horas en zona Bogotá.</div>
+  </div>
+  <div class="resumen-corp" id="perf-resumen-box" hidden>
+    <div class="lbl" data-en="Performance summary">Resumen ejecutivo de desempeño</div>
+    <ul class="perf-points" id="perf-resumen"></ul>
+  </div>
+  <div class="chart-grid cols-2" id="perf-grid">
+    <div class="chart-card"><h3><span data-en="Weekly posting volume">Volumen semanal de publicación</span><i class="info-icon" data-tip="Cantidad de publicaciones por semana: el ritmo del calendario editorial." data-tip-en="Number of posts per week: the pace of the editorial calendar.">i</i></h3><div class="chart-wrap"><canvas id="c-week"></canvas></div><div class="learn" id="l-week"></div></div>
+    <div class="chart-card"><h3><span data-en="Average engagement by format">Engagement promedio por formato</span><i class="info-icon" data-tip="Promedio de likes + comentarios por formato (foto, carrusel, reel)." data-tip-en="Average likes + comments per format (photo, carousel, reel).">i</i></h3><div class="chart-wrap"><canvas id="c-type"></canvas></div><div class="learn" id="l-type"></div></div>
+    <div class="chart-card"><h3><span data-en="Best day of the week">Mejor día de la semana</span><i class="info-icon" data-tip="Engagement promedio de las publicaciones hechas cada día de la semana." data-tip-en="Average engagement of posts published on each day of the week.">i</i></h3><div class="chart-wrap"><canvas id="c-dow"></canvas></div><div class="learn" id="l-dow"></div></div>
+    <div class="chart-card"><h3><span data-en="Posts and engagement by hour">Publicaciones y engagement por hora</span><i class="info-icon" data-tip="Barras: publicaciones por hora del día. Línea: engagement promedio por hora." data-tip-en="Bars: posts per hour of the day. Line: average engagement per hour.">i</i></h3><div class="chart-wrap"><canvas id="c-hour"></canvas></div><div class="learn" id="l-hour"></div></div>
+  </div>
+  <div class="chart-card" style="margin-top:20px"><h3><span data-en="Day × hour heatmap — average engagement">Heatmap día × hora — engagement promedio</span><i class="info-icon" data-tip="Engagement promedio por día y hora de publicación. Más intenso = mejor desempeño." data-tip-en="Average engagement by day and hour of posting. Darker = better performance.">i</i></h3><div id="h-heatmap" style="overflow-x:auto"></div><div class="learn" id="l-heatmap"></div></div>
+</section>
+
+<!-- ============ PUBLICACIONES ============ -->
+<section class="tab" id="tab-publicaciones">
+  <div class="section-head">
+    <div class="num" data-en="Posts">Publicaciones</div>
+    <h2 data-en="The posts that connected the most and the least">Las piezas que más y menos conectaron</h2>
+    <div class="desc" data-en="The 5 outliers with the most interactions, followed by the 5 regular posts with the highest and the lowest engagement.">Las 5 atípicas con más interacciones y, después, las 5 publicaciones típicas con mejor y con menor engagement.</div>
+  </div>
+  <div class="resumen-corp" id="pub-puntos-box" hidden>
+    <div class="lbl" data-en="Key points">Puntos clave</div>
+    <ul class="perf-points" id="pub-puntos"></ul>
+  </div>
+  <h3 id="h-atipicos" style="font-size:16px" data-en="Top 5 outlier posts" hidden>Top 5 publicaciones atípicas</h3>
+  <p class="note" id="atip-note" hidden></p>
+  <div class="chart-card" id="card-atipicos" style="padding:0" hidden><table id="t-atipicos"></table></div>
+  <h3 style="margin-top:28px;font-size:16px" data-en="Top 5 posts by engagement (excluding outliers)">Top 5 publicaciones con mejor engagement (sin atípicas)</h3>
+  <div class="chart-card" style="padding:0"><table id="t-top"></table><div class="learn" id="l-top" style="margin:0;border-radius:0 0 6px 6px"></div></div>
+  <h3 id="h-worst" style="margin-top:28px;font-size:16px" data-en="Bottom 5 posts by engagement">Top 5 publicaciones con menor engagement</h3>
+  <div class="chart-card" id="card-worst" style="padding:0"><table id="t-worst"></table></div>
+  <h2 style="margin-top:48px" data-en="Most used hashtags">Hashtags más usados</h2>
+  <div class="hashtags" id="hashtags"></div>
+</section>
+
+<!-- ============ CATEGORÍAS ============ -->
+<section class="tab" id="tab-creadores">
+  <div class="section-head">
+    <div class="num" data-en="Creators">Creadores</div>
+    <h2 data-en="Content creators published with the account">Contenido que los creadores publicaron con la cuenta</h2>
+    <div class="desc" data-en="Posts from other accounts made in collaboration with the brand. They are reported separately: they do not count in the account KPIs, charts or outliers.">Publicaciones de otras cuentas hechas en colaboración con la marca. Se reportan aparte: no cuentan en los KPIs, gráficas ni atípicas de la cuenta.</div>
+  </div>
+  <div class="kpi-grid cols-5" id="cr-kpis"></div>
+  <p class="note" id="cr-note" hidden></p>
+  <h3 style="font-size:16px;margin-top:28px" data-en="Creator cards">Fichas por creador</h3>
+  <div class="cr-cards" id="cr-fichas"></div>
+  <h3 style="font-size:16px;margin-top:28px" data-en="All creator posts">Todas las piezas de creadores</h3>
+  <div class="chart-card" style="padding:0;margin-top:12px"><table id="t-creadores"></table></div>
+</section>
+
+<section class="tab" id="tab-categorias">
+  <div class="section-head">
+    <div class="num" data-en="Content categories">Categorías de contenido</div>
+    <h2 data-en="What type of content works on this account">Qué tipo de contenido funciona en esta cuenta</h2>
+    <div class="desc" data-en="Each post is classified into one of 12 editorial categories based on its text. Only regular posts are analyzed.">Cada publicación se clasifica en una de 12 categorías editoriales a partir de su texto. Se analizan solo las publicaciones típicas.</div>
+  </div>
+  <div class="resumen-corp" id="cat-puntos-box" hidden>
+    <div class="lbl" data-en="Key points">Puntos clave</div>
+    <ul class="perf-points" id="cat-puntos"></ul>
+  </div>
+  <div class="chart-grid cols-2">
+    <div class="chart-card"><h3><span data-en="Content mix">Mix de contenido</span><i class="info-icon" data-tip="Porcentaje de publicaciones de cada categoría." data-tip-en="Share of posts in each category.">i</i></h3><div class="chart-wrap" style="height:340px"><canvas id="c-cat-mix"></canvas></div><div class="learn" id="l-cat-mix"></div></div>
+    <div class="chart-card"><h3><span data-en="Performance by category">Desempeño por categoría</span><i class="info-icon" data-tip="Engagement promedio y mediana por categoría. Una mediana muy por debajo del promedio indica pocos éxitos muy grandes." data-tip-en="Average and median engagement by category. A median far below the average means a few very large hits.">i</i></h3><div class="chart-wrap" style="height:340px"><canvas id="c-cat-perf"></canvas></div><div class="learn" id="l-cat-perf"></div></div>
+  </div>
+  <div class="chart-card" style="margin-top:24px"><h3><span data-en="Category × format — average engagement">Categoría × formato — engagement promedio</span><i class="info-icon" data-tip="Engagement promedio por categoría y formato (foto, carrusel, reel)." data-tip-en="Average engagement by category and format (photo, carousel, reel).">i</i></h3><div id="h-cat-type" style="overflow-x:auto"></div><div class="learn" id="l-cat-type"></div></div>
+  <div class="chart-card" style="margin-top:24px"><h3><span data-en="Opportunities: underused categories that outperform">Oportunidades: categorías poco usadas que rinden más</span><i class="info-icon" data-tip="Categorías con menos del 10% del mix y engagement promedio por encima del promedio de la cuenta." data-tip-en="Categories under 10% of the mix with average engagement above the account average.">i</i></h3><div id="tbl-cat-gaps"></div></div>
+</section>
+
+<!-- ============ AUDIENCIA ============ -->
+<section class="tab" id="tab-audiencia">
+  <div class="section-head">
+    <div class="num" data-en="Audience">Audiencia</div>
+    <h2 data-en="Who follows the account and where they live">Quién sigue la cuenta y dónde vive</h2>
+    <div class="desc" id="aud-desc"></div>
+  </div>
+  <div class="resumen-corp" id="aud-puntos-box" hidden>
+    <div class="lbl" data-en="Key points">Puntos clave</div>
+    <ul class="perf-points" id="aud-puntos"></ul>
+  </div>
+  <div class="kpi-grid" id="aud-kpis"></div>
+  <div class="chart-grid cols-2" style="margin-top:24px">
+    <div class="chart-card"><h3><span data-en="Age and gender">Edad y género</span><i class="info-icon" data-tip="Porcentaje del total de seguidores en cada rango de edad, separado por género." data-tip-en="Share of total followers in each age bracket, split by gender.">i</i></h3><div class="chart-wrap" style="height:300px"><canvas id="c-aud-edad"></canvas></div><div class="learn" id="l-aud-edad"></div></div>
+    <div class="chart-card"><h3><span data-en="Top countries">Países principales</span><i class="info-icon" data-tip="Los 10 países con más seguidores. El color separa los países desde donde se envía dinero de los que lo reciben." data-tip-en="The 10 countries with the most followers. Color separates the countries money is sent from and those that receive it.">i</i></h3><div class="chart-wrap" style="height:300px"><canvas id="c-aud-pais"></canvas></div><div class="learn" id="l-aud-pais"></div></div>
+  </div>
+  <div class="chart-card" style="margin-top:24px"><h3 data-en="Top cities">Ciudades principales</h3><div class="aud-cities" id="aud-ciudades"></div></div>
+  <div class="note" id="aud-fuente"></div>
+</section>
+
+<!-- ============ HALLAZGOS ============ -->
+<section class="tab" id="tab-hallazgos">
+  <div class="section-head">
+    <div class="num" data-en="Findings and recommendations">Hallazgos y recomendaciones</div>
+    <h2 data-en="What the data says and what to do about it">Qué dicen los datos y qué hacer al respecto</h2>
+    <div class="desc" data-en="Analysis based on this account's actual metrics for the period; every figure comes from this dashboard.">Análisis a partir de las métricas reales de esta cuenta en el período; todas las cifras salen de este dashboard.</div>
+  </div>
+  <div class="resumen-corp" id="hz-resumen-box" hidden><div class="lbl" data-en="Synthesis">Síntesis</div><p id="hz-resumen"></p></div>
+  <div id="findings"></div>
+  <div class="section-head" id="recos-head"><div class="num" data-en="Action plan">Plan de acción</div><h2 data-en="Prioritized recommendations">Recomendaciones priorizadas</h2></div>
+  <div id="recos"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div style="flex:1; min-width:280px">
+      <div class="powered">© <span id="foot-year"></span> <strong>Datalítica Colombia S.A.S.</strong> · <span data-en="Confidential deliverable for">Entregable confidencial para</span> <strong id="foot-client"></strong> · <span data-en="Public data sources and the account's audience data">Datos de fuentes públicas y de audiencia de la cuenta</span></div>
+      <details><summary data-en="Legal notice and data processing">Aviso legal y tratamiento de datos</summary>
+        <p data-en="Confidential report: unauthorized access or distribution is prohibited. Data processed in accordance with Colombian Law 1581 of 2012. Metrics are calculated from public information of the analyzed accounts.">Reporte confidencial: acceso o distribución no autorizada prohibida. Tratamiento de datos conforme a la Ley 1581 de 2012 (Colombia). Las métricas se calculan sobre información pública de las cuentas analizadas.</p>
+      </details>
+    </div>
+    <img class="logo-dtl" src="/assets/logo-datalitica.png" alt="Datalítica">
+  </div>
+</footer>
+
+<script>
+const CLIENT = {"name":"SendWave","brand":{"primary":"#3C0F19","accent":"#FFEC00","ink":"#111111","bg_soft":"#FAF6EC","bg_soft_2":"#FDFBF5","font_display":"Anton","font_body":"Inter"},"diagnostico_id":"diagnostico","channels":[{"key":"ig_latam","platform":"instagram","label":"Instagram LATAM","label_en":"Instagram LATAM","short":"LATAM","handle":"sendwaveapp_latam","url":"https://www.instagram.com/sendwaveapp_latam/","color":"#3C0F19"},{"key":"ig_brasil","platform":"instagram","label":"Instagram Brasil","label_en":"Instagram Brazil","short":"Brasil","handle":"sendwaveappbrasil","url":"https://www.instagram.com/sendwaveappbrasil/","color":"#16889B"},{"key":"ig_rd","platform":"instagram","label":"Instagram República Dominicana","label_en":"Instagram Dominican Republic","short":"RD","handle":"sendwaveapprd","url":"https://www.instagram.com/sendwaveapprd/","color":"#C8102E"}]};
+const REPORT_META = {"current":"2026-12","available":[{"id":"diagnostico","label":"Periodo junio-octubre 2026","label_en":"Period June-October 2026","url":"/diagnostico/"},{"id":"2026-11","label":"Noviembre 2026","label_en":"November 2026","url":"/2026-11/"},{"id":"2026-12","label":"Diciembre 2026","label_en":"December 2026","url":"/2026-12/"}]};
+const DATA = {"generated_at":"02/12/2026","periodo_id":"2026-12","periodo_label":"Diciembre 2026","periodo_short":"Diciembre 2026","periodo_label_en":"December 2026","periodo_short_en":"December 2026","prev_label_en":"Nov 1–2","comparacion_parcial":{"hasta":"2026-12-02","dias":2},"is_baseline":false,"prev_label":"1–2 nov","ventana":{"desde":"2026-12-01","hasta":"2026-12-31"},"semanas":0.3,"channels":{"ig_latam":{"n_posts":3,"n_atipicos":1,"engagement_total":87,"engagement_promedio":29.0,"engagement_mediana":20,"likes_total":78,"comentarios_total":9,"views_total":5193,"n_con_views":3,"by_type":{"labels":["Video"],"counts":[3],"engagement_promedio":[29.0]},"by_day":{"labels":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"counts":[0,1,2,0,0,0,0],"engagement_promedio":[0,67.0,10.0,0,0,0,0]},"by_hour":{"labels":["10","18"],"counts":[1,2],"engagement_promedio":[20.0,33.5]},"by_week":{"labels":["Dic S1","Dic S2","Dic S3","Dic S4","Dic S5"],"desde":["30/11","07/12","14/12","21/12","28/12"],"counts":[3,0,0,0,0],"engagement":[87,0,0,0,0]},"by_day_hour":{"labels_dow":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"matrix":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67.0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,20.0,0,0,0,0,0,0,0,0.0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"counts":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"tag_summary":{"producto":1,"concurso":1,"marca":1},"tag_engagement":{"producto":67.0,"concurso":20.0,"marca":0.0},"top_hashtags":[["lacasadealofoke3",2],["sendwave",2],["sendwithlove",2],["yailinlamasviral",1],["lacasa3",1],["alofoke",1],["buenasnoticias",1],["thanksgiving",1],["yailin",1]],"captions_avg_len":372.7,"top5":[{"id":"4042867234442381178","url":"https://www.instagram.com/p/DgbJlRnAQd6/","tipo":"Video","fecha":"2026-12-01","likes":62,"comentarios":5,"engagement":67,"views":4724,"caption":"La Yaya nos representa cuando nos cae la transferencia y automáticamente toca perdonar al marido 😂💸\n\n¿Les ha pasado? 👀\n\n @casalofoke3 @lacasadealofokememes @lacasadalofoke_3 \n@yailinlamasviral \n#YailinLaMasViral #LaCasaDeAlofoke3 #LaCasa3 #alofoke","media_url":"/assets/thumbs/ig_latam-c4b21e5f5128.jpg","tags":["producto"],"tag_primary":"producto"},{"id":"4043339165335851628","url":"https://www.instagram.com/p/Dgc04xgRJJs/","tipo":"Video","fecha":"2026-12-02","likes":16,"comentarios":4,"engagement":20,"views":451,"caption":"¡Las buenas noticias se comparten y con Sendwave no paran! 💛 Cuéntanos en los comentarios cuál es esa buena noticia que quieres celebrar y compártela con nosotros.\n\nY aquí va otra buena noticia: descarga Sendwave, usa el código PAVO20 y recibe US$20 de regalo en tu primer envío.\n\n¿Qué esperas para enviar con amor?\n\nSendwave gana dinero a través del tipo de cambio. Las tasas de cambio (FX) están sujetas a variación. Para calificar al crédito de $20, el usuario debe completar una transferencia exitosa de al menos $20 utilizando el código promocional designado. Aplican términos y condiciones.\n\n#Sendwave #SendWithLove #BuenasNoticias #Thanksgiving\n\nAplican TyC.","media_url":"/assets/thumbs/ig_latam-05457ad2e5ad.jpg","tags":["concurso"],"tag_primary":"concurso"},{"id":"4043604135738831993","url":"https://www.instagram.com/p/DgdxImbA3R5/","tipo":"Video","fecha":"2026-12-02","likes":0,"comentarios":0,"engagement":0,"views":18,"caption":"Cuando se trata de usar Sendwave, Yailin nos representa. 😂 Literalmente, ¡tenemos todo en uno! 💛\n\n@lacasadealofokememes  @casalofoke3 @lacasadealofokememes\n\n#Sendwave #LaCasaDeAlofoke3 #Yailin #SendWithLove","media_url":"/assets/thumbs/ig_latam-c708483cade0.jpg","tags":["marca"],"tag_primary":"marca"}],"worst5":[],"atipicos":[{"id":"4042879731710052208","url":"https://www.instagram.com/p/DgbMbImNEdw/","tipo":"Video","fecha":"2026-12-01","likes":1153,"comentarios":214,"engagement":1367,"views":13324,"caption":"😂 Ya nos han llamado de tantas formas que estamos pensando en cambiar el nombre… pero mientras sigan llegando las transferencias, todo bien.\n\n¿Tú cómo le dices a Sendwave? 👀💛\n@casalofoke3 @lacasadealofokememes @lacasadealofokememes\n\n#Sendwave #Transferencias #Remesas #SendWithLove","media_url":"/assets/thumbs/ig_latam-6de8683f26a6.jpg","tags":["producto"],"tag_primary":"producto"}],"outlier_threshold":268,"account":{"username":"sendwaveapp_latam","nombre":"Sendwaveapp_latam","bio":"Aquí para que envíes dinero rápido, de forma segura y asequible a todo el mundo.\nNovedades globales: @sendwaveapp\nDescárgala ahora⬇️","seguidores":124215,"siguiendo":365,"posts_totales":708,"snapshot_fecha":"2026-12-02"},"tendencia":{"labels":["Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"parcial":[false,false,false,false,false,false,true],"n_posts":[44,48,38,76,29,23,3],"engagement_total":[23542,32560,42774,54042,14439,511,87],"engagement_promedio":[535.0,678.3,1125.6,711.1,497.9,22.2,29.0],"seguidores":[null,null,null,null,114775,123860,124215],"tasa":[0.466,0.591,0.981,0.62,0.434,0.018,0.023],"tasa_aprox":[true,true,true,true,false,false,false]},"category_analysis":{"total_posts":3,"global_mean":29.0,"mix_global":[{"category":"producto","count":1,"pct":33.3},{"category":"concurso","count":1,"pct":33.3},{"category":"marca","count":1,"pct":33.3}],"performance":[{"category":"producto","n":1,"mean":67.0,"median":67},{"category":"concurso","n":1,"mean":20.0,"median":20},{"category":"marca","n":1,"mean":0.0,"median":0}],"by_type":{"categories":["producto","concurso","marca"],"cols":["Video"],"matrix":[[67.0],[20.0],[0.0]]},"gaps":[]},"deltas":{"n_posts_pct":200.0,"engagement_total_pct":480.0,"engagement_promedio_pct":93.3,"audience_pct":0.0,"audience_abs":1,"audience_ref":"2026-12-02","n_posts_abs":2,"engagement_total_abs":72,"engagement_promedio_abs":14.0},"resumen_html":"<strong>En Diciembre 2026, @sendwaveapp_latam publicó 3 piezas orgánicas (87 interacciones, 29 por publicación).<\/strong> Con 124.215 seguidores, su tasa de engagement es 0,02 %. 1 publicación atípica (posible pauta) se analiza aparte.","resumen_html_en":"<strong>In December 2026, @sendwaveapp_latam published 3 organic posts (87 interactions, 29 per post).<\/strong> With 124,215 followers, its engagement rate is 0.02%. 1 outlier post (likely paid) is analyzed separately.","creadores":{"emv_total":null,"emv_moneda":null,"fichas":[{"creador":"sendwaveapp","piezas":1,"likes":18,"comentarios":6,"compartidos":0,"vistas":609,"comparacion":[],"conversacion":[]}],"n_publicaciones":1,"n_creadores":1,"likes":18,"comentarios":6,"compartidos":0,"con_likes_ocultos":0,"publicaciones":[{"creador":"sendwaveapp","url":"https://www.instagram.com/p/DgdXOD-JNIL/","fecha":"2026-12-02","tipo":"Video","caption":"Meet Lucy! She loves being out in the community, connecting with people, and finding new ways to make their Sendwave experience even better. And apparently, spotting marine life is one of her hidden talents!\n\nWe love having Lucy in our corner. Get to know the people who make Sendwave what it is!\n.\n.\n#InYourCorner #TeamSendwave #MeetTheTeam #Sendwave #PeopleBehindSendwave","likes":18,"comentarios":6,"compartidos":0,"views":609,"emv":null}]},"audiencia":{"edades":["18-24","25-34","35-44","45-54","55-64","65+"],"exportado":"2026-11","seguidores":119929,"hombres":[8,23.8,17.7,7.1,1.9,0.6],"mujeres":[3.9,15.6,12.7,6,2,0.7],"paises":[{"nombre":"Rep. Dominicana","nombre_en":"Dominican Republic","pct":28.4,"envia":false},{"nombre":"Estados Unidos","nombre_en":"United States","pct":18.4,"envia":true},{"nombre":"México","nombre_en":"Mexico","pct":13.3,"envia":false},{"nombre":"Argentina","nombre_en":"Argentina","pct":6.6,"envia":false},{"nombre":"Colombia","nombre_en":"Colombia","pct":5.6,"envia":false},{"nombre":"Venezuela","nombre_en":"Venezuela","pct":3.2,"envia":false},{"nombre":"Chile","nombre_en":"Chile","pct":3.1,"envia":false},{"nombre":"España","nombre_en":"Spain","pct":3.0,"envia":true},{"nombre":"Guatemala","nombre_en":"Guatemala","pct":1.9,"envia":false},{"nombre":"Brasil","nombre_en":"Brazil","pct":1.8,"envia":false}],"ciudades":[{"nombre":"Santo Domingo, Rep. Dominicana","nombre_en":"Santo Domingo, Dominican Republic","pct":3.1,"envia":false},{"nombre":"Nueva York, EE. UU.","nombre_en":"New York, USA","pct":3.0,"envia":false},{"nombre":"Santiago, Rep. Dominicana","nombre_en":"Santiago, Dominican Republic","pct":2.8,"envia":false},{"nombre":"Santiago, Chile","nombre_en":"Santiago, Chile","pct":1.4,"envia":false},{"nombre":"Ciudad de México, México","nombre_en":"Mexico City, Mexico","pct":1.3,"envia":false},{"nombre":"Los Alcarrizos, Rep. Dominicana","nombre_en":"Los Alcarrizos, Dominican Republic","pct":1.1,"envia":false},{"nombre":"Bogotá, Colombia","nombre_en":"Bogotá, Colombia","pct":1.0,"envia":false},{"nombre":"Lima, Perú","nombre_en":"Lima, Peru","pct":0.9,"envia":false},{"nombre":"Hato Nuevo, Rep. Dominicana","nombre_en":"Hato Nuevo, Dominican Republic","pct":0.7,"envia":false},{"nombre":"San Pedro de Macorís, Rep. Dominicana","nombre_en":"San Pedro de Macorís, Dominican Republic","pct":0.6,"envia":false}],"leyenda":["Desde donde se envía","Donde se recibe"],"leyenda_en":["Where money is sent from","Where money is received"],"kpis":[{"valor":"119.929","texto":"seguidores al exportar los datos","valor_en":"119,929","texto_en":"followers when the data was exported"},{"valor":"28,4 %","texto":"viven en República Dominicana, el país n.º 1","valor_en":"28.4%","texto_en":"live in the Dominican Republic, the #1 country"},{"valor":"21,4 %","texto":"en EE. UU. y España, donde se envía","valor_en":"21.4%","texto_en":"in the US and Spain, where money is sent from"},{"valor":"41,5 %","texto":"son hombres de 25 a 44 años","valor_en":"41.5%","texto_en":"are men aged 25 to 44"}],"puntos":[{"titulo":"República Dominicana es el mercado principal","texto":"28,4 % de los seguidores vive allí y 5 de las 10 ciudades principales son dominicanas. Uno de los 5 virales del diagnóstico fue un concurso para la final de Planeta Alofoke en República Dominicana (50.036 interacciones)."},{"titulo":"1 de cada 5 seguidores está del lado que envía","texto":"Estados Unidos (18,4 %) y España (3 %) suman 21,4 %; Nueva York es la segunda ciudad (3 %). El resto vive sobre todo en los países que reciben el dinero."},{"titulo":"El perfil típico: hombre de 25 a 44 años","texto":"Los hombres son el 59,1 % de la audiencia, y los de 25 a 44 años, el 41,5 %."}],"puntos_en":[{"titulo":"The Dominican Republic is the main market","texto":"28.4% of followers live there and 5 of the top 10 cities are Dominican. One of the 5 virals in the baseline audit was a contest for the Planeta Alofoke final in the Dominican Republic (50,036 interactions)."},{"titulo":"1 in 5 followers is on the sending side","texto":"The United States (18.4%) and Spain (3%) add up to 21.4%; New York is the second city (3%). The rest live mostly in the countries that receive the money."},{"titulo":"The typical profile: men aged 25 to 44","texto":"Men make up 59.1% of the audience, and men aged 25 to 44, 41.5%."}],"nota_edad":"El grupo de 25 a 34 años reúne al 39,4 % de la audiencia; hasta los 44 años, los hombres superan a las mujeres en todos los rangos.","nota_edad_en":"The 25–34 group accounts for 39.4% of the audience; up to age 44, men outnumber women in every bracket.","nota_paises":"El resto de los 10 países principales está en América Latina, del lado que recibe. Para una app que cobra a quien envía, la audiencia que paga es 1 de cada 5.","nota_paises_en":"The rest of the top 10 countries are in Latin America, on the receiving side. For an app that charges the sender, the paying audience is 1 in 5."},"hallazgos_llm":null},"ig_brasil":{"n_posts":0,"n_atipicos":0,"engagement_total":0,"engagement_promedio":0,"engagement_mediana":0,"likes_total":0,"comentarios_total":0,"views_total":null,"n_con_views":0,"by_type":{"labels":[],"counts":[],"engagement_promedio":[]},"by_day":{"labels":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"counts":[0,0,0,0,0,0,0],"engagement_promedio":[0,0,0,0,0,0,0]},"by_hour":{"labels":[],"counts":[],"engagement_promedio":[]},"by_week":{"labels":["Dic S1","Dic S2","Dic S3","Dic S4","Dic S5"],"desde":["30/11","07/12","14/12","21/12","28/12"],"counts":[0,0,0,0,0],"engagement":[0,0,0,0,0]},"by_day_hour":{"labels_dow":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"matrix":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"counts":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"tag_summary":{},"tag_engagement":{},"top_hashtags":[],"captions_avg_len":0,"top5":[],"worst5":[],"atipicos":[],"outlier_threshold":0,"account":{"username":"sendwaveappbrasil","nombre":"Sendwaveappbrasil","bio":"🇧🇷 Aqui para você enviar dinheiro de forma rápida, segura e acessível - para todo o mundo.\nAtualizações globais: @sendwaveapp\n📲Baixe aqui⬇️","seguidores":39187,"siguiendo":232,"posts_totales":349,"snapshot_fecha":"2026-12-02"},"tendencia":{"labels":["Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"parcial":[false,false,false,false,false,false,true],"n_posts":[3,6,14,27,20,13,0],"engagement_total":[163,142,8234,5082,3617,198,0],"engagement_promedio":[54.3,23.7,588.1,188.2,180.8,15.2,0],"seguidores":[null,null,null,null,39031,39207,39187],"tasa":[0.139,0.061,1.507,0.482,0.463,0.039,null],"tasa_aprox":[true,true,true,true,false,false,false]},"category_analysis":{},"deltas":{"n_posts_pct":null,"engagement_total_pct":null,"engagement_promedio_pct":null,"audience_pct":0.0,"audience_abs":0,"audience_ref":"2026-12-02","n_posts_abs":0,"engagement_total_abs":0,"engagement_promedio_abs":0},"resumen_html":"Sin publicaciones típicas de <strong>@sendwaveappbrasil<\/strong> en Diciembre 2026.","resumen_html_en":"No regular posts from <strong>@sendwaveappbrasil<\/strong> in December 2026.","creadores":{"emv_total":null,"emv_moneda":null,"fichas":[],"n_publicaciones":0,"n_creadores":0,"likes":0,"comentarios":0,"compartidos":0,"con_likes_ocultos":0,"publicaciones":[]},"audiencia":{"edades":["18-24","25-34","35-44","45-54","55-64","65+"],"exportado":"2026-11","seguidores":null,"hombres":[8.2,28.8,17.8,4.8,1.1,0.3],"mujeres":[3.8,13.9,12.1,6.3,2.3,0.6],"paises":[{"nombre":"Brasil","nombre_en":"Brazil","pct":81.3,"envia":false},{"nombre":"Estados Unidos","nombre_en":"United States","pct":5.5,"envia":true},{"nombre":"Portugal","nombre_en":"Portugal","pct":4.9,"envia":true},{"nombre":"España","nombre_en":"Spain","pct":1.2,"envia":true},{"nombre":"Francia","nombre_en":"France","pct":1.1,"envia":true},{"nombre":"Alemania","nombre_en":"Germany","pct":0.9,"envia":true},{"nombre":"Italia","nombre_en":"Italy","pct":0.6,"envia":true},{"nombre":"Bélgica","nombre_en":"Belgium","pct":0.6,"envia":true},{"nombre":"Reino Unido","nombre_en":"United Kingdom","pct":0.5,"envia":true},{"nombre":"Rep. Dominicana","nombre_en":"Dominican Republic","pct":0.3,"envia":true}],"ciudades":[{"nombre":"São Paulo","nombre_en":"São Paulo","pct":5.2,"envia":false},{"nombre":"Río de Janeiro","nombre_en":"Rio de Janeiro","pct":2.4,"envia":false},{"nombre":"Fortaleza","nombre_en":"Fortaleza","pct":1.3,"envia":false},{"nombre":"Goiânia","nombre_en":"Goiânia","pct":1.2,"envia":false},{"nombre":"Manaos","nombre_en":"Manaus","pct":1.2,"envia":false},{"nombre":"Salvador","nombre_en":"Salvador","pct":1.0,"envia":false},{"nombre":"Belo Horizonte","nombre_en":"Belo Horizonte","pct":0.9,"envia":false},{"nombre":"Recife","nombre_en":"Recife","pct":0.7,"envia":false},{"nombre":"Curitiba","nombre_en":"Curitiba","pct":0.7,"envia":false},{"nombre":"Guarulhos","nombre_en":"Guarulhos","pct":0.6,"envia":false}],"leyenda":["Fuera de Brasil","Brasil"],"leyenda_en":["Outside Brazil","Brazil"],"kpis":[{"valor":"81,3 %","texto":"viven en Brasil, del lado que recibe","valor_en":"81.3%","texto_en":"live in Brazil, on the receiving side"},{"valor":"15,6 %","texto":"fuera de Brasil (9 países principales)","valor_en":"15.6%","texto_en":"outside Brazil (top 9 countries)"},{"valor":"46,6 %","texto":"son hombres de 25 a 44 años","valor_en":"46.6%","texto_en":"are men aged 25 to 44"},{"valor":"9,2 % vs 6,2 %","texto":"mujeres vs. hombres de 45 años o más","valor_en":"9.2% vs 6.2%","texto_en":"women vs. men aged 45 and over"}],"puntos":[{"titulo":"8 de cada 10 seguidores viven en Brasil","texto":"81,3 % de la audiencia está del lado que recibe el dinero. Fuera de Brasil, los 9 países principales suman 15,6 %, encabezados por Estados Unidos (5,5 %) y Portugal (4,9 %)."},{"titulo":"La vida afuera conecta, pero se cuenta a quien está en Brasil","texto":"3 de las 5 publicaciones atípicas hablan de vivir o viajar fuera (Estados Unidos, Perú, España), aunque la audiencia está en Brasil: el tema interesa a quien recibe o planea emigrar, no solo a quien ya envía."},{"titulo":"Hombres jóvenes, y mujeres desde los 45","texto":"Los hombres de 25 a 44 años son el 46,6 % de la audiencia; desde los 45 años, las mujeres superan a los hombres (9,2 % frente a 6,2 %)."}],"puntos_en":[{"titulo":"8 in 10 followers live in Brazil","texto":"81.3% of the audience is on the side that receives the money. Outside Brazil, the top 9 countries add up to 15.6%, led by the United States (5.5%) and Portugal (4.9%)."},{"titulo":"Life abroad connects, but it reaches people in Brazil","texto":"3 of the 5 outlier posts are about living or traveling abroad (United States, Peru, Spain), yet the audience is in Brazil: the topic appeals to people who receive money or plan to emigrate, not only to those who already send it."},{"titulo":"Young men, and women from 45 up","texto":"Men aged 25 to 44 make up 46.6% of the audience; from age 45, women outnumber men (9.2% vs. 6.2%)."}],"nota_edad":"El grupo de 25 a 34 años reúne al 42,7 % de la audiencia, el más concentrado de las dos cuentas.","nota_edad_en":"The 25–34 group accounts for 42.7% of the audience, the most concentrated of the two accounts.","nota_paises":"Los países fuera de Brasil son los del lado que envía. Juntos suman 15,6 %: la audiencia que envía desde el exterior es pequeña frente a la que recibe.","nota_paises_en":"The countries outside Brazil are on the sending side. Together they add up to 15.6%: the audience sending from abroad is small compared with the one receiving."},"hallazgos_llm":null},"ig_rd":{"n_posts":0,"n_atipicos":0,"engagement_total":0,"engagement_promedio":0,"engagement_mediana":0,"likes_total":0,"comentarios_total":0,"views_total":null,"n_con_views":0,"by_type":{"labels":[],"counts":[],"engagement_promedio":[]},"by_day":{"labels":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"counts":[0,0,0,0,0,0,0],"engagement_promedio":[0,0,0,0,0,0,0]},"by_hour":{"labels":[],"counts":[],"engagement_promedio":[]},"by_week":{"labels":["Dic S1","Dic S2","Dic S3","Dic S4","Dic S5"],"desde":["30/11","07/12","14/12","21/12","28/12"],"counts":[0,0,0,0,0],"engagement":[0,0,0,0,0]},"by_day_hour":{"labels_dow":["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],"matrix":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"counts":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"tag_summary":{},"tag_engagement":{},"top_hashtags":[],"captions_avg_len":0,"top5":[],"worst5":[],"atipicos":[],"outlier_threshold":0,"account":{"username":"","nombre":"","bio":"","seguidores":20,"siguiendo":null,"posts_totales":null,"snapshot_fecha":"2026-12-02"},"tendencia":{"labels":["Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"parcial":[false,false,false,false,false,false,true],"n_posts":[0,0,0,0,0,1,0],"engagement_total":[0,0,0,0,0,14,0],"engagement_promedio":[0,0,0,0,0,14.0,0],"seguidores":[null,null,null,null,null,20,null],"tasa":[null,null,null,null,null,70.0,null],"tasa_aprox":[true,true,true,true,true,false,true]},"category_analysis":{},"deltas":{"n_posts_pct":null,"engagement_total_pct":null,"engagement_promedio_pct":null,"audience_pct":null,"audience_abs":null,"audience_ref":"2026-12-02","n_posts_abs":0,"engagement_total_abs":0,"engagement_promedio_abs":0},"resumen_html":"Sin publicaciones típicas de <strong>@sendwaveapprd<\/strong> en Diciembre 2026.","resumen_html_en":"No regular posts from <strong>@sendwaveapprd<\/strong> in December 2026.","creadores":{"emv_total":null,"emv_moneda":null,"fichas":[],"n_publicaciones":0,"n_creadores":0,"likes":0,"comentarios":0,"compartidos":0,"con_likes_ocultos":0,"publicaciones":[]},"hallazgos_llm":null}}};
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// Cuenta (?cuenta=<key>) e idioma (?lang=en). Todo el reporte es de UNA cuenta.
+// ════════════════════════════════════════════════════════════
+const CH = CLIENT.channels;
+const params = new URLSearchParams(location.search);
+const ACC = CH.find(c => c.key === params.get("cuenta")) || CH[0];
+const EN = params.get("lang") === "en";
+const L = (es, en) => EN ? en : es;           // texto según idioma
+const LOC = EN ? "en-US" : "es-CO";
+const B = DATA.channels[ACC.key];
+const COLOR = ACC.color;
+const BRAND = CLIENT.brand.primary;
+document.documentElement.lang = EN ? "en" : "es";
+
+// Textos fijos del HTML: data-en / data-tip-en
+if (EN) {
+  document.querySelectorAll("[data-en]").forEach(el => { el.innerHTML = el.dataset.en; });
+  document.querySelectorAll("[data-tip-en]").forEach(el => { el.dataset.tip = el.dataset.tipEn; });
+}
+// URL con cuenta e idioma (para selectores y enlaces)
+const lbl = c => L(c.label, c.label_en || c.label);
+const urlFor = (path, cuenta, en) => `${path}?cuenta=${encodeURIComponent(cuenta)}${en ? "&lang=en" : ""}`;
+
+const hexRgb = h => { const n = parseInt(h.replace("#", ""), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const rgba = (h, a) => `rgba(${hexRgb(h).join(",")},${a})`;
+(function applyBrand() {
+  const r = document.documentElement.style, b = CLIENT.brand;
+  r.setProperty("--brand", b.primary);
+  r.setProperty("--acc", COLOR);
+  if (b.accent) r.setProperty("--accent", b.accent);
+  if (b.ink) r.setProperty("--ink", b.ink);
+  if (b.font_display) r.setProperty("--font-display", `'${b.font_display}', Impact, 'Arial Narrow', sans-serif`);
+  if (b.font_body) r.setProperty("--font-body", `'${b.font_body}', -apple-system, Arial, sans-serif`);
+  if (b.bg_soft) r.setProperty("--bg-soft", b.bg_soft);
+  if (b.bg_soft_2) r.setProperty("--bg-soft-2", b.bg_soft_2);
+})();
+
+Chart.defaults.color = "#444444";
+Chart.defaults.borderColor = "#ECE6DA";
+Chart.defaults.font.family = "Inter, -apple-system, Arial, sans-serif";
+Chart.defaults.font.size = 12;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => {
+  if (n === null || n === undefined || n === "") return "—";
+  const num = Number(n);
+  return isNaN(num) ? n : new Intl.NumberFormat(LOC).format(num);
+};
+const pctFmt = (x, d = 2) => (x === null || x === undefined || isNaN(x)) ? "—"
+  : x.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }) + (EN ? "%" : " %");
+const dec1 = x => x.toLocaleString(LOC, { maximumFractionDigits: 1 });
+const dec = (x, d) => x.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const CAT_LABEL = EN
+  ? { promocion: "Promotion", producto: "Product", tutorial: "Tutorial", educacion: "Financial education",
+      testimonio: "Testimonial", comunidad: "Community", estacional: "Seasonal", tendencia: "Trend",
+      concurso: "Giveaway", interaccion: "Audience prompt", marca: "Brand", alianza: "Creator collab" }
+  : { promocion: "Promoción", producto: "Producto", tutorial: "Tutorial", educacion: "Educación financiera",
+      testimonio: "Testimonio", comunidad: "Comunidad", estacional: "Estacional", tendencia: "Tendencia",
+      concurso: "Concurso", interaccion: "Interacción", marca: "Marca", alianza: "Alianza" };
+const catLabel = c => CAT_LABEL[c] || ((c || "").charAt(0).toUpperCase() + (c || "").slice(1));
+// Puntos clave escritos por el analista (hallazgos/<cliente>/<período>.json)
+function puntos(id, items) {
+  if (!items || !items.length) return;
+  document.getElementById(`${id}-puntos`).innerHTML = items.map(p =>
+    `<li><strong>${esc(p.titulo)}.</strong> ${esc(p.texto)}</li>`).join("");
+  document.getElementById(`${id}-puntos-box`).hidden = false;
+}
+const DOW_EN = { Lun: "Mon", Mar: "Tue", Mié: "Wed", Jue: "Thu", Vie: "Fri", Sáb: "Sat", Dom: "Sun" };
+const dowLabel = d => EN ? (DOW_EN[d] || d) : d;
+const DIA = EN
+  ? { Lun: "Mondays", Mar: "Tuesdays", Mié: "Wednesdays", Jue: "Thursdays", Vie: "Fridays", Sáb: "Saturdays", Dom: "Sundays" }
+  : { Lun: "lunes", Mar: "martes", Mié: "miércoles", Jue: "jueves", Vie: "viernes", Sáb: "sábados", Dom: "domingos" };
+const dia = d => DIA[d] || d;
+const pub = n => `${fmt(n)} ${Number(n) === 1 ? L("publicación", "post") : L("publicaciones", "posts")}`;
+const TYPE_LABEL = EN
+  ? { Image: "Photo", Sidecar: "Carousel", Video: "Reel", Photo: "Photo", Album: "Carousel", Text: "Text only", post: "Post" }
+  : { Image: "Foto", Sidecar: "Carrusel", Video: "Reel", Photo: "Foto", Album: "Carrusel", Text: "Solo texto", post: "Publicación" };
+const prettyType = t => TYPE_LABEL[t] || t;
+// Meses abreviados que llegan en los datos ("Jun", "Ago S2"…) → inglés
+const MES_EN = { Ene: "Jan", Feb: "Feb", Mar: "Mar", Abr: "Apr", May: "May", Jun: "Jun", Jul: "Jul",
+                 Ago: "Aug", Sep: "Sep", Oct: "Oct", Nov: "Nov", Dic: "Dec" };
+const monthLabel = s => EN ? s.replace(/^(\w{3})/, m => MES_EN[m] || m).replace(/ S(\d)/, " W$1") : s;
+const maxIdx = arr => arr.indexOf(Math.max(...arr));
+const minIdx = arr => { const pos = arr.filter(x => x > 0); return pos.length ? arr.indexOf(Math.min(...pos)) : 0; };
+const learn = (id, html) => { const el = document.getElementById(id); if (el && html) el.innerHTML = `<p>${html}</p>`; };
+const followers = (() => { const v = (B.account || {}).seguidores; return (v === null || v === undefined) ? null : Number(v); })();
+const er = followers ? B.engagement_promedio / followers * 100 : null;
+const DL = B.deltas || {};
+const PERIODO = L(DATA.periodo_short, DATA.periodo_short_en || DATA.periodo_short);
+const PREV = L(DATA.prev_label || "mes anterior", DATA.prev_label_en || "previous month");
+
+function deltaBadge(pct) {
+  if (pct === null || pct === undefined || isNaN(parseFloat(pct))) return "";
+  const p = parseFloat(pct);
+  const arrow = p > .5 ? "▲" : (p < -.5 ? "▼" : "▬");
+  const color = p > .5 ? "#2f7d32" : (p < -.5 ? "#c33" : "#8a8a8a");
+  const bg = p > .5 ? "#e8f2e2" : (p < -.5 ? "#fbe6e6" : "#f0f0f0");
+  return `<span class="delta" style="background:${bg};color:${color}" title="vs ${esc(PREV)}">${arrow} ${p > 0 ? "+" : ""}${dec(p, 1)}%</span>`;
+}
+function deltaAbs(v, ref) {
+  if (v === null || v === undefined || isNaN(parseFloat(v)) || parseFloat(v) === 0) return "";
+  const p = parseFloat(v);
+  return `<span class="delta-abs" style="color:${p > 0 ? "#2f7d32" : "#c33"}">${p > 0 ? "+" : "−"}${fmt(Math.abs(p))} vs ${esc(ref || PREV)}</span>`;
+}
+const kpi = (label, value, sub, accent, tip, deltaPct) => {
+  const tipHtml = tip ? `<i class="info-icon" data-tip="${esc(tip)}">i</i>` : "";
+  const badge = (typeof deltaPct === "number") ? deltaBadge(deltaPct) : "";
+  return `<div class="kpi ${accent ? "accent" : ""}"><div class="label">${label}${tipHtml}</div><div class="value">${value}${badge}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+};
+
+// ════════════════════════════════════════════════════════════
+// Encabezado, selectores de cuenta, período e idioma, pestañas
+// ════════════════════════════════════════════════════════════
+document.title = `${lbl(ACC)} · ${CLIENT.name} · ${L("Dashboard de Redes Sociales", "Social Media Dashboard")}`;
+document.getElementById("wordmark").textContent = CLIENT.name;
+document.getElementById("title-account").textContent = lbl(ACC);
+document.getElementById("foot-client").textContent = CLIENT.name;
+document.getElementById("foot-year").textContent = (DATA.ventana.hasta || "").slice(0, 4);
+document.getElementById("meta-period").textContent = L(DATA.periodo_label, DATA.periodo_label_en || DATA.periodo_label);
+const MES = EN ? ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+               : ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const isoDay = iso => { const [y, m, d] = iso.split("-"); return EN ? `${MES[parseInt(m, 10)]} ${parseInt(d, 10)}, ${y}` : `${parseInt(d, 10)} ${MES[parseInt(m, 10)]} ${y}`; };
+document.getElementById("pdf-btn").addEventListener("click", () =>
+  window.open(`reporte-${ACC.key}${EN ? "-en" : ""}.pdf`, "_blank", "noopener"));
+
+(function langSwitch() {
+  const es = document.getElementById("lang-es"), en = document.getElementById("lang-en");
+  es.href = urlFor(location.pathname, ACC.key, false);
+  en.href = urlFor(location.pathname, ACC.key, true);
+  (EN ? en : es).classList.add("active");
+  (EN ? en : es).setAttribute("aria-current", "true");
+})();
+(function accountSelector() {
+  const host = document.getElementById("account-buttons");
+  CH.forEach(c => {
+    const on = c.key === ACC.key;
+    host.insertAdjacentHTML("beforeend",
+      `<a class="acc-btn ${on ? "active" : ""}" role="tab" aria-selected="${on}" style="--c:${c.color}" href="${urlFor("", c.key, EN)}">
+        <span class="dot" style="background:${on ? "#fff" : c.color}"></span>${esc(lbl(c))} <span class="h">@${esc(c.handle)}</span></a>`);
+  });
+})();
+(function periodSelector() {
+  const sel = document.getElementById("period-selector");
+  (REPORT_META.available || []).forEach(p => {
+    const o = document.createElement("option");
+    o.value = urlFor(p.url, ACC.key, EN); o.textContent = L(p.label, p.label_en || p.label); o.selected = p.id === REPORT_META.current;
+    sel.appendChild(o);
+  });
+})();
+
+const TABS = [
+  { id: "resumen", label: L("Resumen", "Summary") }, { id: "desempeno", label: L("Desempeño", "Performance") },
+  { id: "publicaciones", label: L("Publicaciones", "Posts") }, { id: "categorias", label: L("Categorías", "Categories") },
+  { id: "audiencia", label: L("Audiencia", "Audience") }, { id: "creadores", label: L("Creadores", "Creators") }, { id: "hallazgos", label: L("Hallazgos", "Findings") },
+];
+(function mountTabs() {
+  const nav = document.getElementById("tabs"), drawer = document.getElementById("menu-drawer");
+  TABS.forEach((t, i) => {
+    nav.insertAdjacentHTML("beforeend", `<button data-tab="${t.id}" class="${i === 0 ? "active" : ""}">${t.label}</button>`);
+    drawer.insertAdjacentHTML("beforeend", `<button data-tab="${t.id}" class="${i === 0 ? "active" : ""}">${t.label}</button>`);
+  });
+  CH.forEach(c => drawer.insertAdjacentHTML("beforeend",
+    `<a class="drawer-acc ${c.key === ACC.key ? "active" : ""}" href="${urlFor("", c.key, EN)}"><span class="dot" style="background:${c.color}"></span>${esc(lbl(c))}</a>`));
+  drawer.insertAdjacentHTML("beforeend",
+    `<a class="drawer-acc" href="${urlFor(location.pathname, ACC.key, !EN)}">${EN ? "Ver en español" : "View in English"}</a>`);
+})();
+function activateTab(id) {
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x.dataset.tab === id));
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.id === "tab-" + id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+const drawer = document.getElementById("menu-drawer"), backdrop = document.getElementById("menu-backdrop"), toggle = document.getElementById("menu-toggle");
+const setDrawer = open => { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); toggle.classList.toggle("active", open); document.body.style.overflow = open ? "hidden" : ""; };
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+document.querySelectorAll(".menu-drawer button[data-tab]").forEach(b => b.addEventListener("click", () => { activateTab(b.dataset.tab); setDrawer(false); }));
+toggle.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+backdrop.addEventListener("click", () => setDrawer(false));
+document.getElementById("menu-close").addEventListener("click", () => setDrawer(false));
+
+// Tooltips (position: fixed para escapar overflow)
+(function tooltips() {
+  const tip = document.createElement("div");
+  tip.className = "global-tooltip";
+  document.body.appendChild(tip);
+  let active = null;
+  function place(icon) {
+    tip.textContent = icon.dataset.tip;
+    tip.classList.add("visible");
+    const ir = icon.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    let left = Math.max(8, Math.min(ir.left + ir.width / 2 - tr.width / 2, window.innerWidth - tr.width - 8));
+    let top = ir.top - tr.height - 12, below = false;
+    if (top < 8) { top = ir.bottom + 12; below = true; }
+    tip.classList.toggle("below", below);
+    tip.style.setProperty("--arrow-x", `${Math.max(12, Math.min(ir.left + ir.width / 2 - left, tr.width - 12))}px`);
+    tip.style.left = `${left}px`; tip.style.top = `${top}px`;
+  }
+  const hide = () => { tip.classList.remove("visible"); if (active) { active.classList.remove("active"); active = null; } };
+  document.addEventListener("mouseover", e => { const i = e.target.closest(".info-icon"); if (i && !active) place(i); });
+  document.addEventListener("mouseout", e => { if (e.target.closest(".info-icon") && !active) tip.classList.remove("visible"); });
+  document.addEventListener("click", e => {
+    const i = e.target.closest(".info-icon");
+    if (!i) return hide();
+    e.preventDefault();
+    if (active === i) return hide();
+    if (active) active.classList.remove("active");
+    active = i; i.classList.add("active"); place(i);
+  });
+  window.addEventListener("scroll", () => { if (active) place(active); }, { passive: true });
+})();
+
+const barOpts = (horizontal) => ({
+  plugins: { legend: { display: false } }, maintainAspectRatio: false, indexAxis: horizontal ? "y" : "x",
+  scales: horizontal
+    ? { x: { beginAtZero: true, grid: { color: "#f0f2f5" } }, y: { grid: { display: false } } }
+    : { y: { beginAtZero: true, grid: { color: "#f0f2f5" } }, x: { grid: { display: false } } },
+});
+function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
+  let maxV = 0;
+  m.forEach(r => r.forEach(v => { if (v > maxV) maxV = v; }));
+  let html = `<div class="hm-grid" style="grid-template-columns:${gridCols}"><div class="hm-cell hm-corner"></div>`;
+  colLabels.forEach(c => { html += `<div class="hm-cell hm-h">${esc(c)}</div>`; });
+  rowLabels.forEach((r, i) => {
+    html += `<div class="hm-cell hm-d">${esc(r)}</div>`;
+    colLabels.forEach((c, j) => {
+      const v = m[i][j], a = v > 0 ? .15 + Math.min(1, v / maxV) * .85 : 0;
+      html += `<div class="hm-cell hm-v" style="background:${rgba(color, a)};color:${a > .6 ? "#fff" : "inherit"}" title="${esc(r)} · ${esc(c)} → ${v > 0 ? fmt(v) + L(" eng. prom.", " avg. eng.") : L("sin publicaciones", "no posts")}">${v > 0 ? Math.round(v) : ""}</div>`;
+    });
+  });
+  return html + "</div>";
+}
+
+// ════════════════════════════════════════════════════════════
+// Resumen
+// ════════════════════════════════════════════════════════════
+(function resumen() {
+  document.getElementById("resumen-text").innerHTML = L(B.resumen_html, B.resumen_html_en || B.resumen_html) || "";
+  document.getElementById("hero-eyebrow").textContent = `${lbl(ACC)} · ${PERIODO}`;
+  document.getElementById("hero-h1").innerHTML = L(`Cómo se comporta <em>@${esc(ACC.handle)}</em> en Instagram.`,
+                                                   `How <em>@${esc(ACC.handle)}</em> performs on Instagram.`);
+  document.getElementById("hero-lead").textContent = L(
+    `Actividad y desempeño orgánico de la cuenta, a partir de sus datos públicos` +
+      (DATA.is_baseline ? ". Este diagnóstico es la línea base para los reportes mensuales." : "."),
+    `Organic activity and performance of the account, based on its public data` +
+      (DATA.is_baseline ? ". This baseline audit is the reference point for the monthly reports." : "."));
+  const P0 = DATA.comparacion_parcial;
+  if (P0 && DATA.deltas !== null) {
+    const n = document.getElementById("parcial-note");
+    n.hidden = false;
+    n.innerHTML = L(
+      `<strong>Mes en curso</strong> · datos al ${isoDay(P0.hasta)}. Para que la comparación sea justa, las variaciones se calculan contra el mismo tramo del mes anterior (<strong>${esc(PREV)}</strong>), no contra el mes completo.`,
+      `<strong>Month in progress</strong> · data as of ${isoDay(P0.hasta)}. For a fair comparison, changes are measured against the same stretch of the previous month (<strong>${esc(PREV)}</strong>), not the full month.`);
+  }
+  const acc = B.account || {};
+  const cadencia = B.n_posts ? dec1(B.n_posts / DATA.semanas) : "—";
+  const nA = B.n_atipicos;
+  document.getElementById("kpi-main").innerHTML =
+    kpi(L("Seguidores", "Followers"), fmt(followers),
+        acc.snapshot_fecha ? `${L("al", "as of")} ${isoDay(acc.snapshot_fecha)} ${deltaAbs(DL.audience_abs, DL.audience_ref ? isoDay(DL.audience_ref) : null)}` : "", false,
+        L("Personas que siguen la cuenta, según la última captura del período.", "People following the account, as of the latest capture in the period."), DL.audience_pct) +
+    kpi(L("Publicaciones", "Posts"), fmt(B.n_posts),
+        `${cadencia} ${L("por semana", "per week")}` + (nA ? ` · + ${nA} ${L(nA !== 1 ? "atípicas" : "atípica", nA !== 1 ? "outliers" : "outlier")}` : ""), true,
+        L("Publicaciones típicas del período (sin atípicas) y su promedio semanal.", "Regular posts in the period (excluding outliers) and their weekly average."), DL.n_posts_pct) +
+    kpi(L("Engagement total", "Total engagement"), fmt(B.engagement_total), L("likes + comentarios", "likes + comments"), false,
+        L("Suma de likes + comentarios de las publicaciones típicas.", "Sum of likes + comments on regular posts."), DL.engagement_total_pct) +
+    kpi(L("Eng. por publicación", "Eng. per post"), fmt(B.engagement_promedio), `${L("mediana", "median")}: ${fmt(B.engagement_mediana)}`, false,
+        L("Engagement total dividido entre el número de publicaciones.", "Total engagement divided by the number of posts."), DL.engagement_promedio_pct) +
+    kpi(L("Tasa de engagement", "Engagement rate"), pctFmt(er), L("eng. por publicación ÷ seguidores", "eng. per post ÷ followers"), false,
+        L("Engagement promedio por publicación dividido entre los seguidores de la cuenta.", "Average engagement per post divided by the account's followers."));
+})();
+
+// ════════════════════════════════════════════════════════════
+// Tendencia mensual (Resumen)
+// ════════════════════════════════════════════════════════════
+(function tendencia() {
+  const T = B.tendencia;
+  if (!T || !T.labels.length) return;
+  const ML = T.labels.map(monthLabel);
+  const labels = ML.map((l, i) => T.parcial[i] ? l + "*" : l);
+  const nMeses = ML.length;
+  document.getElementById("trend-desc").textContent = L(
+    `${nMeses} ${nMeses === 1 ? "mes" : "meses"} de ${lbl(ACC)}, de ${ML[0]} a ${ML[nMeses - 1]}. Publicaciones y engagement se calculan sin atípicas.` +
+      (T.parcial.includes(true) ? " * Mes en curso." : ""),
+    `${nMeses} ${nMeses === 1 ? "month" : "months"} of ${lbl(ACC)}, from ${ML[0]} to ${ML[nMeses - 1]}. Posts and engagement exclude outliers.` +
+      (T.parcial.includes(true) ? " * Month in progress." : ""));
+  const M = [
+    { k: "seguidores", label: L("Seguidores", "Followers"), f: v => fmt(v) },
+    { k: "n_posts", label: L("Publicaciones", "Posts"), f: v => fmt(v) },
+    { k: "engagement_total", label: L("Engagement total", "Total engagement"), f: v => fmt(v) },
+    { k: "engagement_promedio", label: L("Eng. por publicación", "Eng. per post"), f: v => fmt(v) },
+    { k: "tasa", label: L("Tasa de engagement", "Engagement rate"), f: v => pctFmt(v) },
+  ];
+  const grid = document.getElementById("trend-grid");
+  const frases = [];
+  let rango = "";
+  M.forEach(m => {
+    const s = T[m.k];
+    const idx = s.map((v, i) => (v === null || v === undefined) ? -1 : i).filter(i => i >= 0);
+    // Se compara el primer y el último mes completos con dato
+    const cmp = idx.filter(i => !T.parcial[i]);
+    const i0 = cmp[0], i1 = cmp[cmp.length - 1];
+    const last = idx.length ? s[idx[idx.length - 1]] : null;
+    let delta = `<div class="t-delta"></div>`;
+    if (cmp.length >= 2 && s[i0]) {
+      const d = s[i1] - s[i0], p = d / s[i0] * 100;
+      const dTxt = m.k === "tasa"
+        ? `${d >= 0 ? "+" : "−"}${dec(Math.abs(d), 2)} pp`
+        : `${d >= 0 ? "+" : "−"}${fmt(Math.abs(Math.round(d * 10) / 10))}`;
+      delta = `<div class="t-delta ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${dTxt} (${p > 0 ? "+" : ""}${p.toFixed(0)}%) <span>${ML[i0]} → ${ML[i1]}</span></div>`;
+      if (m.k !== "seguidores") {
+        frases.push(`<strong>${m.label.toLowerCase()}</strong> ${L("de", "from")} ${m.f(s[i0])} ${L("a", "to")} ${m.f(s[i1])} ${d >= 0 ? "▲" : "▼"}`);
+        rango = `${ML[i0]} ${L("y", "and")} ${ML[i1]}`;
+      }
+    }
+    let note = "";
+    if (m.k === "seguidores" && idx.length < 2 && (B.account || {}).snapshot_fecha)
+      note = `<div class="t-note">${L("Medición al", "Measured on")} ${isoDay(B.account.snapshot_fecha)}.</div>`;
+    const card = document.createElement("div");
+    card.className = "trend-card";
+    card.innerHTML = `<div class="t-label">${m.label}</div><div class="t-val">${last === null ? "—" : m.f(last)}</div>${delta}` +
+      (idx.length >= 2 ? `<div class="t-chart"><canvas aria-label="${m.label}"></canvas></div>` : "") + note;
+    grid.appendChild(card);
+    if (idx.length >= 2) {
+      new Chart(card.querySelector("canvas"), {
+        type: "line",
+        data: { labels, datasets: [{ data: s, borderColor: COLOR, backgroundColor: rgba(COLOR, .12), fill: true, borderWidth: 2,
+          tension: .3, spanGaps: true, pointRadius: s.map((v, i) => i === idx[idx.length - 1] ? 4 : 2.5), pointBackgroundColor: COLOR,
+          segment: { borderDash: c => T.parcial[c.p1DataIndex] ? [4, 3] : undefined } }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { displayColors: false, callbacks: { label: c => m.f(c.raw) } } },
+          scales: { x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 }, maxRotation: 0 } },
+                    y: { display: false, grace: "15%" } } },
+      });
+    }
+  });
+  if (frases.length) learn("l-trend", L(`Entre ${rango} (meses completos): ${frases.join(", ")}.`,
+                                        `Between ${rango} (full months): ${frases.join(", ")}.`));
+})();
+
+// ════════════════════════════════════════════════════════════
+// Resumen ejecutivo de desempeño
+// ════════════════════════════════════════════════════════════
+(function resumenDesempeno() {
+  if (!B.n_posts) return;
+  const pts = [];
+  const wk = B.by_week, wkAvg = wk.counts.reduce((a, b) => a + b, 0) / wk.counts.length;
+  const wkZero = wk.counts.filter(x => x === 0).length;
+  pts.push(L(`<strong>Ritmo:</strong> ${dec1(wkAvg)} publicaciones por semana en promedio${wkZero ? `, con ${wkZero} semana${wkZero !== 1 ? "s" : ""} sin publicar` : ""}.`,
+             `<strong>Cadence:</strong> ${dec1(wkAvg)} posts per week on average${wkZero ? `, with ${wkZero} week${wkZero !== 1 ? "s" : ""} without posts` : ""}.`));
+  const tp = B.by_type;
+  if (tp.labels.length) {
+    const hi = maxIdx(tp.engagement_promedio), mas = maxIdx(tp.counts);
+    const best = prettyType(tp.labels[hi]).toLowerCase(), most = prettyType(tp.labels[mas]).toLowerCase();
+    pts.push(L(`<strong>Formato:</strong> el que más conecta es el <strong>${best}</strong> (${fmt(tp.engagement_promedio[hi])} de engagement promedio)` +
+                 (mas !== hi ? `, pero el más publicado es el ${most} (${pub(tp.counts[mas])}).` : `, y también es el más publicado.`),
+               `<strong>Format:</strong> the best-performing format is the <strong>${best}</strong> (${fmt(tp.engagement_promedio[hi])} average engagement)` +
+                 (mas !== hi ? `, but the most published is the ${most} (${pub(tp.counts[mas])}).` : `, and it is also the most published.`)));
+  }
+  const dw = B.by_day, dMax = maxIdx(dw.engagement_promedio);
+  pts.push(L(`<strong>Día:</strong> los ${dia(dw.labels[dMax])} rinden más (${fmt(dw.engagement_promedio[dMax])} de engagement promedio).`,
+             `<strong>Day:</strong> ${dia(dw.labels[dMax])} perform best (${fmt(dw.engagement_promedio[dMax])} average engagement).`));
+  const hr = B.by_hour;
+  if (hr.labels.length) {
+    const hBest = maxIdx(hr.engagement_promedio), hPeak = maxIdx(hr.counts);
+    pts.push(L(`<strong>Hora:</strong> la mejor respuesta llega a las ${hr.labels[hBest]}:00` +
+                 (hBest !== hPeak ? `, aunque la mayoría se publica a las ${hr.labels[hPeak]}:00.` : `, que también es la hora más usada.`),
+               `<strong>Time:</strong> the best response comes at ${hr.labels[hBest]}:00` +
+                 (hBest !== hPeak ? `, although most posts go out at ${hr.labels[hPeak]}:00.` : `, which is also the most used time.`)));
+  }
+  let bd = 0, bh = 0, bv = 0;
+  B.by_day_hour.matrix.forEach((r, i) => r.forEach((v, j) => { if (v > bv) { bv = v; bd = i; bh = j; } }));
+  if (bv > 0) pts.push(L(`<strong>Mejor ventana:</strong> ${B.by_day_hour.labels_dow[bd]} a las ${bh}:00 (${fmt(Math.round(bv))} interacciones promedio, ${pub(B.by_day_hour.counts[bd][bh])}).`,
+                         `<strong>Best window:</strong> ${dowLabel(B.by_day_hour.labels_dow[bd])} at ${bh}:00 (${fmt(Math.round(bv))} average interactions, ${pub(B.by_day_hour.counts[bd][bh])}).`));
+  document.getElementById("perf-resumen").innerHTML = pts.map(p => `<li>${p}</li>`).join("");
+  document.getElementById("perf-resumen-box").hidden = false;
+})();
+
+// ════════════════════════════════════════════════════════════
+// Desempeño
+// ════════════════════════════════════════════════════════════
+(function desempeno() {
+  if (!B.n_posts) {
+    document.getElementById("perf-grid").innerHTML = `<p style="color:var(--muted)">${L("Sin publicaciones típicas en", "No regular posts in")} ${esc(PERIODO)}.</p>`;
+    return;
+  }
+  const wk = B.by_week;
+  const WL = wk.labels.map(monthLabel);
+  const wkOpts = barOpts(false);
+  wkOpts.scales.y.ticks = { precision: 0 };
+  wkOpts.plugins.tooltip = { callbacks: { title: it => `${it[0].label} · ${L("semana del", "week of")} ${wk.desde[it[0].dataIndex]}` } };
+  wkOpts.scales.x.ticks = { autoSkip: true, maxRotation: 0, font: { size: 10 } };
+  new Chart(document.getElementById("c-week"), {
+    type: "bar", data: { labels: WL, datasets: [{ label: L("Publicaciones", "Posts"), data: wk.counts, backgroundColor: COLOR, borderRadius: 3 }] },
+    options: wkOpts,
+  });
+  const wkAvg = wk.counts.reduce((a, b) => a + b, 0) / wk.counts.length;
+  const wkMax = Math.max(...wk.counts), wkZero = wk.counts.filter(x => x === 0).length, iMax = wk.counts.indexOf(wkMax);
+  learn("l-week", L(
+    `Cadencia promedio de <strong>${dec1(wkAvg)} ${wkAvg === 1 ? "publicación" : "publicaciones"} por semana</strong>, con un pico de ${wkMax} en ${WL[iMax]} (semana del ${wk.desde[iMax]})` +
+      (wkZero ? `. ${wkZero} semana${wkZero !== 1 ? "s" : ""} sin publicaciones.` : "."),
+    `Average cadence of <strong>${dec1(wkAvg)} ${wkAvg === 1 ? "post" : "posts"} per week</strong>, peaking at ${wkMax} in ${WL[iMax]} (week of ${wk.desde[iMax]})` +
+      (wkZero ? `. ${wkZero} week${wkZero !== 1 ? "s" : ""} without posts.` : ".")));
+
+  const tp = B.by_type;
+  new Chart(document.getElementById("c-type"), {
+    type: "bar", data: { labels: tp.labels.map(prettyType), datasets: [{ data: tp.engagement_promedio, backgroundColor: COLOR, borderRadius: 4 }] },
+    options: barOpts(true),
+  });
+  if (tp.labels.length > 1) {
+    const hi = maxIdx(tp.engagement_promedio), lo = minIdx(tp.engagement_promedio);
+    const ratio = tp.engagement_promedio[lo] > 0 ? tp.engagement_promedio[hi] / tp.engagement_promedio[lo] : null;
+    const hiT = prettyType(tp.labels[hi]).toLowerCase(), loT = prettyType(tp.labels[lo]).toLowerCase();
+    learn("l-type", L(
+      `Cada <strong>${hiT}</strong> consigue en promedio <strong>${fmt(tp.engagement_promedio[hi])} interacciones</strong>` +
+        (ratio && ratio >= 1.3 ? `, ${dec1(ratio)} veces más que un ${loT} (${pub(tp.counts[hi])} frente a ${pub(tp.counts[lo])}).` : ". Los formatos rinden parecido: el tema y el copy pesan más que el formato."),
+      `Each <strong>${hiT}</strong> gets <strong>${fmt(tp.engagement_promedio[hi])} interactions</strong> on average` +
+        (ratio && ratio >= 1.3 ? `, ${dec1(ratio)} times more than a ${loT} (${pub(tp.counts[hi])} vs ${pub(tp.counts[lo])}).` : ". Formats perform similarly: topic and copy matter more than format.")));
+  }
+
+  const dw = B.by_day;
+  new Chart(document.getElementById("c-dow"), {
+    type: "bar", data: { labels: dw.labels.map(dowLabel), datasets: [{ data: dw.engagement_promedio, backgroundColor: COLOR, borderRadius: 4 }] },
+    options: barOpts(false),
+  });
+  const dMax = maxIdx(dw.engagement_promedio), dMin = minIdx(dw.engagement_promedio);
+  learn("l-dow", L(
+    `Los <strong>${dia(dw.labels[dMax])}</strong> son el mejor día (${fmt(dw.engagement_promedio[dMax])} de engagement promedio, ${pub(dw.counts[dMax])}); los ${dia(dw.labels[dMin])} caen a ${fmt(dw.engagement_promedio[dMin])}.`,
+    `<strong>${dia(dw.labels[dMax])}</strong> are the best day (${fmt(dw.engagement_promedio[dMax])} average engagement, ${pub(dw.counts[dMax])}); ${dia(dw.labels[dMin])} drop to ${fmt(dw.engagement_promedio[dMin])}.`));
+
+  const hr = B.by_hour;
+  new Chart(document.getElementById("c-hour"), {
+    type: "bar",
+    data: { labels: hr.labels, datasets: [
+      { type: "bar", label: L("Publicaciones", "Posts"), data: hr.counts, backgroundColor: rgba(COLOR, .35), borderRadius: 2, yAxisID: "y" },
+      { type: "line", label: L("Engagement promedio", "Average engagement"), data: hr.engagement_promedio, borderColor: "#0D0B01", borderWidth: 2, tension: .3, pointRadius: 3, pointBackgroundColor: "#0D0B01", yAxisID: "y1" },
+    ] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: true, position: "bottom", labels: { font: { size: 10 } } } },
+      scales: { y: { beginAtZero: true, position: "left", ticks: { precision: 0 }, grid: { color: "#f0f2f5" } },
+                y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false } }, x: { grid: { display: false } } } },
+  });
+  const hPeak = maxIdx(hr.counts), hBest = maxIdx(hr.engagement_promedio);
+  learn("l-hour", L(
+    `La mayoría de publicaciones sale a las <strong>${hr.labels[hPeak]}:00</strong> (${hr.counts[hPeak]}), pero el mejor engagement promedio se da a las <strong>${hr.labels[hBest]}:00</strong> (${fmt(hr.engagement_promedio[hBest])} por publicación, ${pub(hr.counts[hBest])}).`,
+    `Most posts go out at <strong>${hr.labels[hPeak]}:00</strong> (${hr.counts[hPeak]}), but the best average engagement comes at <strong>${hr.labels[hBest]}:00</strong> (${fmt(hr.engagement_promedio[hBest])} per post, ${pub(hr.counts[hBest])}).`));
+
+  const hm = B.by_day_hour;
+  document.getElementById("h-heatmap").innerHTML =
+    heatmapHTML(hm.matrix, hm.labels_dow.map(dowLabel), [...Array(24).keys()].map(String), COLOR, "40px repeat(24, minmax(22px, 1fr))");
+  let bd = 0, bh = 0, bv = 0;
+  hm.matrix.forEach((r, i) => r.forEach((v, j) => { if (v > bv) { bv = v; bd = i; bh = j; } }));
+  if (bv > 0) learn("l-heatmap", L(
+    `Mejor ventana del período: <strong>${hm.labels_dow[bd]} ${bh}:00</strong>, con ${fmt(Math.round(bv))} interacciones promedio (${pub(hm.counts[bd][bh])}).`,
+    `Best window in the period: <strong>${dowLabel(hm.labels_dow[bd])} ${bh}:00</strong>, with ${fmt(Math.round(bv))} average interactions (${pub(hm.counts[bd][bh])}).`));
+})();
+
+// ════════════════════════════════════════════════════════════
+// Publicaciones
+// ════════════════════════════════════════════════════════════
+(function publicaciones() {
+  const head = `<thead><tr><th></th><th>${L("Fecha", "Date")}</th><th>${L("Formato", "Format")}</th><th>Caption</th><th>${L("Categoría", "Category")}</th><th class="num">Likes</th><th class="num">${L("Coments", "Comments")}</th><th class="num">Engagement</th><th></th></tr></thead>`;
+  const tagPills = tags => (tags && tags.length) ? tags.map((t, i) =>
+      `<span class="tag-pill" style="background:${i === 0 ? rgba(COLOR, .15) : "#f0f2f5"};color:${i === 0 ? COLOR : "#6a6a6a"};border:1px solid ${i === 0 ? rgba(COLOR, .35) : "#e2e6eb"}">${esc(catLabel(t))}</span>`).join("")
+    : '<span style="color:#bbb;font-size:11px">—</span>';
+  const fill = (id, posts) => {
+    document.getElementById(id).innerHTML = head + "<tbody>" + posts.map(x => {
+      const cap = x.caption.length > 220 ? x.caption.slice(0, 220) + "…" : x.caption;
+      const thumb = x.media_url
+        ? `<img class="post-thumb" src="${esc(x.media_url)}" referrerpolicy="no-referrer" alt="" onerror="this.outerHTML='<div class=&quot;post-thumb-placeholder&quot;>▣</div>'">`
+        : `<div class="post-thumb-placeholder">▣</div>`;
+      return `<tr><td style="width:120px">${thumb}</td><td style="white-space:nowrap">${x.fecha}</td>
+        <td><span class="pill">${esc(prettyType(x.tipo))}</span></td><td class="caption">${esc(cap)}</td><td>${tagPills(x.tags)}</td>
+        <td class="num">${fmt(x.likes)}</td><td class="num">${fmt(x.comentarios)}</td><td class="num"><strong>${fmt(x.engagement)}</strong></td>
+        <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${L("ver", "view")} →</a></td></tr>`;
+    }).join("") + "</tbody>";
+  };
+  puntos("pub", EN ? B.puntos_pub_en : B.puntos_pub);
+  if ((B.atipicos || []).length) {
+    document.getElementById("h-atipicos").hidden = false;
+    document.getElementById("card-atipicos").hidden = false;
+    const na = document.getElementById("atip-note"), n = B.n_atipicos, k = Math.min(5, n);
+    na.hidden = false;
+    na.innerHTML = L(
+      `La cuenta tuvo <strong>${pub(n)} atípica${n !== 1 ? "s" : ""}</strong> en el período (engagement mayor a ${fmt(B.outlier_threshold)} interacciones). Se muestran las ${k} con más interacciones; no cuentan en los KPIs ni en las gráficas.`,
+      `The account had <strong>${n} outlier post${n !== 1 ? "s" : ""}</strong> in the period (engagement above ${fmt(B.outlier_threshold)} interactions). The ${k} with the most interactions are shown; they are not counted in KPIs or charts.`);
+    fill("t-atipicos", B.atipicos);
+  }
+  fill("t-top", B.top5 || []);
+  if ((B.worst5 || []).length) fill("t-worst", B.worst5);
+  else { document.getElementById("h-worst").hidden = true; document.getElementById("card-worst").hidden = true; }
+  if ((B.top5 || []).length && B.engagement_total) {
+    const conc = Math.round(B.top5.reduce((s, x) => s + x.engagement, 0) / B.engagement_total * 100);
+    learn("l-top", L(
+      `Estas ${B.top5.length} publicaciones concentran el <strong>${conc}%</strong> del engagement típico del período; las otras ${B.n_posts - B.top5.length} se reparten el ${100 - conc}% restante.`,
+      `These ${B.top5.length} posts account for <strong>${conc}%</strong> of the period's regular engagement; the other ${B.n_posts - B.top5.length} share the remaining ${100 - conc}%.`));
+  }
+  document.getElementById("hashtags").innerHTML = (B.top_hashtags || []).length
+    ? B.top_hashtags.map(([h, n]) => `<span class="ht">#${esc(h)}<strong>${n}</strong></span>`).join("")
+    : `<span style="color:var(--muted)">${L("La cuenta no usa hashtags de forma sistemática en este período.", "The account does not use hashtags consistently in this period.")}</span>`;
+})();
+
+// ════════════════════════════════════════════════════════════
+// Creadores (colaboraciones publicadas por otras cuentas; van aparte de los KPIs)
+// ════════════════════════════════════════════════════════════
+(function creadores() {
+  const C = B.creadores;
+  if (!C || !(C.publicaciones || []).length) {
+    document.querySelectorAll('[data-tab="creadores"]').forEach(b => b.hidden = true);
+    return;
+  }
+  document.getElementById("cr-kpis").innerHTML =
+    kpi(L("Publicaciones", "Posts"), fmt(C.n_publicaciones), L("de creadores", "by creators"), false,
+        L("Publicaciones de otras cuentas en colaboración con la marca en el período.", "Posts by other accounts in collaboration with the brand in the period.")) +
+    kpi(L("Creadores", "Creators"), fmt(C.n_creadores), L("cuentas distintas", "distinct accounts"), false,
+        L("Número de cuentas que publicaron con la marca.", "Number of accounts that posted with the brand.")) +
+    kpi("Likes", fmt(C.likes), C.con_likes_ocultos ? L(`+ ${C.con_likes_ocultos} con likes ocultos`, `+ ${C.con_likes_ocultos} with hidden likes`) : "", false,
+        L("Suma de likes visibles. Algunas cuentas ocultan sus likes.", "Sum of visible likes. Some accounts hide their likes.")) +
+    kpi(L("Comentarios", "Comments"), fmt(C.comentarios), "", false, L("Suma de comentarios.", "Sum of comments.")) +
+    kpi(L("Compartidos", "Shares"), fmt(C.compartidos), C.emv_total == null ? L("EMV: pendiente de valores", "EMV: values pending") : `EMV ${fmt(C.emv_total)} ${esc(C.emv_moneda || "")}`, false,
+        L("Veces que se compartió. Instagram solo lo muestra con sesión iniciada.", "Times shared. Instagram only shows it when signed in."));
+  const n = document.getElementById("cr-note");
+  n.hidden = false;
+  n.innerHTML = L("Likes, comentarios y vistas exactos de cada pieza; compartidos leídos de Instagram con sesión iniciada. La comparación frente al contenido habitual usa la mediana de las publicaciones recientes del creador (reels: vistas; fotos: interacciones).",
+                  "Exact likes, comments and views per post; shares read from Instagram while signed in. The comparison with usual content uses the median of the creator's recent posts (reels: views; photos: interactions).");
+  const fmtK = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(v);
+  document.getElementById("cr-fichas").innerHTML = (C.fichas || []).map(f => {
+    const vs = (f.comparacion || []).map(c => {
+      const up = c.veces >= 1, col = up ? "#2f7d32" : "#c33";
+      const que = c.metodo === "vistas" ? L("vistas", "views") : L("interacciones", "interactions");
+      return `<div class="cr-vs">${L("Frente a su contenido habitual", "Versus their usual content")}: <strong style="color:${col}">${String(c.veces).replace(".", EN ? "." : ",")}×</strong>
+        <span style="color:var(--muted)">(${fmtK(c.valor_pieza)} ${que} ${L("vs mediana de", "vs median of")} ${fmtK(c.mediana_habitual)})</span></div>`;
+    }).join("");
+    const conv = (f.conversacion || []).map(c => `<blockquote>“${esc(c.texto)}”${c.likes ? ` <span style="color:var(--muted)">· ${fmt(c.likes)} ♥</span>` : ""}</blockquote>`).join("");
+    return `<div class="cr-card"><h4><a href="https://www.instagram.com/${esc(f.creador)}/" target="_blank" rel="noopener">@${esc(f.creador)}</a></h4>
+      <div class="cr-nums"><span><strong>${fmt(f.piezas)}</strong> ${L(f.piezas === 1 ? "pieza" : "piezas", f.piezas === 1 ? "post" : "posts")}</span>
+      <span><strong>${fmt(f.likes)}</strong> likes</span><span><strong>${fmt(f.comentarios)}</strong> ${L("coments", "comments")}</span>
+      <span><strong>${fmt(f.compartidos)}</strong> ${L("compartidos", "shares")}</span>${f.vistas ? `<span><strong>${fmtK(f.vistas)}</strong> ${L("vistas", "views")}</span>` : ""}</div>
+      ${vs}${conv ? `<div style="margin-top:10px;font-size:12px;color:var(--muted)">${L("Lo que más se comentó", "Top comments")}</div>${conv}` : ""}</div>`;
+  }).join("");
+  const head = `<thead><tr><th>${L("Fecha", "Date")}</th><th>${L("Creador", "Creator")}</th><th>${L("Formato", "Format")}</th><th>Caption</th><th class="num">Likes</th><th class="num">${L("Coments", "Comments")}</th><th class="num">${L("Compartidos", "Shares")}</th><th class="num">${L("Vistas", "Views")}</th><th></th></tr></thead>`;
+  document.getElementById("t-creadores").innerHTML = head + "<tbody>" + C.publicaciones.map(x => {
+    const c = x.caption || "";
+    const cap = c.length > 160 ? c.slice(0, 160) + "…" : c;
+    const likes = x.likes == null ? `<span style="color:var(--muted)">${L("ocultos", "hidden")}</span>` : fmt(x.likes);
+    const who = x.creador ? `<a href="https://www.instagram.com/${esc(x.creador)}/" target="_blank" rel="noopener">@${esc(x.creador)}</a>` : "—";
+    return `<tr><td style="white-space:nowrap">${x.fecha}</td><td>${who}</td><td><span class="pill">${esc(prettyType(x.tipo))}</span></td>
+      <td class="caption">${esc(cap)}</td><td class="num">${likes}</td><td class="num">${fmt(x.comentarios)}</td>
+      <td class="num">${fmt(x.compartidos)}</td><td class="num">${x.views == null ? "—" : fmt(x.views)}</td>
+      <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${L("ver", "view")} →</a></td></tr>`;
+  }).join("") + "</tbody>";
+})();
+
+// ════════════════════════════════════════════════════════════
+// Audiencia (datos exportados de Instagram por la cuenta)
+// ════════════════════════════════════════════════════════════
+(function audiencia() {
+  const A = B.audiencia;
+  if (!A) {
+    document.querySelectorAll('[data-tab="audiencia"]').forEach(b => b.hidden = true);
+    document.getElementById("tab-audiencia").hidden = true;
+    return;
+  }
+  puntos("aud", EN ? A.puntos_en : A.puntos);
+  const [ay, am] = A.exportado.split("-");
+  const mm = parseInt(am, 10) - 1;
+  const mesExp = EN
+    ? `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mm]} ${ay}`
+    : `${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][mm]} de ${ay}`;
+  document.getElementById("aud-desc").textContent = L(
+    "Edad, género y ubicación de los seguidores, según los datos de audiencia de Instagram de la cuenta.",
+    "Followers' age, gender and location, based on the account's Instagram audience data.");
+  document.getElementById("aud-kpis").innerHTML = A.kpis.map(k =>
+    kpi(esc(L(k.texto, k.texto_en)), esc(L(k.valor, k.valor_en)))).join("");
+  const edades = A.edades.map(e => e === "65+" ? "65+" : e.replace("-", "–"));
+  const pctTip = { callbacks: { label: x => `${x.dataset.label ? x.dataset.label + ": " : ""}${pctFmt(x.raw, 1)}` } };
+  new Chart(document.getElementById("c-aud-edad"), {
+    type: "bar",
+    data: { labels: edades, datasets: [
+      { label: L("Hombres", "Men"), data: A.hombres, backgroundColor: COLOR, borderRadius: 3, maxBarThickness: 18 },
+      { label: L("Mujeres", "Women"), data: A.mujeres, backgroundColor: "#C9BFB8", borderRadius: 3, maxBarThickness: 18 } ] },
+    options: { ...barOpts(true), plugins: { legend: { position: "bottom" }, tooltip: pctTip },
+      scales: { x: { beginAtZero: true, grid: { color: "#f0f2f5" }, ticks: { callback: v => v + "%" } }, y: { grid: { display: false } } } },
+  });
+  learn("l-aud-edad", esc(L(A.nota_edad, A.nota_edad_en)));
+  const leg = EN ? A.leyenda_en : A.leyenda;
+  new Chart(document.getElementById("c-aud-pais"), {
+    type: "bar",
+    data: { labels: A.paises.map(c => L(c.nombre, c.nombre_en)), datasets: [
+      { data: A.paises.map(c => c.pct), backgroundColor: A.paises.map(c => c.envia ? COLOR : "#C9BFB8"), borderRadius: 3, maxBarThickness: 18 } ] },
+    options: { ...barOpts(true), plugins: { legend: { display: false }, tooltip: pctTip },
+      scales: { x: { beginAtZero: true, grid: { color: "#f0f2f5" }, ticks: { callback: v => v + "%" } }, y: { grid: { display: false }, ticks: { autoSkip: false } } } },
+  });
+  learn("l-aud-pais",
+    `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COLOR};margin-right:5px"></span>${esc(leg[0])} &nbsp; ` +
+    `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#C9BFB8;margin-right:5px"></span>${esc(leg[1])}<br>` +
+    esc(L(A.nota_paises, A.nota_paises_en)));
+  document.getElementById("aud-ciudades").innerHTML = A.ciudades.map((c, i) =>
+    `<div class="aud-city"><span>${i + 1}. ${esc(L(c.nombre, c.nombre_en))}</span><strong>${pctFmt(c.pct, 1)}</strong></div>`).join("");
+  document.getElementById("aud-fuente").innerHTML = L(
+    `<strong>Fuente</strong> · Datos de audiencia de Instagram de la cuenta, exportados en ${mesExp}. Los porcentajes son sobre el total de seguidores; Instagram solo entrega los 10 países y las 10 ciudades principales.`,
+    `<strong>Source</strong> · The account's Instagram audience data, exported in ${mesExp}. Percentages are of total followers; Instagram only provides the top 10 countries and top 10 cities.`);
+})();
+
+// ════════════════════════════════════════════════════════════
+// Categorías
+// ════════════════════════════════════════════════════════════
+(function categorias() {
+  const ca = B.category_analysis || {};
+  if (!ca.mix_global || ca.mix_global.length < 2) {
+    document.querySelectorAll('[data-tab="categorias"]').forEach(b => b.hidden = true);
+    document.getElementById("tab-categorias").hidden = true;
+    return;
+  }
+  puntos("cat", EN ? B.puntos_cat_en : B.puntos_cat);
+  const mix = ca.mix_global;
+  new Chart(document.getElementById("c-cat-mix"), {
+    type: "bar",
+    data: { labels: mix.map(m => catLabel(m.category)), datasets: [{ data: mix.map(m => m.pct), backgroundColor: rgba(COLOR, .8), borderRadius: 3 }] },
+    options: { ...barOpts(true), plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => `${pctFmt(x.parsed.x, 1)} (${pub(mix[x.dataIndex].count)})` } } } },
+  });
+  learn("l-cat-mix", L(
+    `<strong>${catLabel(mix[0].category)}</strong> domina con ${pctFmt(mix[0].pct, 1)} del contenido (${pub(mix[0].count)})` +
+      (mix[1] ? `, seguida de <strong>${catLabel(mix[1].category)}</strong> con ${pctFmt(mix[1].pct, 1)}` : "") + `. ${mix.length} de 12 categorías en uso.`,
+    `<strong>${catLabel(mix[0].category)}</strong> leads with ${pctFmt(mix[0].pct, 1)} of content (${pub(mix[0].count)})` +
+      (mix[1] ? `, followed by <strong>${catLabel(mix[1].category)}</strong> at ${pctFmt(mix[1].pct, 1)}` : "") + `. ${mix.length} of 12 categories in use.`));
+
+  const perf = ca.performance;
+  new Chart(document.getElementById("c-cat-perf"), {
+    type: "bar",
+    data: { labels: perf.map(x => catLabel(x.category)), datasets: [
+      { label: L("Promedio", "Average"), data: perf.map(x => x.mean), backgroundColor: rgba(COLOR, .8), borderRadius: 3 },
+      { label: L("Mediana", "Median"), data: perf.map(x => x.median), backgroundColor: "#C9BFB8", borderRadius: 3 } ] },
+    options: { ...barOpts(true), plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { afterBody: it => [pub(perf[it[0].dataIndex].n)] } } } },
+  });
+  learn("l-cat-perf", L(
+    `<strong>${catLabel(perf[0].category)}</strong> tiene el mejor engagement promedio (${fmt(perf[0].mean)}, ${pub(perf[0].n)}). Promedio de la cuenta: ${fmt(ca.global_mean)} por publicación.`,
+    `<strong>${catLabel(perf[0].category)}</strong> has the highest average engagement (${fmt(perf[0].mean)}, ${pub(perf[0].n)}). Account average: ${fmt(ca.global_mean)} per post.`));
+
+  const mt = ca.by_type;
+  const cols = mt.cols.map(prettyType);
+  document.getElementById("h-cat-type").innerHTML =
+    heatmapHTML(mt.matrix, mt.categories.map(catLabel), cols, COLOR, `150px repeat(${cols.length}, minmax(70px, 1fr))`);
+  let bi = 0, bj = 0, bv = 0;
+  mt.matrix.forEach((r, i) => r.forEach((v, j) => { if (v > bv) { bv = v; bi = i; bj = j; } }));
+  if (bv > 0) learn("l-cat-type", L(
+    `Mejor combinación: <strong>${catLabel(mt.categories[bi])}</strong> en <strong>${esc(cols[bj].toLowerCase())}</strong>, con ${fmt(Math.round(bv))} interacciones promedio.`,
+    `Best combination: <strong>${catLabel(mt.categories[bi])}</strong> as a <strong>${esc(cols[bj].toLowerCase())}</strong>, with ${fmt(Math.round(bv))} average interactions.`));
+
+  const gaps = ca.gaps || [];
+  document.getElementById("tbl-cat-gaps").innerHTML = gaps.length
+    ? `<table><thead><tr><th>${L("Categoría", "Category")}</th><th class="num">${L("% del mix", "% of mix")}</th><th class="num">${L("Publicaciones", "Posts")}</th><th class="num">${L("Eng. prom.", "Avg. eng.")}</th><th class="num">${L("vs promedio", "vs average")}</th></tr></thead><tbody>` +
+      gaps.map(g => `<tr><td><strong>${catLabel(g.category)}</strong></td><td class="num">${pctFmt(g.pct_of_mix, 1)}</td><td class="num">${g.count}</td><td class="num">${fmt(Math.round(g.avg_engagement))}</td><td class="num" style="color:#2f7d32;font-weight:700">${dec(g.vs_global, 2)}×</td></tr>`).join("") +
+      `</tbody></table>`
+    : `<p style="padding:8px 0;color:var(--muted)">${L("Ninguna categoría poco usada supera el promedio de la cuenta en este período.", "No underused category outperforms the account average in this period.")}</p>`;
+})();
+
+// ════════════════════════════════════════════════════════════
+// Hallazgos
+// ════════════════════════════════════════════════════════════
+(function hallazgos() {
+  // En inglés se usa la versión traducida si existe; si no, la original
+  const hz = (EN && B.hallazgos_en) ? B.hallazgos_en : B.hallazgos_llm;
+  if (!hz || !(hz.hallazgos_top || []).length) {
+    document.querySelectorAll('[data-tab="hallazgos"]').forEach(b => b.hidden = true);
+    document.getElementById("tab-hallazgos").hidden = true;
+    return;
+  }
+  const NIVEL = EN ? { alta: "high", media: "medium", baja: "low", alto: "high", medio: "medium", bajo: "low" } : {};
+  const nivel = v => NIVEL[v] || v;
+  if (hz.resumen_ejecutivo) {
+    document.getElementById("hz-resumen-box").hidden = false;
+    document.getElementById("hz-resumen").textContent = hz.resumen_ejecutivo;
+  }
+  document.getElementById("findings").innerHTML = hz.hallazgos_top.map((h, i) => `
+    <div class="finding"><div class="num">${String(i + 1).padStart(2, "0")}</div><div>
+      <h4>${esc(h.dato)}</h4>
+      <p>${esc(h.comparativo)} ${esc(h.interpretacion)}</p>
+      <p>${esc(h.implicacion)}</p>
+      <div class="action"><strong>${L("Acción", "Action")}:</strong> ${esc(h.recomendacion.accion)}</div>
+      <span class="badge ${h.recomendacion.prioridad}">${L("Prioridad", "Priority")} ${esc(nivel(h.recomendacion.prioridad))}</span><span class="badge">${L("Esfuerzo", "Effort")} ${esc(nivel(h.recomendacion.esfuerzo))}</span>
+    </div></div>`).join("");
+  const recos = hz.recomendaciones || [];
+  if (!recos.length) document.getElementById("recos-head").hidden = true;
+  document.getElementById("recos").innerHTML = recos.map((r, i) => `
+    <div class="reco"><div class="num">${i + 1}</div><div><h4>${esc(r.title)}</h4><p>${esc(r.body)}</p>
+      <div class="tags">${(r.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>`).join("");
+})();
+
+// Impresión desde el navegador: mostrar todas las pestañas y redibujar los gráficos
+(function printFix() {
+  const resize = () => document.querySelectorAll("canvas").forEach(cv => { const ch = Chart.getChart(cv); if (ch) { ch.resize(); ch.update("none"); } });
+  window.addEventListener("beforeprint", () => { document.querySelectorAll(".tab").forEach(t => t.style.display = "block"); resize(); });
+  window.addEventListener("afterprint", () => { document.querySelectorAll(".tab").forEach(t => t.style.display = ""); resize(); });
+})();
+</script>
+<script async src="/gc.js"></script></body>
+</html>
