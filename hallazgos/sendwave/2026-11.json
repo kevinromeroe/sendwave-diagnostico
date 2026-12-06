@@ -1,6 +1,6 @@
 {
   "ig_latam": {
-    "resumen_ejecutivo": "Del 1 al 18 de noviembre, @sendwaveapp_latam publicó 4 piezas propias: 3 típicas con 45 interacciones (15 por publicación) sobre 121.834 seguidores, y una atípica, el reel de la camiseta del 4 de noviembre (42 interacciones). Desde este mes los indicadores de la cuenta cuentan solo el contenido propio; las 21 colaboraciones de 20 creadores del período van en la pestaña Creadores, donde una sola pieza de @franknarra superó los 9,7 millones de vistas.",
+    "resumen_ejecutivo": "Del 1 al 30 de noviembre, @sendwaveapp_latam publicó 26 piezas propias: 23 típicas con 512 interacciones (22,3 por publicación) sobre 124.259 seguidores, y 3 atípicas, publicadas entre el 24 y el 30 de noviembre y dirigidas al público dominicano, que sumaron 1.590 interacciones. 18 de las 26 piezas salieron entre el 23 y el 30 de noviembre. Desde este mes los indicadores de la cuenta cuentan solo el contenido propio; las 39 colaboraciones de 33 creadores del período van en la pestaña Creadores, donde una sola pieza de @franknarra superó los 12,1 millones de vistas.",
     "hallazgos_top": [
       {
         "categoria": "contexto",
@@ -16,20 +16,32 @@
       },
       {
         "categoria": "patron",
-        "dato": "De las 4 piezas propias del período, dos promueven el programa de referidos Viva LATAM (camiseta y crédito por invitar a 3 amigos), una celebra el Día de Muertos y otra es un GRWM sobre enviar dinero desde casa (16 de noviembre).",
-        "comparativo": "El reel del 4 de noviembre sobre la camiseta reunió 18.831 vistas y 42 interacciones; el del 7 de noviembre, con el mismo mensaje, 1.713 vistas y 18 interacciones.",
-        "interpretacion": "El mismo incentivo rindió muy distinto según la pieza: la primera presentación de la camiseta conectó más que su repetición.",
-        "implicacion": "Repetir el mensaje de referidos sin cambiar el ángulo tiende a gastar el interés.",
+        "dato": "Las 3 publicaciones atípicas del mes le hablan al público dominicano: el meme del 27 de noviembre sobre la remesa (1.087 interacciones: 1.000 likes y 87 comentarios), el concurso de La Casa de Alofoke 3 del 24 de noviembre (306) y el reel de Navidad del 30 de noviembre (197 interacciones y 5.475 vistas).",
+        "comparativo": "Juntas sumaron 1.590 interacciones, tres veces las 512 de las 23 publicaciones típicas del mes. República Dominicana es el país con más seguidores de la cuenta (28,4 %).",
+        "interpretacion": "El humor y las referencias dominicanas (La Casa de Alofoke, expresiones locales) conectaron mucho más que el resto del contenido. Como en toda atípica, puede haber pauta detrás; aun así, las tres comparten el mismo tono.",
+        "implicacion": "El contenido pensado para República Dominicana es hoy el que más mueve la cuenta.",
         "recomendacion": {
-          "accion": "Alternar el mensaje de referidos con historias de usuarios que ya recibieron la camiseta o el crédito.",
+          "accion": "Mantener una línea fija de piezas en tono dominicano y confirmar cuáles de las tres tuvieron pauta, para separar el efecto del contenido del de la inversión.",
+          "prioridad": "alta",
+          "esfuerzo": "bajo"
+        }
+      },
+      {
+        "categoria": "patron",
+        "dato": "El reel del 4 de noviembre que presentó la camiseta del programa de referidos Viva LATAM es la pieza propia con más vistas del mes: 18.845 vistas y 42 interacciones, más de la mitad de las 33.985 vistas de los reels típicos.",
+        "comparativo": "Los recordatorios de referidos de fin de mes, en foto, quedaron entre las piezas con menos interacciones: 11 el del mensaje para compartir el código (27 de noviembre) y 7 el del último día para completar los 3 referidos (28 de noviembre).",
+        "interpretacion": "El incentivo rindió en su estreno; repetido como recordatorio y en foto, perdió fuerza.",
+        "implicacion": "Repetir el mensaje de referidos sin cambiar el ángulo ni el formato tiende a gastar el interés.",
+        "recomendacion": {
+          "accion": "En la próxima campaña de referidos, alternar el anuncio con historias de usuarios que ya recibieron la camiseta o el crédito, en reel.",
           "prioridad": "media",
           "esfuerzo": "medio"
         }
       },
       {
         "categoria": "brecha",
-        "dato": "La tasa de engagement del contenido propio es de 0,01 % (15 interacciones por publicación sobre 121.834 seguidores).",
-        "comparativo": "Las colaboraciones del mismo período sumaron 3.643 comentarios y 756.604 likes en 21 piezas, la mayoría en una sola pieza de @franknarra.",
+        "dato": "La tasa de engagement del contenido propio es de 0,02 % (22,3 interacciones por publicación típica sobre 124.259 seguidores).",
+        "comparativo": "Las colaboraciones del mismo período sumaron 4.997 comentarios y 1.071.542 likes en 39 piezas; el 94 % de esos likes corresponde a una sola pieza de @franknarra.",
         "interpretacion": "La audiencia de la cuenta reacciona poco al contenido institucional y mucho a caras y voces de creadores, igual que en el diagnóstico.",
         "implicacion": "Medir solo el contenido propio deja ver con claridad cuánto rinde la marca por sí sola.",
         "recomendacion": {
@@ -40,8 +52,8 @@
       },
       {
         "categoria": "oportunidad",
-        "dato": "La pieza de @franknarra (9 de noviembre) superó los 9,7 millones de vistas, más de 40 veces la mediana de sus otros reels recientes (~195 mil).",
-        "comparativo": "De las otras 9 colaboraciones con comparación, solo @giozamoraser (1,5×) y @mabortolanza (10,7× en interacciones, foto) superaron su desempeño habitual; las demás quedaron entre 0,15× y 0,81×.",
+        "dato": "La pieza de @franknarra (9 de noviembre) superó los 12,1 millones de vistas, más de 40 veces la mediana de sus otros reels recientes (~195 mil).",
+        "comparativo": "De las otras 9 colaboraciones con comparación, solo @giozamoraser (1,5×) y @mabortolanza (10,7× en interacciones, carrusel) superaron su desempeño habitual; las demás quedaron entre 0,15× y 0,81×. Después de @franknarra, las colaboraciones con más vistas fueron las de @crusita___ (747.446, 18 de noviembre) y @jenniferfungenzi (303.690, 3 de noviembre).",
         "interpretacion": "El alcance de una colaboración depende más de la pieza y del creador que del volumen de colaboraciones.",
         "implicacion": "Pocas piezas muy bien elegidas pueden aportar más que muchas colaboraciones de rendimiento promedio.",
         "recomendacion": {
@@ -55,6 +67,14 @@
       {
         "title": "Dos frentes, dos lecturas",
         "body": "Evaluar el contenido propio y las colaboraciones por separado: los indicadores de la cuenta muestran lo que produce la marca; la pestaña Creadores, lo que aporta cada creador.",
+        "tags": [
+          "Esfuerzo bajo",
+          "Prioridad alta"
+        ]
+      },
+      {
+        "title": "Hablarle a República Dominicana",
+        "body": "Sostener piezas en tono dominicano, el mercado con más seguidores, y separar en cada una el efecto del contenido del de la pauta.",
         "tags": [
           "Esfuerzo bajo",
           "Prioridad alta"
@@ -80,15 +100,15 @@
     "insights": [
       {
         "titulo": "Nuevo método desde noviembre",
-        "texto": "Los indicadores de @sendwaveapp_latam cuentan solo su contenido propio: 4 piezas del 1 al 18 de noviembre, 3 típicas con 45 interacciones y una atípica. Las colaboraciones van aparte, en la pestaña Creadores."
+        "texto": "Los indicadores de @sendwaveapp_latam cuentan solo su contenido propio: 26 piezas del 1 al 30 de noviembre, 23 típicas con 512 interacciones y 3 atípicas. Las colaboraciones van aparte, en la pestaña Creadores."
+      },
+      {
+        "titulo": "El tono dominicano marcó el cierre",
+        "texto": "Las 3 atípicas del mes, publicadas entre el 24 y el 30 de noviembre, le hablan al público dominicano y sumaron 1.590 interacciones, tres veces las de las 23 típicas juntas."
       },
       {
         "titulo": "Una colaboración excepcional",
-        "texto": "La pieza de @franknarra superó los 9,7 millones de vistas, más de 40 veces lo que suelen lograr sus reels."
-      },
-      {
-        "titulo": "El referido rinde en su estreno",
-        "texto": "La primera pieza sobre la camiseta Viva LATAM sumó 18.831 vistas; la segunda, con el mismo mensaje, 1.713."
+        "texto": "La pieza de @franknarra superó los 12,1 millones de vistas, más de 40 veces lo que suelen lograr sus reels."
       }
     ],
     "puntos_publicaciones": [
@@ -97,18 +117,22 @@
         "texto": "Este mes la lista incluye únicamente piezas de @sendwaveapp_latam; las de creadores están en la pestaña Creadores."
       },
       {
-        "titulo": "La camiseta abrió fuerte",
-        "texto": "El reel del 4 de noviembre es el de mayor alcance propio del período: 18.831 vistas y 8 compartidos."
+        "titulo": "La camiseta, la de más alcance",
+        "texto": "El reel del 4 de noviembre es la pieza propia más vista del mes: 18.845 vistas, más de la mitad de las 33.985 vistas de los reels típicos."
+      },
+      {
+        "titulo": "Tres atípicas al cierre",
+        "texto": "El meme del 27 de noviembre (1.087 interacciones), el concurso de La Casa de Alofoke 3 del 24 (306) y el reel de Navidad del 30 (197) se listan aparte como atípicas."
       }
     ],
     "puntos_categorias": [
       {
-        "titulo": "Mes centrado en referidos",
-        "texto": "Dos de las cuatro piezas propias promueven el programa de referidos; las otras dos son el Día de Muertos y un GRWM sobre enviar dinero desde casa."
+        "titulo": "Temporada y promoción, a partes iguales",
+        "texto": "De las 23 piezas típicas, 6 son de temporada (Thanksgiving y Navidad, entre otras) y 6 de promoción; les siguen 4 de concurso. Temporada (25,7 interacciones en promedio) y promoción (25,3) quedaron por encima del promedio de la cuenta (22,3); concurso, por debajo (15,8)."
       }
     ],
     "en": {
-      "resumen_ejecutivo": "From November 1 to 18, @sendwaveapp_latam published 4 own posts: 3 regular posts with 45 interactions (15 per post) on 121,834 followers, and one outlier, the November 4 T-shirt reel (42 interactions). From this month on, the account indicators count only the brand's own content; the 21 collaborations by 20 creators in the period are in the Creators tab, where a single post by @franknarra passed 9.7 million views.",
+      "resumen_ejecutivo": "From November 1 to 30, @sendwaveapp_latam published 26 own posts: 23 regular posts with 512 interactions (22.3 per post) on 124,259 followers, and 3 outliers, published between November 24 and 30 and aimed at the Dominican audience, which added up to 1,590 interactions. 18 of the 26 posts went out between November 23 and 30. From this month on, the account indicators count only the brand's own content; the 39 collaborations by 33 creators in the period are in the Creators tab, where a single post by @franknarra passed 12.1 million views.",
       "hallazgos_top": [
         {
           "categoria": "contexto",
@@ -124,20 +148,32 @@
         },
         {
           "categoria": "patron",
-          "dato": "Of the 4 own posts in the period, two promote the Viva LATAM referral program (T-shirt and credit for inviting 3 friends), one celebrates the Day of the Dead and another is a GRWM about sending money from home (November 16).",
-          "comparativo": "The November 4 reel about the T-shirt reached 18,831 views and 42 interactions; the November 7 one, with the same message, 1,713 views and 18 interactions.",
-          "interpretacion": "The same incentive performed very differently: the first presentation of the T-shirt connected more than its repetition.",
-          "implicacion": "Repeating the referral message without a new angle tends to wear out interest.",
+          "dato": "The month's 3 outlier posts all speak to the Dominican audience: the November 27 meme about remittances (1,087 interactions: 1,000 likes and 87 comments), the La Casa de Alofoke 3 contest on November 24 (306) and the November 30 Christmas reel (197 interactions and 5,475 views).",
+          "comparativo": "Together they added up to 1,590 interactions, three times the 512 of the month's 23 regular posts. The Dominican Republic is the country with the most followers of the account (28.4%).",
+          "interpretacion": "Dominican humor and references (La Casa de Alofoke, local expressions) connected far more than the rest of the content. As with any outlier, there may be paid media behind them; even so, all three share the same tone.",
+          "implicacion": "Content made for the Dominican Republic is currently what moves the account the most.",
           "recomendacion": {
-            "accion": "Alternate the referral message with stories of users who already received the T-shirt or the credit.",
+            "accion": "Keep a steady line of posts in a Dominican tone and confirm which of the three were boosted, to separate the effect of the content from that of the spend.",
+            "prioridad": "alta",
+            "esfuerzo": "bajo"
+          }
+        },
+        {
+          "categoria": "patron",
+          "dato": "The November 4 reel that introduced the Viva LATAM referral program T-shirt is the most viewed own post of the month: 18,845 views and 42 interactions, more than half of the 33,985 views of the regular reels.",
+          "comparativo": "The end-of-month referral reminders, posted as photos, were among the posts with the fewest interactions: 11 for the message to share the code (November 27) and 7 for the last day to complete the 3 referrals (November 28).",
+          "interpretacion": "The incentive worked at launch; repeated as a reminder and as a photo, it lost strength.",
+          "implicacion": "Repeating the referral message without a new angle or format tends to wear out interest.",
+          "recomendacion": {
+            "accion": "In the next referral campaign, alternate the announcement with stories of users who already received the T-shirt or the credit, as reels.",
             "prioridad": "media",
             "esfuerzo": "medio"
           }
         },
         {
           "categoria": "brecha",
-          "dato": "The engagement rate of own content is 0.01% (15 interactions per post on 121,834 followers).",
-          "comparativo": "Collaborations in the same period added up to 3,643 comments and 756,604 likes across 21 posts, most of them on a single post by @franknarra.",
+          "dato": "The engagement rate of own content is 0.02% (22.3 interactions per regular post on 124,259 followers).",
+          "comparativo": "Collaborations in the same period added up to 4,997 comments and 1,071,542 likes across 39 posts; 94% of those likes come from a single post by @franknarra.",
           "interpretacion": "The audience reacts little to institutional content and strongly to creators' faces and voices, as in the baseline.",
           "implicacion": "Measuring own content alone makes clear how much the brand delivers by itself.",
           "recomendacion": {
@@ -148,8 +184,8 @@
         },
         {
           "categoria": "oportunidad",
-          "dato": "The post by @franknarra (November 9) passed 9.7 million views, more than 40 times the median of his other recent reels (~195K).",
-          "comparativo": "Of the other 9 collaborations with a comparison, only @giozamoraser (1.5×) and @mabortolanza (10.7× in interactions, photo) beat their usual performance; the rest were between 0.15× and 0.81×.",
+          "dato": "The post by @franknarra (November 9) passed 12.1 million views, more than 40 times the median of his other recent reels (~195K).",
+          "comparativo": "Of the other 9 collaborations with a comparison, only @giozamoraser (1.5×) and @mabortolanza (10.7× in interactions, carousel) beat their usual performance; the rest were between 0.15× and 0.81×. After @franknarra, the most viewed collaborations were by @crusita___ (747,446, November 18) and @jenniferfungenzi (303,690, November 3).",
           "interpretacion": "A collaboration's reach depends more on the post and the creator than on the number of collaborations.",
           "implicacion": "A few well-chosen posts can deliver more than many average collaborations.",
           "recomendacion": {
@@ -163,6 +199,14 @@
         {
           "title": "Two fronts, two readings",
           "body": "Evaluate own content and collaborations separately: the account indicators show what the brand produces; the Creators tab, what each creator contributes.",
+          "tags": [
+            "Low effort",
+            "High priority"
+          ]
+        },
+        {
+          "title": "Speak to the Dominican Republic",
+          "body": "Keep posting in a Dominican tone, the market with the most followers, and separate in each post the effect of the content from that of paid media.",
           "tags": [
             "Low effort",
             "High priority"
@@ -188,15 +232,15 @@
       "insights": [
         {
           "titulo": "New method from November",
-          "texto": "@sendwaveapp_latam's indicators count only its own content: 4 posts from November 1 to 18, 3 regular posts with 45 interactions and one outlier. Collaborations are reported separately, in the Creators tab."
+          "texto": "@sendwaveapp_latam's indicators count only its own content: 26 posts from November 1 to 30, 23 regular posts with 512 interactions and 3 outliers. Collaborations are reported separately, in the Creators tab."
+        },
+        {
+          "titulo": "A Dominican tone closed the month",
+          "texto": "The month's 3 outliers, published between November 24 and 30, speak to the Dominican audience and added up to 1,590 interactions, three times those of the 23 regular posts combined."
         },
         {
           "titulo": "An exceptional collaboration",
-          "texto": "The @franknarra post passed 9.7 million views, more than 40 times what his reels usually get."
-        },
-        {
-          "titulo": "The referral works at launch",
-          "texto": "The first post about the Viva LATAM T-shirt got 18,831 views; the second, with the same message, 1,713."
+          "texto": "The @franknarra post passed 12.1 million views, more than 40 times what his reels usually get."
         }
       ],
       "puntos_publicaciones": [
@@ -205,20 +249,24 @@
           "texto": "This month the list includes only @sendwaveapp_latam posts; creator posts are in the Creators tab."
         },
         {
-          "titulo": "The T-shirt opened strong",
-          "texto": "The November 4 reel has the highest own reach in the period: 18,831 views and 8 shares."
+          "titulo": "The T-shirt had the widest reach",
+          "texto": "The November 4 reel is the most viewed own post of the month: 18,845 views, more than half of the 33,985 views of the regular reels."
+        },
+        {
+          "titulo": "Three outliers at month-end",
+          "texto": "The November 27 meme (1,087 interactions), the La Casa de Alofoke 3 contest on the 24th (306) and the Christmas reel on the 30th (197) are listed separately as outliers."
         }
       ],
       "puntos_categorias": [
         {
-          "titulo": "A referral-focused month",
-          "texto": "Two of the four own posts promote the referral program; the other two are the Day of the Dead post and a GRWM about sending money from home."
+          "titulo": "Seasonal and promotion, in equal parts",
+          "texto": "Of the 23 regular posts, 6 are seasonal (Thanksgiving and Christmas, among others) and 6 are promotions, followed by 4 contests. Seasonal (25.7 interactions on average) and promotion (25.3) were above the account average (22.3); contests, below it (15.8)."
         }
       ]
     }
   },
   "ig_brasil": {
-    "resumen_ejecutivo": "Del 1 al 18 de noviembre, @sendwaveappbrasil publicó 5 piezas propias con 124 interacciones (25 por publicación) sobre 39.274 seguidores. Desde este mes los indicadores cuentan solo el contenido propio; las 6 colaboraciones de 3 creadores del período van en la pestaña Creadores.",
+    "resumen_ejecutivo": "Del 1 al 30 de noviembre, @sendwaveappbrasil publicó 13 piezas propias con 198 interacciones (15,2 por publicación) sobre 39.172 seguidores, sin publicaciones atípicas. 6 de las 13 salieron entre el 23 y el 29 de noviembre, la semana con menos interacciones por pieza. Desde este mes los indicadores cuentan solo el contenido propio; las 9 colaboraciones de 5 creadores del período van en la pestaña Creadores.",
     "hallazgos_top": [
       {
         "categoria": "contexto",
@@ -234,8 +282,8 @@
       },
       {
         "categoria": "patron",
-        "dato": "El reel VIVA LATAM del 11 de noviembre es la pieza propia más vista del período: 4.143 vistas y 47 interacciones.",
-        "comparativo": "Las otras cuatro piezas propias del período quedaron entre 435 y 686 vistas.",
+        "dato": "El reel VIVA LATAM del 11 de noviembre es la pieza propia más vista del mes: 4.308 vistas y 47 interacciones.",
+        "comparativo": "Los otros cinco reels propios del mes quedaron entre 230 y 833 vistas.",
         "interpretacion": "El orgullo por las raíces latinas conectó más que el mensaje de referidos por sí solo.",
         "implicacion": "La identidad cultural es una puerta de entrada más fuerte para el programa de referidos.",
         "recomendacion": {
@@ -245,10 +293,22 @@
         }
       },
       {
+        "categoria": "brecha",
+        "dato": "La semana del 23 al 29 de noviembre concentró 6 de las 13 piezas propias, pero solo 46 interacciones: 7,7 por publicación. Cuatro de esas seis fueron carruseles o fotos de referidos y de Thanksgiving, con entre 5 y 8 interacciones cada una.",
+        "comparativo": "Del 1 al 22 de noviembre, 7 piezas sumaron 152 interacciones (21,7 por publicación). En todo el mes, los reels promediaron 23,2 interacciones; las fotos, 10,2, y los carruseles, 6,0.",
+        "interpretacion": "Al cierre del mes se publicó más, pero en los formatos que menos conectan en la cuenta.",
+        "implicacion": "Más frecuencia no sumó interacciones: el formato pesó más que el volumen.",
+        "recomendacion": {
+          "accion": "Priorizar el reel para los mensajes de referidos y de temporada, y dejar fotos y carruseles para información puntual.",
+          "prioridad": "media",
+          "esfuerzo": "bajo"
+        }
+      },
+      {
         "categoria": "oportunidad",
-        "dato": "De las colaboraciones con comparación, solo una pieza de @fernandapontesoficial superó su desempeño habitual (2,4× en interacciones).",
-        "comparativo": "@tiagoskolusa quedó en 0,44× y @bymariusa en 0,73× de sus vistas habituales.",
-        "interpretacion": "En Brasil las colaboraciones del período rindieron por debajo de lo que esos creadores suelen lograr.",
+        "dato": "De las 4 colaboraciones con comparación, solo una pieza de @fernandapontesoficial superó su desempeño habitual (2,4× en interacciones): la convocatoria a la celebración de Tudo Delas en Boston.",
+        "comparativo": "@tiagoskolusa quedó en 0,44× y @bymariusa en 0,73× de sus vistas habituales; otra pieza de @fernandapontesoficial, en 0,85× de sus interacciones. La colaboración más vista del mes fue la de @lucaosnomundo (15 de noviembre), con 32.805 vistas.",
+        "interpretacion": "En Brasil, la mayoría de las colaboraciones del período rindió por debajo de lo que esos creadores suelen lograr.",
         "implicacion": "Hay margen para mejorar el encargo a creadores en este mercado.",
         "recomendacion": {
           "accion": "Revisar con los creadores de Brasil el formato y el mensaje de las piezas; el contenido de evento de Tudo Delas funcionó mejor.",
@@ -267,6 +327,14 @@
         ]
       },
       {
+        "title": "Reel antes que carrusel",
+        "body": "Llevar los recordatorios de referidos y las fechas especiales a reel: en noviembre, los reels promediaron 23,2 interacciones y los carruseles, 6,0.",
+        "tags": [
+          "Esfuerzo bajo",
+          "Prioridad media"
+        ]
+      },
+      {
         "title": "Afinar el encargo a creadores",
         "body": "Comparar cada pieza contra el desempeño habitual del creador y ajustar formato y mensaje.",
         "tags": [
@@ -278,31 +346,39 @@
     "insights": [
       {
         "titulo": "Nuevo método desde noviembre",
-        "texto": "Los indicadores de @sendwaveappbrasil cuentan solo su contenido propio: 5 piezas y 124 interacciones del 1 al 18 de noviembre."
+        "texto": "Los indicadores de @sendwaveappbrasil cuentan solo su contenido propio: 13 piezas y 198 interacciones del 1 al 30 de noviembre."
       },
       {
         "titulo": "VIVA LATAM lidera",
-        "texto": "El reel del 11 de noviembre sumó 4.143 vistas, unas ocho veces el promedio de las otras piezas propias."
+        "texto": "El reel del 11 de noviembre sumó 4.308 vistas, más de ocho veces el promedio de los otros cinco reels propios."
+      },
+      {
+        "titulo": "Más piezas, menos interacciones al cierre",
+        "texto": "La semana del 23 al 29 de noviembre tuvo 6 piezas y 7,7 interacciones por publicación, frente a 21,7 en las semanas anteriores."
       },
       {
         "titulo": "Creadores por debajo de lo habitual",
-        "texto": "La mayoría de las colaboraciones del período rindió menos que el contenido habitual de cada creador."
+        "texto": "Tres de las cuatro colaboraciones con comparación rindieron menos que el contenido habitual de cada creador."
       }
     ],
     "puntos_publicaciones": [
       {
         "titulo": "Solo contenido propio",
         "texto": "Este mes la lista incluye únicamente piezas de @sendwaveappbrasil; las de creadores están en la pestaña Creadores."
+      },
+      {
+        "titulo": "Sin atípicas",
+        "texto": "Ninguna pieza propia del mes superó el umbral de atípicas (56 interacciones): las 13 cuentan en los indicadores."
       }
     ],
     "puntos_categorias": [
       {
-        "titulo": "Promoción, alianza y tendencia",
-        "texto": "Tres de las cinco piezas propias son de promoción (referidos), una de alianza (colaboración con una ilustradora colombiana) y una de tendencia (vivir en modo BR, 16 de noviembre)."
+        "titulo": "Mes de promoción",
+        "texto": "9 de las 13 piezas propias son de promoción (69,2 %), con 15,3 interacciones en promedio y una mediana de 10. Las únicas de tendencia (vivir en modo BR, 16 de noviembre: 24 interacciones) y de alianza (colaboración con una ilustradora colombiana: 20) quedaron por encima del promedio de la cuenta (15,2)."
       }
     ],
     "en": {
-      "resumen_ejecutivo": "From November 1 to 18, @sendwaveappbrasil published 5 own posts with 124 interactions (25 per post) on 39,274 followers. From this month on, the indicators count only own content; the 6 collaborations by 3 creators in the period are in the Creators tab.",
+      "resumen_ejecutivo": "From November 1 to 30, @sendwaveappbrasil published 13 own posts with 198 interactions (15.2 per post) on 39,172 followers, with no outliers. 6 of the 13 went out between November 23 and 29, the week with the fewest interactions per post. From this month on, the indicators count only own content; the 9 collaborations by 5 creators in the period are in the Creators tab.",
       "hallazgos_top": [
         {
           "categoria": "contexto",
@@ -318,8 +394,8 @@
         },
         {
           "categoria": "patron",
-          "dato": "The VIVA LATAM reel from November 11 is the most viewed own post in the period: 4,143 views and 47 interactions.",
-          "comparativo": "The other four own posts in the period got between 435 and 686 views.",
+          "dato": "The VIVA LATAM reel from November 11 is the most viewed own post of the month: 4,308 views and 47 interactions.",
+          "comparativo": "The month's other five own reels got between 230 and 833 views.",
           "interpretacion": "Pride in Latin roots connected more than the referral message on its own.",
           "implicacion": "Cultural identity is a stronger entry point for the referral program.",
           "recomendacion": {
@@ -329,10 +405,22 @@
           }
         },
         {
+          "categoria": "brecha",
+          "dato": "The week of November 23 to 29 had 6 of the 13 own posts, but only 46 interactions: 7.7 per post. Four of those six were referral and Thanksgiving carousels or photos, with between 5 and 8 interactions each.",
+          "comparativo": "From November 1 to 22, 7 posts added up to 152 interactions (21.7 per post). Over the month, reels averaged 23.2 interactions; photos, 10.2; and carousels, 6.0.",
+          "interpretacion": "At month-end the account posted more, but in the formats that connect least.",
+          "implicacion": "More frequency did not add interactions: format mattered more than volume.",
+          "recomendacion": {
+            "accion": "Prioritize reels for referral and seasonal messages, and keep photos and carousels for specific information.",
+            "prioridad": "media",
+            "esfuerzo": "bajo"
+          }
+        },
+        {
           "categoria": "oportunidad",
-          "dato": "Among collaborations with a comparison, only one post by @fernandapontesoficial beat its usual performance (2.4× in interactions).",
-          "comparativo": "@tiagoskolusa came in at 0.44× and @bymariusa at 0.73× of their usual views.",
-          "interpretacion": "In Brazil, the period's collaborations performed below what these creators usually achieve.",
+          "dato": "Among the 4 collaborations with a comparison, only one post by @fernandapontesoficial beat its usual performance (2.4× in interactions): the call to the Tudo Delas celebration in Boston.",
+          "comparativo": "@tiagoskolusa came in at 0.44× and @bymariusa at 0.73× of their usual views; another @fernandapontesoficial post, at 0.85× of her usual interactions. The most viewed collaboration of the month was by @lucaosnomundo (November 15), with 32,805 views.",
+          "interpretacion": "In Brazil, most of the period's collaborations performed below what these creators usually achieve.",
           "implicacion": "There is room to improve creator briefs in this market.",
           "recomendacion": {
             "accion": "Review format and message with the Brazil creators; the Tudo Delas event content worked better.",
@@ -351,6 +439,14 @@
           ]
         },
         {
+          "title": "Reels before carousels",
+          "body": "Move referral reminders and special dates to reels: in November, reels averaged 23.2 interactions and carousels 6.0.",
+          "tags": [
+            "Low effort",
+            "Medium priority"
+          ]
+        },
+        {
           "title": "Sharpen creator briefs",
           "body": "Compare each post against the creator's usual performance and adjust format and message.",
           "tags": [
@@ -362,51 +458,71 @@
       "insights": [
         {
           "titulo": "New method from November",
-          "texto": "@sendwaveappbrasil's indicators count only its own content: 5 posts and 124 interactions from November 1 to 18."
+          "texto": "@sendwaveappbrasil's indicators count only its own content: 13 posts and 198 interactions from November 1 to 30."
         },
         {
           "titulo": "VIVA LATAM leads",
-          "texto": "The November 11 reel got 4,143 views, about eight times the average of the other own posts."
+          "texto": "The November 11 reel got 4,308 views, more than eight times the average of the other five own reels."
+        },
+        {
+          "titulo": "More posts, fewer interactions at month-end",
+          "texto": "The week of November 23 to 29 had 6 posts and 7.7 interactions per post, versus 21.7 in the previous weeks."
         },
         {
           "titulo": "Creators below their usual",
-          "texto": "Most collaborations in the period performed below each creator's usual content."
+          "texto": "Three of the four collaborations with a comparison performed below each creator's usual content."
         }
       ],
       "puntos_publicaciones": [
         {
           "titulo": "Own content only",
           "texto": "This month the list includes only @sendwaveappbrasil posts; creator posts are in the Creators tab."
+        },
+        {
+          "titulo": "No outliers",
+          "texto": "No own post this month passed the outlier threshold (56 interactions): all 13 count in the indicators."
         }
       ],
       "puntos_categorias": [
         {
-          "titulo": "Promotion, partnership and trend",
-          "texto": "Three of the five own posts are promotions (referrals), one is a partnership (collaboration with a Colombian illustrator) and one is a trend post (living \"BR mode\", November 16)."
+          "titulo": "A promotion month",
+          "texto": "9 of the 13 own posts are promotions (69.2%), with 15.3 interactions on average and a median of 10. The only trend post (living \"BR mode\", November 16: 24 interactions) and the only partnership post (collaboration with a Colombian illustrator: 20) were above the account average (15.2)."
         }
       ]
     }
   },
   "ig_rd": {
-    "resumen_ejecutivo": "@sendwaveapprd abrió el 12 de noviembre con una pieza de bienvenida a República Dominicana: 12 likes, 2 comentarios y 1 compartido, con 20 seguidores. Es una cuenta recién creada; sus cifras todavía no permiten sacar conclusiones de desempeño.",
+    "resumen_ejecutivo": "@sendwaveapprd abrió el 12 de noviembre con una pieza de bienvenida a República Dominicana (12 likes y 2 comentarios) y no volvió a publicar en el resto del mes; al 3 de diciembre tenía 20 seguidores. Es una cuenta recién creada; sus cifras todavía no permiten sacar conclusiones de desempeño.",
     "hallazgos_top": [
       {
         "categoria": "contexto",
-        "dato": "La cuenta de República Dominicana publicó su primera pieza el 12 de noviembre y tiene 20 seguidores.",
+        "dato": "Del 1 al 30 de noviembre, la cuenta de República Dominicana publicó una sola pieza, la de bienvenida del 12 de noviembre, y tiene 20 seguidores.",
         "comparativo": "Con una sola publicación, la tasa de engagement (70 %) no es comparable con la de LATAM ni Brasil.",
         "interpretacion": "Es el arranque de un mercado nuevo, no un indicador de rendimiento.",
         "implicacion": "Los primeros meses sirven para construir audiencia; la medición comparable empieza cuando haya volumen.",
         "recomendacion": {
-          "accion": "Apoyar el lanzamiento con creadores dominicanos y con las cuentas de LATAM, que ya tienen casi 122 mil seguidores.",
+          "accion": "Apoyar el lanzamiento con creadores dominicanos y con la cuenta de LATAM, que ya tiene más de 124 mil seguidores.",
           "prioridad": "alta",
           "esfuerzo": "medio"
+        }
+      },
+      {
+        "categoria": "oportunidad",
+        "dato": "Mientras tanto, el contenido dominicano salió por @sendwaveapp_latam: la etiqueta #SendwaveappRD aparece 7 veces en sus publicaciones típicas de noviembre, y sus 3 atípicas del mes, todas en tono dominicano, sumaron 1.590 interacciones.",
+        "comparativo": "En @sendwaveapp_latam, el 28,4 % de los seguidores vive en República Dominicana.",
+        "interpretacion": "Hoy la conversación con el público dominicano ocurre en la cuenta de LATAM, no en la de República Dominicana.",
+        "implicacion": "Si @sendwaveapprd va a ser el canal del mercado, necesita recibir parte de ese contenido o al menos aparecer mencionada en él.",
+        "recomendacion": {
+          "accion": "Definir qué contenido dominicano va en cada cuenta y mencionar @sendwaveapprd en las piezas dominicanas de LATAM.",
+          "prioridad": "alta",
+          "esfuerzo": "bajo"
         }
       }
     ],
     "recomendaciones": [
       {
         "title": "Impulsar el arranque",
-        "body": "Mencionar la cuenta de RD desde @sendwaveapp_latam y sumar creadores dominicanos en las primeras semanas.",
+        "body": "Mencionar la cuenta de RD desde @sendwaveapp_latam, sobre todo en las piezas en tono dominicano, y sumar creadores dominicanos en las primeras semanas.",
         "tags": [
           "Esfuerzo medio",
           "Prioridad alta"
@@ -416,31 +532,43 @@
     "insights": [
       {
         "titulo": "Cuenta nueva",
-        "texto": "@sendwaveapprd publicó su primera pieza el 12 de noviembre; con 20 seguidores, sus indicadores todavía no son comparables."
+        "texto": "@sendwaveapprd publicó solo su pieza de bienvenida (12 de noviembre) en todo el mes; con 20 seguidores, sus indicadores todavía no son comparables."
       }
     ],
     "puntos_publicaciones": [],
     "puntos_categorias": [],
     "en": {
-      "resumen_ejecutivo": "@sendwaveapprd launched on November 12 with a welcome post to the Dominican Republic: 12 likes, 2 comments and 1 share, with 20 followers. It is a newly created account; its figures do not yet support performance conclusions.",
+      "resumen_ejecutivo": "@sendwaveapprd launched on November 12 with a welcome post to the Dominican Republic (12 likes and 2 comments) and did not post again for the rest of the month; as of December 3 it had 20 followers. It is a newly created account; its figures do not yet support performance conclusions.",
       "hallazgos_top": [
         {
           "categoria": "contexto",
-          "dato": "The Dominican Republic account published its first post on November 12 and has 20 followers.",
+          "dato": "From November 1 to 30, the Dominican Republic account published a single post, the November 12 welcome post, and has 20 followers.",
           "comparativo": "With a single post, its engagement rate (70%) is not comparable with LATAM or Brazil.",
           "interpretacion": "This is the start of a new market, not a performance indicator.",
           "implicacion": "The first months are for building an audience; comparable measurement starts once there is volume.",
           "recomendacion": {
-            "accion": "Support the launch with Dominican creators and with the LATAM account, which already has almost 122K followers.",
+            "accion": "Support the launch with Dominican creators and with the LATAM account, which already has more than 124K followers.",
             "prioridad": "alta",
             "esfuerzo": "medio"
+          }
+        },
+        {
+          "categoria": "oportunidad",
+          "dato": "Meanwhile, Dominican content went out through @sendwaveapp_latam: the #SendwaveappRD hashtag appears 7 times in its regular November posts, and its 3 outliers of the month, all in a Dominican tone, added up to 1,590 interactions.",
+          "comparativo": "On @sendwaveapp_latam, 28.4% of followers live in the Dominican Republic.",
+          "interpretacion": "Today the conversation with the Dominican audience happens on the LATAM account, not on the Dominican Republic one.",
+          "implicacion": "If @sendwaveapprd is to be the market's channel, it needs to get part of that content or at least be mentioned in it.",
+          "recomendacion": {
+            "accion": "Define which Dominican content goes on each account and mention @sendwaveapprd in LATAM's Dominican posts.",
+            "prioridad": "alta",
+            "esfuerzo": "bajo"
           }
         }
       ],
       "recomendaciones": [
         {
           "title": "Boost the launch",
-          "body": "Mention the DR account from @sendwaveapp_latam and add Dominican creators in the first weeks.",
+          "body": "Mention the DR account from @sendwaveapp_latam, especially in Dominican-tone posts, and add Dominican creators in the first weeks.",
           "tags": [
             "Medium effort",
             "High priority"
@@ -450,7 +578,7 @@
       "insights": [
         {
           "titulo": "New account",
-          "texto": "@sendwaveapprd published its first post on November 12; with 20 followers, its indicators are not yet comparable."
+          "texto": "@sendwaveapprd published only its welcome post (November 12) during the whole month; with 20 followers, its indicators are not yet comparable."
         }
       ],
       "puntos_publicaciones": [],
