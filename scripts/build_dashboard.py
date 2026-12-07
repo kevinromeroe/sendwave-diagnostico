@@ -192,6 +192,23 @@ def load_posts(sb: Supabase, client_id: str) -> list[dict]:
     return out
 
 
+def _colaboraciones_previas(cfg: dict) -> set:
+    path = ROOT / "config" / "clients" / f"{cfg['client']['id']}_colaboraciones_previas.json"
+    return set(json.loads(path.read_text(encoding="utf-8")).get("codigos", {})) if path.exists() else set()
+
+
+def comparables(posts: list[dict], cfg: dict, period: str) -> list[dict]:
+    """Desde el cambio de método (separar_desde) los meses anteriores se comparan con la misma regla:
+    las colaboraciones de antes pasan a <cuenta>_creadores. Kevin, 7-dic-2026: comparar SIEMPRE contra el mes anterior."""
+    desde = (cfg.get("influencer_marketing") or {}).get("separar_desde")
+    if not desde or period < desde:
+        return posts
+    previas, keys = _colaboraciones_previas(cfg), {ch["key"] for ch in cfg["channels"]}
+    codigo = lambda p: p["url"].rstrip("/").rsplit("/", 1)[-1]
+    return [{**p, "platform": f"{p['platform']}_creadores"} if p["platform"] in keys and codigo(p) in previas else p
+            for p in posts]
+
+
 def in_window(posts: list[dict], start, end) -> list[dict]:
     return [p for p in posts if start <= p["ts"] <= end]
 
@@ -694,7 +711,7 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
             prev_label = f"1 {mes_es}" if pe.day == 1 else f"1–{pe.day} {mes_es}"
             prev_label_en = f"{mes_en} 1" if pe.day == 1 else f"{mes_en} 1–{pe.day}"
             parcial = {"hasta": hasta.isoformat(), "dias": dias}
-        prev_posts = in_window(all_posts, ps, pe)
+        prev_posts = in_window(comparables(all_posts, cfg, period), ps, pe)
         prev_acc = load_accounts(sb, client_id, prev, diag_id)
 
     followers_hist = followers_by_month(sb, client_id)
@@ -711,14 +728,14 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
             hist = {m: v for m, v in followers_hist.get(key, {}).items() if m <= end.strftime("%Y-%m")}
             if hist:
                 b["account"] = {**b["account"], "seguidores": hist[max(hist)]}
-        b["tendencia"] = monthly_trend(cfg, key, all_posts, followers_hist.get(key, {}), end, an)
+        b["tendencia"] = monthly_trend(cfg, key, comparables(all_posts, cfg, period), followers_hist.get(key, {}), end, an)
         b["category_analysis"] = category_analysis(by_ch[key], an)
         b["deltas"] = None
         if prev:
             pb = channel_block([p for p in prev_posts if p["platform"] == key], an, ps, pe)
             b["deltas"] = compute_deltas(b, pb, b["account"], prev_acc.get(key))
-        if (cfg.get("influencer_marketing") or {}).get("separar_desde") == period:
-            # Mes del cambio de método: el mes anterior incluía colaboraciones, la comparación sería ruido
+        if (cfg.get("influencer_marketing") or {}).get("separar_desde") == period and not _colaboraciones_previas(cfg):
+            # Mes del cambio de método sin la lista de colaboraciones previas: la comparación sería ruido
             b["deltas"] = None
             b["cambio_metodo"] = True
         b["resumen_html"] = resumen_html(ch, b, b["account"], P.short_label(cfg, period))

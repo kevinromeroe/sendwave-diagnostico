@@ -953,9 +953,9 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
   M.forEach(m => {
     const s = T[m.k];
     const idx = s.map((v, i) => (v === null || v === undefined) ? -1 : i).filter(i => i >= 0);
-    // Se compara el primer y el último mes completos con dato
+    // Kevin, 7-dic-2026: se compara SIEMPRE contra el mes anterior (último mes completo frente al anterior)
     const cmp = idx.filter(i => !T.parcial[i]);
-    const i0 = cmp[0], i1 = cmp[cmp.length - 1];
+    const i0 = cmp[cmp.length - 2], i1 = cmp[cmp.length - 1];
     const last = idx.length ? s[idx[idx.length - 1]] : null;
     let delta = `<div class="t-delta"></div>`;
     if (cmp.length >= 2 && s[i0]) {
@@ -990,8 +990,8 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
       });
     }
   });
-  if (frases.length) learn("l-trend", L(`Entre ${rango} (meses completos): ${frases.join(", ")}.`,
-                                        `Between ${rango} (full months): ${frases.join(", ")}.`));
+  if (frases.length) learn("l-trend", L(`Frente al mes anterior (${rango}): ${frases.join(", ")}.`,
+                                        `Versus the previous month (${rango}): ${frases.join(", ")}.`));
 })();
 
 // ════════════════════════════════════════════════════════════
