@@ -413,6 +413,15 @@ def _creators_extra(cfg: dict | None) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def _creators_perfiles(cfg: dict | None) -> dict:
+    """Foto, seguidores y nombre de cada creador (config/clients/<cliente>_perfiles.json; fotos en assets/creadores/).
+    Se llenan desde el OptiPlex con el lector sin sesión (Instagram cambia los enlaces de sus fotos: se guardan aquí)."""
+    if not cfg:
+        return {}
+    path = ROOT / "config" / "clients" / f"{cfg['client']['id']}_perfiles.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def creators_block(ps: list[dict], cfg: dict | None = None) -> dict:
     """Contenido de creadores: publicaciones de otras cuentas en colaboración con la cuenta.
 
@@ -421,6 +430,7 @@ def creators_block(ps: list[dict], cfg: dict | None = None) -> dict:
     """
     rows = sorted(ps, key=lambda p: -(p["likes"] + p["comments"]))
     extra = _creators_extra(cfg)
+    perfiles = _creators_perfiles(cfg)
     emv_v = ((cfg or {}).get("influencer_marketing") or {}).get("emv") or {}
 
     def emv(p):
@@ -433,7 +443,7 @@ def creators_block(ps: list[dict], cfg: dict | None = None) -> dict:
     for p in rows:
         h = p.get("dueno") or "—"
         f = fichas.setdefault(h, {"creador": h, "piezas": 0, "likes": 0, "comentarios": 0, "compartidos": 0,
-                                  "vistas": 0, "comparacion": [], "conversacion": []})
+                                  "vistas": 0, "comparacion": [], "conversacion": [], "perfil": perfiles.get(h, {})})
         f["piezas"] += 1
         f["likes"] += p["likes"]
         f["comentarios"] += p["comments"]
@@ -461,6 +471,7 @@ def creators_block(ps: list[dict], cfg: dict | None = None) -> dict:
             "creador": p.get("dueno"), "url": p["url"], "fecha": p["ts"].strftime("%Y-%m-%d"),
             "tipo": p["type"], "caption": p["caption"], "likes": None if p.get("likes_ocultos") else p["likes"],
             "comentarios": p["comments"], "compartidos": p["shares"], "views": p.get("views"), "emv": emv(p),
+            "foto": (perfiles.get(p.get("dueno")) or {}).get("foto"),
         } for p in rows],
     }
 

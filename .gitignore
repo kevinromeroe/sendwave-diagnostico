@@ -33,6 +33,10 @@
 /assets/thumbs/*
 !/assets/thumbs/*.jpg
 !/assets/thumbs/*.png
+# Fotos de perfil públicas de los creadores (7-dic-2026)
+!/assets/creadores/
+/assets/creadores/*
+!/assets/creadores/*.jpg
 
 # -------------------------------------------------------------
 # Código del pipeline (versionado)
@@ -111,6 +115,8 @@
 # Excepción explícita: fixtures de tests sí versionados (sin datos sensibles)
 !/tests/fixtures/
 !/tests/fixtures/**
+!/tests/
+!/tests/*.py
 
 
 # -------------------------------------------------------------

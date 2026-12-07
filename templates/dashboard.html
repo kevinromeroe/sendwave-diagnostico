@@ -382,13 +382,28 @@
     .hm-cell { font-size: 7px !important; min-height: 15px !important; }
     footer { display: none !important; }  /* evita una última página solo con el pie */
   }
-  .cr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
-  .cr-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; background: #fff; }
-  .cr-card h4 { margin: 0 0 6px; font-size: 15px; }
-  .cr-card .cr-nums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
-  .cr-card .cr-nums strong { color: var(--ink); }
-  .cr-card .cr-vs { margin-top: 10px; font-size: 13px; }
-  .cr-card blockquote { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--line); font-size: 12.5px; color: #444; }
+  .cr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-top: 14px; }
+  .cr-card { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(17,17,17,.04); }
+  .cr-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .cr-ava { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; background: var(--bg-soft); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--brand); }
+  .cr-ava.ini { display: grid; place-items: center; font: 22px var(--font-display); color: var(--brand); }
+  .cr-id { min-width: 0; }
+  .cr-id a { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cr-id a:hover { color: var(--brand); }
+  .cr-id small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cr-rank { position: absolute; top: 14px; right: 16px; font: 13px var(--font-display); color: var(--muted); letter-spacing: .5px; }
+  .cr-hero { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; background: var(--bg-soft); border-radius: 10px; }
+  .cr-hero b { font: 34px/1 var(--font-display); color: var(--ink); letter-spacing: .3px; }
+  .cr-hero span { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .6px; }
+  .cr-x { font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .cr-x.up { background: #e6f4ea; color: #1e6b2a; } .cr-x.down { background: #fdecea; color: #b3261e; }
+  .cr-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .cr-nums div { padding: 6px 2px; border-right: 1px solid var(--line); } .cr-nums div:last-child { border-right: 0; }
+  .cr-nums strong { display: block; font-size: 15px; color: var(--ink); }
+  .cr-nums span { font-size: 11px; color: var(--muted); }
+  .cr-vs { font-size: 12px; color: var(--muted); margin-top: -6px; }
+  .cr-card blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: #fffdf2; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #444; }
+  .cr-mini { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; }
 </style>
 </head>
 <body>
@@ -1109,26 +1124,31 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
   n.innerHTML = L("Likes, comentarios y vistas exactos de cada pieza; compartidos leídos de Instagram con sesión iniciada. La comparación frente al contenido habitual usa la mediana de las publicaciones recientes del creador (reels: vistas; fotos: interacciones).",
                   "Exact likes, comments and views per post; shares read from Instagram while signed in. The comparison with usual content uses the median of the creator's recent posts (reels: views; photos: interactions).");
   const fmtK = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(v);
-  document.getElementById("cr-fichas").innerHTML = (C.fichas || []).map(f => {
-    const vs = (f.comparacion || []).map(c => {
-      const up = c.veces >= 1, col = up ? "#2f7d32" : "#c33";
-      const que = c.metodo === "vistas" ? L("vistas", "views") : L("interacciones", "interactions");
-      return `<div class="cr-vs">${L("Frente a su contenido habitual", "Versus their usual content")}: <strong style="color:${col}">${String(c.veces).replace(".", EN ? "." : ",")}×</strong>
-        <span style="color:var(--muted)">(${fmtK(c.valor_pieza)} ${que} ${L("vs mediana de", "vs median of")} ${fmtK(c.mediana_habitual)})</span></div>`;
-    }).join("");
-    const conv = (f.conversacion || []).map(c => `<blockquote>“${esc(c.texto)}”${c.likes ? ` <span style="color:var(--muted)">· ${fmt(c.likes)} ♥</span>` : ""}</blockquote>`).join("");
-    return `<div class="cr-card"><h4><a href="https://www.instagram.com/${esc(f.creador)}/" target="_blank" rel="noopener">@${esc(f.creador)}</a></h4>
-      <div class="cr-nums"><span><strong>${fmt(f.piezas)}</strong> ${L(f.piezas === 1 ? "pieza" : "piezas", f.piezas === 1 ? "post" : "posts")}</span>
-      <span><strong>${fmt(f.likes)}</strong> likes</span><span><strong>${fmt(f.comentarios)}</strong> ${L("coments", "comments")}</span>
-      <span><strong>${fmt(f.compartidos)}</strong> ${L("compartidos", "shares")}</span>${f.vistas ? `<span><strong>${fmtK(f.vistas)}</strong> ${L("vistas", "views")}</span>` : ""}</div>
-      ${vs}${conv ? `<div style="margin-top:10px;font-size:12px;color:var(--muted)">${L("Lo que más se comentó", "Top comments")}</div>${conv}` : ""}</div>`;
+  const ava = (u, cls, foto) => foto ? `<img class="${cls}" src="${esc(foto)}" alt="" loading="lazy">` : (cls === "cr-ava" ? `<div class="cr-ava ini">${esc(u[0].toUpperCase())}</div>` : "");
+  const top = c => { const t = c.texto || ""; return t.length > 140 ? t.slice(0, 140) + "…" : t; };
+  document.getElementById("cr-fichas").innerHTML = (C.fichas || []).map((f, i) => {
+    const p = f.perfil || {};
+    const inter = (f.likes || 0) + (f.comentarios || 0);
+    const hero = f.vistas ? [fmtK(f.vistas), L("vistas", "views")] : [fmtK(inter), L("interacciones", "interactions")];
+    const c = (f.comparacion || [])[0];
+    const badge = c ? `<span class="cr-x ${c.veces >= 1 ? "up" : "down"}">${String(c.veces).replace(".", EN ? "." : ",")}× ${L("su habitual", "their usual")}</span>` : "";
+    const vs = c ? `<div class="cr-vs">${fmtK(c.valor_pieza)} ${c.metodo === "vistas" ? L("vistas", "views") : L("interacciones", "interactions")} ${L("frente a una mediana de", "vs a median of")} ${fmtK(c.mediana_habitual)}</div>` : "";
+    const conv = (f.conversacion || []).filter(x => (x.texto || "").replace(/[\p{Emoji}\s]/gu, "").length > 3).slice(0, 1)
+      .map(x => `<blockquote>“${esc(top(x))}”${x.likes ? ` <span style="color:var(--muted)">· ${fmt(x.likes)} ♥</span>` : ""}</blockquote>`).join("");
+    return `<div class="cr-card"><span class="cr-rank">#${i + 1}</span>
+      <div class="cr-head">${ava(f.creador, "cr-ava", p.foto)}<div class="cr-id"><a href="https://www.instagram.com/${esc(f.creador)}/" target="_blank" rel="noopener">@${esc(f.creador)}</a>
+        <small>${p.seguidores ? fmtK(p.seguidores) + " " + L("seguidores", "followers") : ""}${p.nombre ? " · " + esc(p.nombre) : ""}</small></div></div>
+      <div class="cr-hero"><div><b>${hero[0]}</b> <span>${hero[1]}</span></div>${badge}</div>${vs}
+      <div class="cr-nums"><div><strong>${fmt(f.piezas)}</strong><span>${L(f.piezas === 1 ? "pieza" : "piezas", f.piezas === 1 ? "post" : "posts")}</span></div>
+        <div><strong>${fmtK(f.likes)}</strong><span>likes</span></div><div><strong>${fmtK(f.comentarios)}</strong><span>${L("coments", "comments")}</span></div>
+        <div><strong>${fmtK(f.compartidos)}</strong><span>${L("compartidos", "shares")}</span></div></div>${conv}</div>`;
   }).join("");
   const head = `<thead><tr><th>${L("Fecha", "Date")}</th><th>${L("Creador", "Creator")}</th><th>${L("Formato", "Format")}</th><th>Caption</th><th class="num">Likes</th><th class="num">${L("Coments", "Comments")}</th><th class="num">${L("Compartidos", "Shares")}</th><th class="num">${L("Vistas", "Views")}</th><th></th></tr></thead>`;
   document.getElementById("t-creadores").innerHTML = head + "<tbody>" + C.publicaciones.map(x => {
     const c = x.caption || "";
     const cap = c.length > 160 ? c.slice(0, 160) + "…" : c;
     const likes = x.likes == null ? `<span style="color:var(--muted)">${L("ocultos", "hidden")}</span>` : fmt(x.likes);
-    const who = x.creador ? `<a href="https://www.instagram.com/${esc(x.creador)}/" target="_blank" rel="noopener">@${esc(x.creador)}</a>` : "—";
+    const who = x.creador ? `${ava(x.creador, "cr-mini", x.foto)}<a href="https://www.instagram.com/${esc(x.creador)}/" target="_blank" rel="noopener">@${esc(x.creador)}</a>` : "—";
     return `<tr><td style="white-space:nowrap">${x.fecha}</td><td>${who}</td><td><span class="pill">${esc(prettyType(x.tipo))}</span></td>
       <td class="caption">${esc(cap)}</td><td class="num">${likes}</td><td class="num">${fmt(x.comentarios)}</td>
       <td class="num">${fmt(x.compartidos)}</td><td class="num">${x.views == null ? "—" : fmt(x.views)}</td>
