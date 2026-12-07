@@ -423,56 +423,116 @@
    }
   }
  ],
- "hallazgos": [
-  {
-   "titulo": "SendWave tiene la conversación más limpia del grupo.",
-   "texto": "Solo el 3 % de los comentarios de SendWave Latam y el 1 % de SendWave Brasil son negativos. En Wise Brasil son el 35 %, en Remitly el 24 % y en Western Union el 23 %."
+ "segmentos": {
+  "ig_latam": {
+   "cuenta": "sendwaveapp_latam",
+   "hallazgos": [
+    {
+     "titulo": "SendWave Latam tiene una de las conversaciones más limpias del grupo.",
+     "texto": "Solo el 3 % de sus 777 comentarios son negativos. En Wise Brasil son el 35 %, en Remitly el 24 % y en Western Union el 23 %."
+    },
+    {
+     "titulo": "En la competencia la queja es la misma: plata que no llega.",
+     "texto": "En Wise Brasil, Remitly y Western Union el tema negativo número uno es un problema con un envío: dinero retenido, verificaciones que se repiten y demoras de días. Es el espacio para que SendWave hable de rapidez y confianza."
+    },
+    {
+     "titulo": "SendWave Latam lidera en volumen y en vistas.",
+     "texto": "Publicó 63 piezas en noviembre, más que cualquier competidor, y su reel típico llega a 10 mil vistas, el más alto del grupo (Taptap Send Brasil: 8.680; Western Union: 6.605)."
+    },
+    {
+     "titulo": "La tasa de interacción es baja para su tamaño.",
+     "texto": "Su publicación típica logra 57 interacciones con 125 mil seguidores (0,05 %). Taptap Send Brasil llega al 0,49 %. Hay espacio para piezas que inviten a comentar."
+    },
+    {
+     "titulo": "Tuvo el golpe viral del mes, pero es uno solo.",
+     "texto": "La colaboración con @franknarra sumó 1,1 millones de interacciones, casi 18 veces la mejor de Remitly (61 mil). Sin ella, la interacción típica se mantiene en 57 por publicación."
+    },
+    {
+     "titulo": "La gente habla de emoción y familia.",
+     "texto": "Es el tema positivo que más se repite en los comentarios de SendWave Latam (31 menciones), por encima de la app y la experiencia (18)."
+    }
+   ],
+   "hallazgos_en": [
+    {
+     "titulo": "SendWave Latam has one of the cleanest conversations in the group.",
+     "texto": "Only 3% of its 777 comments are negative. Wise Brasil has 35%, Remitly 24% and Western Union 23%."
+    },
+    {
+     "titulo": "Competitors' customers complain about the same thing: money that doesn't arrive.",
+     "texto": "At Wise Brasil, Remitly and Western Union the top negative topic is a problem with a transfer: held funds, repeated verifications and delays of several days. This is the space for SendWave to talk about speed and trust."
+    },
+    {
+     "titulo": "SendWave Latam leads in volume and views.",
+     "texto": "It published 63 posts in November, more than any competitor, and its typical reel reaches 10K views, the highest in the group (Taptap Send Brasil: 8,680; Western Union: 6,605)."
+    },
+    {
+     "titulo": "Its engagement rate is low for its size.",
+     "texto": "Its typical post gets 57 interactions with 125K followers (0.05%). Taptap Send Brasil reaches 0.49%. There is room for posts that invite comments."
+    },
+    {
+     "titulo": "It had the viral hit of the month, but only one.",
+     "texto": "The collaboration with @franknarra added up to 1.1 million interactions, almost 18 times Remitly's best (61K). Without it, typical engagement stays at 57 per post."
+    },
+    {
+     "titulo": "People talk about emotion and family.",
+     "texto": "It is the most repeated positive topic in SendWave Latam's comments (31 mentions), ahead of the app and experience (18)."
+    }
+   ]
   },
-  {
-   "titulo": "La gente se queja de lo mismo en la competencia: plata que no llega.",
-   "texto": "En Wise Brasil, Remitly y Western Union el tema negativo número uno es un problema con un envío: dinero retenido, verificaciones que se repiten y demoras de días. Es el espacio para que SendWave hable de rapidez y confianza."
-  },
-  {
-   "titulo": "Taptap Send es el rival directo en Brasil, y hoy va adelante.",
-   "texto": "Tiene los mismos seguidores que SendWave Brasil (39 mil), pero su publicación típica logra 7 veces más interacción (193 frente a 26) y su reel típico 6,6 veces más vistas (8.680 frente a 1.305). Su punto débil: 14 quejas porque la app se cae o queda en mantenimiento."
-  },
-  {
-   "titulo": "SendWave Latam lidera en volumen y en vistas.",
-   "texto": "Publicó 63 piezas en noviembre, más que cualquier competidor, y su reel típico llega a 10 mil vistas, el más alto del grupo. Su tasa de interacción (0,05 %) es baja para su tamaño: hay espacio para piezas que inviten a comentar."
-  },
-  {
-   "titulo": "Las cuentas globales tienen mucho público y poca interacción.",
-   "texto": "Western Union, Remitly y MoneyGram suman 750 mil seguidores, pero su publicación típica no pasa de 73 interacciones. Su tamaño no se traduce en conversación."
-  },
-  {
-   "titulo": "El precio está en la conversación.",
-   "texto": "En SendWave Brasil, el único comentario que compara marcas dice que Taptap Send paga más. Vale la pena mostrar el tipo de cambio de SendWave frente al de Taptap Send en Brasil."
+  "ig_brasil": {
+   "cuenta": "sendwaveappbrasil",
+   "hallazgos": [
+    {
+     "titulo": "SendWave Brasil tiene la conversación más limpia del grupo.",
+     "texto": "Solo el 1 % de sus 178 comentarios es negativo. En Wise Brasil son el 35 %, en Remitly el 24 % y en Western Union el 23 %."
+    },
+    {
+     "titulo": "Taptap Send es el rival directo, y hoy va adelante.",
+     "texto": "Tiene los mismos seguidores que SendWave Brasil (39 mil), pero su publicación típica logra 7 veces más interacción (193 frente a 26) y su reel típico 6,6 veces más vistas (8.680 frente a 1.305). Su punto débil: 14 quejas porque la app se cae o queda en mantenimiento."
+    },
+    {
+     "titulo": "Taptap Send publica casi el doble.",
+     "texto": "En noviembre publicó 39 piezas frente a 22 de SendWave Brasil."
+    },
+    {
+     "titulo": "Wise Brasil tiene alcance, pero una conversación muy negativa.",
+     "texto": "Con solo 13 publicaciones, su reel típico llega a 6.734 vistas, 5 veces el de SendWave Brasil. Pero el 35 % de sus comentarios son quejas: dinero retenido, verificaciones y cuentas bloqueadas. Es el espacio para que SendWave hable de rapidez y confianza."
+    },
+    {
+     "titulo": "El precio está en la conversación.",
+     "texto": "El único comentario que compara marcas en SendWave Brasil dice que Taptap Send paga más. Vale la pena mostrar el tipo de cambio de SendWave frente al de Taptap Send."
+    },
+    {
+     "titulo": "Las cuentas globales tienen mucho público y poca interacción.",
+     "texto": "Western Union, Remitly y MoneyGram suman 750 mil seguidores, pero su publicación típica no pasa de 73 interacciones."
+    }
+   ],
+   "hallazgos_en": [
+    {
+     "titulo": "SendWave Brasil has the cleanest conversation in the group.",
+     "texto": "Only 1% of its 178 comments is negative. Wise Brasil has 35%, Remitly 24% and Western Union 23%."
+    },
+    {
+     "titulo": "Taptap Send is the direct rival, and it is ahead today.",
+     "texto": "It has the same followers as SendWave Brasil (39K), but its typical post gets 7 times more interactions (193 vs 26) and its typical reel 6.6 times more views (8,680 vs 1,305). Its weak spot: 14 complaints because the app goes down or is under maintenance."
+    },
+    {
+     "titulo": "Taptap Send posts almost twice as much.",
+     "texto": "In November it published 39 posts versus 22 from SendWave Brasil."
+    },
+    {
+     "titulo": "Wise Brasil has reach, but a very negative conversation.",
+     "texto": "With only 13 posts, its typical reel reaches 6,734 views, 5 times SendWave Brasil's. But 35% of its comments are complaints: held funds, verifications and blocked accounts. This is the space for SendWave to talk about speed and trust."
+    },
+    {
+     "titulo": "Price is part of the conversation.",
+     "texto": "The only comment comparing brands on SendWave Brasil says Taptap Send pays more. It is worth showing SendWave's exchange rate against Taptap Send's."
+    },
+    {
+     "titulo": "Global accounts have a large audience and little interaction.",
+     "texto": "Western Union, Remitly and MoneyGram add up to 750K followers, but their typical post gets no more than 73 interactions."
+    }
+   ]
   }
- ],
- "hallazgos_en": [
-  {
-   "titulo": "SendWave has the cleanest conversation in the group.",
-   "texto": "Only 3% of SendWave Latam comments and 1% of SendWave Brasil comments are negative. Wise Brasil has 35%, Remitly 24% and Western Union 23%."
-  },
-  {
-   "titulo": "Competitors' customers complain about the same thing: money that doesn't arrive.",
-   "texto": "At Wise Brasil, Remitly and Western Union the top negative topic is a problem with a transfer: held funds, repeated verifications and delays of several days. This is the space for SendWave to talk about speed and trust."
-  },
-  {
-   "titulo": "Taptap Send is the direct rival in Brazil, and it is ahead today.",
-   "texto": "It has the same followers as SendWave Brasil (39K), but its typical post gets 7 times more interactions (193 vs 26) and its typical reel 6.6 times more views (8,680 vs 1,305). Its weak spot: 14 complaints because the app goes down or is under maintenance."
-  },
-  {
-   "titulo": "SendWave Latam leads in volume and views.",
-   "texto": "It published 63 posts in November, more than any competitor, and its typical reel reaches 10K views, the highest in the group. Its engagement rate (0.05%) is low for its size: there is room for posts that invite comments."
-  },
-  {
-   "titulo": "Global accounts have a large audience and little interaction.",
-   "texto": "Western Union, Remitly and MoneyGram add up to 750K followers, but their typical post gets no more than 73 interactions. Their size does not turn into conversation."
-  },
-  {
-   "titulo": "Price is part of the conversation.",
-   "texto": "On SendWave Brasil, the only comment comparing brands says Taptap Send pays more. It is worth showing SendWave's exchange rate against Taptap Send's in Brazil."
-  }
- ]
+ }
 }

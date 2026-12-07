@@ -1215,17 +1215,19 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
 // Competencia (benchmark sin Apify; Kevin, 7-dic-2026)
 (function competencia() {
   const C = DATA.competencia;
-  if (!C || !(C.cuentas || []).length) { document.querySelectorAll('[data-tab="competencia"]').forEach(b => b.hidden = true); return; }
+  // Cada vista compara SOLO su cuenta de SendWave con los competidores (Kevin, 7-dic-2026). Sin segmento (p. ej. RD): no hay pestaña.
+  const SEG = C && (C.segmentos || {})[ACC.key];
+  if (!C || !SEG || !(C.cuentas || []).length) { document.querySelectorAll('[data-tab="competencia"]').forEach(b => b.hidden = true); return; }
   const TEMA = { "tarifas y tipo de cambio": "fees and exchange rate", "rapidez": "speed", "servicio al cliente": "customer service",
     "app y experiencia": "app and experience", "confianza y seguridad": "trust and security", "problema con un envío": "problem with a transfer",
     "promoción o sorteo": "promotion or giveaway", "emoción y familia": "emotion and family", "otro": "other" };
   const tm = x => L(x, TEMA[x] || x);
   const kk = v => v == null ? "—" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(Math.round(v));
   const pct = (v, d) => v.toFixed(d).replace(".", EN ? "." : ",") + " %";
-  const A = C.cuentas;
-  document.getElementById("cp-desc").textContent = L(`Las cuentas de SendWave frente a los ${A.filter(a => !a.sendwave).length} competidores que definió el cliente. Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.`,
-    `SendWave's accounts versus the ${A.filter(a => !a.sendwave).length} competitors chosen by the client. Posts in the period, engagement, reel views and what people say in the comments.`);
-  const hz = L(C.hallazgos, (C.hallazgos_en || []).length ? C.hallazgos_en : C.hallazgos) || [];
+  const A = C.cuentas.filter(a => !a.sendwave || a.handle === SEG.cuenta);
+  document.getElementById("cp-desc").textContent = L(`@${SEG.cuenta} frente a los ${A.filter(a => !a.sendwave).length} competidores que definió el cliente. Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.`,
+    `@${SEG.cuenta} versus the ${A.filter(a => !a.sendwave).length} competitors chosen by the client. Posts in the period, engagement, reel views and what people say in the comments.`);
+  const hz = L(SEG.hallazgos, (SEG.hallazgos_en || []).length ? SEG.hallazgos_en : SEG.hallazgos) || [];
   document.getElementById("cp-hz").innerHTML = hz.map(h => `<li><strong>${esc(h.titulo)}</strong> ${esc(h.texto)}</li>`).join("");
   document.getElementById("cp-note1").textContent = L("La interacción típica es la mediana de me gusta + comentarios por publicación: no se deja mover por un sorteo o una pieza viral. La tasa la compara con el tamaño de la cuenta.",
     "Typical engagement is the median of likes + comments per post, so a giveaway or a viral post does not skew it. The rate compares it with the size of the account.");
