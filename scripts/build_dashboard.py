@@ -764,11 +764,16 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
                 channels[ch["key"]]["resumen_html"] = insights_html(m["insights"])
             if en.get("insights"):
                 channels[ch["key"]]["resumen_html_en"] = insights_html(en["insights"])
+            # Kevin, 7-dic-2026: resumen ejecutivo compacto, un solo párrafo sin numeración (manda sobre la lista)
+            if m.get("parrafo"):
+                channels[ch["key"]]["resumen_html"] = parrafo_html(m["parrafo"])
+            if en.get("parrafo"):
+                channels[ch["key"]]["resumen_html_en"] = parrafo_html(en["parrafo"])
             # Puntos clave de las pestañas Publicaciones y Categorías
             for campo, clave in (("puntos_publicaciones", "puntos_pub"), ("puntos_categorias", "puntos_cat")):
                 channels[ch["key"]][clave] = m.get(campo) or None
                 channels[ch["key"]][f"{clave}_en"] = en.get(campo) or None
-            omitir = ("en", "puntos_publicaciones", "puntos_categorias")
+            omitir = ("en", "puntos_publicaciones", "puntos_categorias", "parrafo")
             channels[ch["key"]]["hallazgos_llm"] = {k: v for k, v in m.items() if k not in omitir} | {"_meta": {"model": "analista"}}
             channels[ch["key"]]["hallazgos_en"] = ({k: v for k, v in en.items() if k not in ("insights", *omitir)}
                                                   if en.get("hallazgos_top") else None)
@@ -785,6 +790,10 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
     folder = "diagnostico" if period == diag_id else period
     render(cfg, data, meta, ROOT / folder / "index.html")
     return True
+
+
+def parrafo_html(texto: str) -> str:
+    return f'<p class="insights-p">{html.escape(texto)}</p>'
 
 
 def insights_html(insights: list[dict]) -> str:

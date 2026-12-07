@@ -131,6 +131,7 @@
   .insights { margin: 0; padding-left: 22px; }
   .insights li { margin: 0 0 10px; padding-left: 4px; }
   .insights li:last-child { margin-bottom: 0; }
+  .insights-p { margin: 0; line-height: 1.6; }
   .insights li::marker { font-weight: 700; color: var(--acc, var(--brand)); }
   .hero { padding: 56px 0 56px; border-bottom: 1px solid var(--line); }
   .eyebrow { font-size: 12px; color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
@@ -437,7 +438,7 @@
   .cp-best .who { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
   .cp-best b { font: 28px/1 var(--font-display); color: var(--brand); } .cp-best .u { font-size: 12px; color: var(--muted); }
   .cp-best p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; } .cp-best .d { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--brand); font-weight: 600; }
-  .cp-hz { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 85ch; } .cp-hz strong { color: var(--brand); }
+  .cp-hz { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; list-style: disc; } .cp-hz li::marker { color: var(--brand); } .cp-hz strong { color: var(--brand); }
 </style>
 </head>
 <body>
@@ -609,12 +610,11 @@
     <div class="desc" id="cp-desc"></div>
   </div>
   <h3 style="font-size:16px;margin-top:8px" data-en="Key findings">Hallazgos</h3>
-  <ol class="cp-hz" id="cp-hz"></ol>
+  <ul class="cp-hz" id="cp-hz"></ul>
   <h3 style="font-size:16px;margin-top:28px" data-en="Month comparison">Comparativo del mes</h3>
-  <p class="note" id="cp-note1"></p>
-  <div class="cp-scroll"><table class="cp-table" id="cp-table"></table></div>
-  <div class="cp-charts"><div class="chart-card"><h3 data-en="Engagement rate">Tasa de interacción</h3><div id="cp-g-tasa"></div></div>
-    <div class="chart-card"><h3 data-en="Typical views per reel">Vistas típicas por reel</h3><div id="cp-g-vis"></div></div></div>
+    <div class="cp-scroll"><table class="cp-table" id="cp-table"></table></div>
+  <div class="cp-charts"><div class="chart-card"><h3><span data-en="Engagement rate">Tasa de interacción</span> <i class="info-icon" id="cp-tip-t">?</i></h3><div id="cp-g-tasa"></div></div>
+    <div class="chart-card"><h3><span data-en="Typical views per reel">Vistas típicas por reel</span> <i class="info-icon" id="cp-tip-v">?</i></h3><div id="cp-g-vis"></div></div></div>
   <h3 style="font-size:16px;margin-top:28px" data-en="Comment balance">Balanza de comentarios</h3>
   <p class="note" id="cp-note2"></p>
   <div class="cp-bals" id="cp-bals"></div>
@@ -1223,21 +1223,26 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
     "promoción o sorteo": "promotion or giveaway", "emoción y familia": "emotion and family", "otro": "other" };
   const tm = x => L(x, TEMA[x] || x);
   const kk = v => v == null ? "—" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(Math.round(v));
-  const pct = (v, d) => v.toFixed(d).replace(".", EN ? "." : ",") + " %";
+  const pct = (v, d) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d).replace(".", EN ? "." : ",") + " %";
   const A = C.cuentas.filter(a => !a.sendwave || a.handle === SEG.cuenta);
-  document.getElementById("cp-desc").textContent = L(`@${SEG.cuenta} frente a los ${A.filter(a => !a.sendwave).length} competidores que definió el cliente. Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.`,
-    `@${SEG.cuenta} versus the ${A.filter(a => !a.sendwave).length} competitors chosen by the client. Posts in the period, engagement, reel views and what people say in the comments.`);
+  document.getElementById("cp-desc").textContent = L("Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.",
+    "Posts in the period, engagement, reel views and what people say in the comments.");
   const hz = L(SEG.hallazgos, (SEG.hallazgos_en || []).length ? SEG.hallazgos_en : SEG.hallazgos) || [];
   document.getElementById("cp-hz").innerHTML = hz.map(h => `<li><strong>${esc(h.titulo)}</strong> ${esc(h.texto)}</li>`).join("");
-  document.getElementById("cp-note1").textContent = L("La interacción típica es la mediana de me gusta + comentarios por publicación: no se deja mover por un sorteo o una pieza viral. La tasa la compara con el tamaño de la cuenta.",
-    "Typical engagement is the median of likes + comments per post, so a giveaway or a viral post does not skew it. The rate compares it with the size of the account.");
-  document.getElementById("cp-table").innerHTML = `<thead><tr><th style="text-align:left">${L("Cuenta", "Account")}</th><th>${L("Seguidores", "Followers")}</th><th>${L("Publicaciones", "Posts")}</th><th>${L("Interacción típica", "Typical engagement")}</th><th>${L("Tasa de interacción", "Engagement rate")}</th><th>${L("Vistas típicas por reel", "Typical views per reel")}</th></tr></thead><tbody>` +
+  const tipI = L("Interacción típica: la mediana de me gusta + comentarios por publicación del mes. No se deja mover por un sorteo o una pieza viral; debajo va el promedio.",
+    "Typical engagement: the median of likes + comments per post in the month. A giveaway or a viral post does not skew it; the average is shown below.");
+  const tipT = L("Tasa de interacción: la interacción típica dividida entre los seguidores. Sirve para comparar cuentas de distinto tamaño: 0,50 % quiere decir que una publicación normal recibe 5 interacciones por cada 1.000 seguidores.",
+    "Engagement rate: typical engagement divided by followers. It compares accounts of different sizes: 0.50% means a regular post gets 5 interactions per 1,000 followers.");
+  const tipV = L("Vistas típicas por reel: la mediana de reproducciones de los reels del mes.", "Typical views per reel: the median of plays of the month's reels.");
+  const ic = tip => `<i class="info-icon" data-tip="${esc(tip)}">?</i>`;
+  document.getElementById("cp-table").innerHTML = `<thead><tr><th style="text-align:left">${L("Cuenta", "Account")}</th><th>${L("Seguidores", "Followers")}</th><th>${L("Publicaciones", "Posts")}</th><th>${L("Interacción típica", "Typical engagement")} ${ic(tipI)}</th><th>${L("Tasa de interacción", "Engagement rate")} ${ic(tipT)}</th><th>${L("Vistas típicas por reel", "Typical views per reel")} ${ic(tipV)}</th></tr></thead><tbody>` +
     A.map(a => `<tr class="${a.sendwave ? "sw" : ""}"><th><a href="https://www.instagram.com/${esc(a.handle)}/" target="_blank" rel="noopener">${esc(a.nombre)}</a><small>@${esc(a.handle)}</small></th>
       <td>${kk(a.seguidores)}</td><td>${fmt(a.publicaciones)}</td><td>${kk(a.interaccion_mediana)}<small>${L("prom.", "avg.")} ${kk(a.interaccion_promedio)}</small></td>
       <td>${pct(a.tasa, 2)}</td><td>${kk(a.vistas_mediana)}<small>${fmt(a.reels)} reels</small></td></tr>`).join("") + "</tbody>";
   const barras = (campo, txt) => { const mx = Math.max(...A.map(a => a[campo] || 0)) || 1;
     return [...A].sort((x, y) => (y[campo] || 0) - (x[campo] || 0)).map(a => { const w = a[campo] ? Math.max(2, a[campo] / mx * 100) : 0;
       return `<div class="cp-row"><span class="lbl">${esc(a.nombre)}</span><div class="cp-bar"><i class="${a.sendwave ? "sw" : ""}${w > 25 ? " dark" : ""}" style="width:${w.toFixed(1)}%"></i><b style="padding-left:${w > 25 ? "8px" : `calc(${w.toFixed(1)}% + 8px)`}">${txt(a[campo])}</b></div></div>`; }).join(""); };
+  document.getElementById("cp-tip-t").dataset.tip = tipT; document.getElementById("cp-tip-v").dataset.tip = tipV;
   document.getElementById("cp-g-tasa").innerHTML = barras("tasa", v => pct(v || 0, 2));
   document.getElementById("cp-g-vis").innerHTML = barras("vistas_mediana", kk);
   document.getElementById("cp-note2").textContent = L("Cada comentario leído se clasificó como positivo, neutro o negativo hacia la marca, con su tema. Los neutros son en su mayoría menciones a amigos, emojis y participaciones en sorteos.",

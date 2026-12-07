@@ -262,8 +262,10 @@
           "titulo": "Seasonal and promotion, in equal parts",
           "texto": "Of the 23 regular posts, 6 are seasonal (Thanksgiving and Christmas, among others) and 6 are promotions, followed by 4 contests. Seasonal (25.7 interactions on average) and promotion (25.3) were above the account average (22.3); contests, below it (15.8)."
         }
-      ]
-    }
+      ],
+      "parrafo": "The month closed with a Dominican tone: the 3 outliers, published between November 24 and 30, speak to the Dominican audience and added up to 1,590 interactions, three times those of the 23 regular posts combined. The @franknarra collaboration also passed 12.1 million views, more than 40 times what his reels usually get."
+    },
+    "parrafo": "El cierre de noviembre lo marcó el tono dominicano: las 3 publicaciones atípicas, del 24 al 30 de noviembre, le hablan al público dominicano y sumaron 1.590 interacciones, tres veces las de las 23 típicas juntas. Además, la colaboración con @franknarra superó los 12,1 millones de vistas, más de 40 veces lo que suelen lograr sus reels."
   },
   "ig_brasil": {
     "resumen_ejecutivo": "Del 1 al 30 de noviembre, @sendwaveappbrasil publicó 13 piezas propias con 198 interacciones (15,2 por publicación) sobre 39.172 seguidores, sin publicaciones atípicas. 6 de las 13 salieron entre el 23 y el 29 de noviembre, la semana con menos interacciones por pieza. Desde este mes los indicadores cuentan solo el contenido propio; las 9 colaboraciones de 5 creadores del período van en la pestaña Creadores.",
@@ -488,8 +490,10 @@
           "titulo": "A promotion month",
           "texto": "9 of the 13 own posts are promotions (69.2%), with 15.3 interactions on average and a median of 10. The only trend post (living \"BR mode\", November 16: 24 interactions) and the only partnership post (collaboration with a Colombian illustrator: 20) were above the account average (15.2)."
         }
-      ]
-    }
+      ],
+      "parrafo": "The VIVA LATAM reel of November 11 led with 4,308 views, more than eight times the average of the other five own reels. The month closed with more posts and less interaction: the week of November 23 to 29 had 6 posts and 7.7 interactions per post, versus 21.7 in the previous weeks, and three of the four collaborations with a comparison performed below each creator's usual content."
+    },
+    "parrafo": "El reel de VIVA LATAM del 11 de noviembre lideró con 4.308 vistas, más de ocho veces el promedio de los otros cinco reels propios. Al cierre hubo más piezas y menos interacción: la semana del 23 al 29 de noviembre tuvo 6 piezas y 7,7 interacciones por publicación, frente a 21,7 en las semanas anteriores, y tres de las cuatro colaboraciones con comparación rindieron menos que el contenido habitual de cada creador."
   },
   "ig_rd": {
     "resumen_ejecutivo": "@sendwaveapprd abrió el 12 de noviembre con una pieza de bienvenida a República Dominicana (12 likes y 2 comentarios) y no volvió a publicar en el resto del mes; al 3 de diciembre tenía 20 seguidores. Es una cuenta recién creada; sus cifras todavía no permiten sacar conclusiones de desempeño.",
@@ -582,7 +586,9 @@
         }
       ],
       "puntos_publicaciones": [],
-      "puntos_categorias": []
-    }
+      "puntos_categorias": [],
+      "parrafo": "@sendwaveapprd published only its welcome post (November 12) during the whole month; with 20 followers, its indicators are not yet comparable."
+    },
+    "parrafo": "@sendwaveapprd publicó solo su pieza de bienvenida (12 de noviembre) en todo el mes; con 20 seguidores, sus indicadores todavía no son comparables."
   }
 }
