@@ -733,7 +733,8 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
         b["deltas"] = None
         if prev:
             pb = channel_block([p for p in prev_posts if p["platform"] == key], an, ps, pe)
-            b["deltas"] = compute_deltas(b, pb, b["account"], prev_acc.get(key))
+            # Sin publicaciones el mes anterior (cuenta nueva, p. ej. RD) no hay contra qué comparar: no se muestra «+100 %»
+            b["deltas"] = compute_deltas(b, pb, b["account"], prev_acc.get(key)) if pb.get("n_posts") else None
         if (cfg.get("influencer_marketing") or {}).get("separar_desde") == period and not _colaboraciones_previas(cfg):
             # Mes del cambio de método sin la lista de colaboraciones previas: la comparación sería ruido
             b["deltas"] = None
