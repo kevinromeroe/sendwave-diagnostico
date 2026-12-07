@@ -1224,7 +1224,9 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
   const tm = x => L(x, TEMA[x] || x);
   const kk = v => v == null ? "—" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(Math.round(v));
   const pct = (v, d) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d).replace(".", EN ? "." : ",") + " %";
-  const A = C.cuentas.filter(a => !a.sendwave || a.handle === SEG.cuenta);
+  // Kevin, 7-dic-2026: cada vista con las marcas del cliente en su idioma (lista del segmento; sin lista, todos los competidores)
+  const quienes = [SEG.cuenta, ...(SEG.competidores || C.cuentas.filter(a => !a.sendwave).map(a => a.handle))];
+  const A = quienes.map(h => C.cuentas.find(a => a.handle === h)).filter(Boolean);
   document.getElementById("cp-desc").textContent = L("Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.",
     "Posts in the period, engagement, reel views and what people say in the comments.");
   const hz = L(SEG.hallazgos, (SEG.hallazgos_en || []).length ? SEG.hallazgos_en : SEG.hallazgos) || [];

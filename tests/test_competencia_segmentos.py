@@ -15,6 +15,10 @@ class Pruebas(unittest.TestCase):
             self.assertTrue(seg["hallazgos"] and len(seg["hallazgos_en"]) == len(seg["hallazgos"]))
         self.assertEqual(d["segmentos"]["ig_latam"]["cuenta"], "sendwaveapp_latam")
         self.assertEqual(d["segmentos"]["ig_brasil"]["cuenta"], "sendwaveappbrasil")
+        for seg in d["segmentos"].values():   # cada competidor del segmento tiene sus datos
+            self.assertTrue(set(seg["competidores"]) <= handles)
+        self.assertIn("taptapsendlatam", d["segmentos"]["ig_latam"]["competidores"])
+        self.assertIn("westernunionbrasil", d["segmentos"]["ig_brasil"]["competidores"])
 
 
 if __name__ == "__main__":
