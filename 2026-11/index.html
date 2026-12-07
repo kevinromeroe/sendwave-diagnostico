@@ -498,8 +498,8 @@
   </div>
 
   <div class="section-head">
-    <div class="num" data-en="Trend">Tendencia</div>
-    <h2 data-en="How the metrics evolve month by month">Cómo evolucionan los indicadores mes a mes</h2>
+    <div class="num">Tendencia</div>
+    <h2>Cómo evolucionan los indicadores mes a mes</h2>
     <div class="desc" id="trend-desc"></div>
   </div>
   <div class="trend-grid" id="trend-grid"></div>
@@ -930,16 +930,29 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
 // Tendencia mensual (Resumen)
 // ════════════════════════════════════════════════════════════
 (function tendencia() {
-  const T = B.tendencia;
-  if (!T || !T.labels.length) return;
+  const T0 = B.tendencia;
+  if (!T0 || !T0.labels.length) return;
+  // Kevin, 7-dic-2026: solo el mes del reporte frente al mes anterior (nada de series largas)
+  const n0 = T0.labels.length, desde = Math.max(0, n0 - 2);
+  const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, Array.isArray(v) ? v.slice(desde) : v]));
   const ML = T.labels.map(monthLabel);
-  const labels = ML.map((l, i) => T.parcial[i] ? l + "*" : l);
+  const sinAnio = x => String(x || "").replace(/\s*\d{4}$/, "");
+  const actual = sinAnio(L(DATA.periodo_label, DATA.periodo_label_en || DATA.periodo_label));
+  const anterior = sinAnio(L(DATA.prev_label, DATA.prev_label_en || DATA.prev_label));
   const nMeses = ML.length;
-  document.getElementById("trend-desc").textContent = L(
-    `${nMeses} ${nMeses === 1 ? "mes" : "meses"} de ${lbl(ACC)}, de ${ML[0]} a ${ML[nMeses - 1]}. Publicaciones y engagement se calculan sin atípicas.` +
-      (T.parcial.includes(true) ? " * Mes en curso." : ""),
-    `${nMeses} ${nMeses === 1 ? "month" : "months"} of ${lbl(ACC)}, from ${ML[0]} to ${ML[nMeses - 1]}. Posts and engagement exclude outliers.` +
-      (T.parcial.includes(true) ? " * Month in progress." : ""));
+  const head = document.getElementById("trend-desc").parentElement;
+  // Sin publicaciones el mes anterior (cuenta nueva, p. ej. RD) no hay comparación: la sección no se muestra
+  if (nMeses < 2 || !T.n_posts[0]) {
+    [head, document.getElementById("trend-grid"), document.getElementById("l-trend")].forEach(e => e.hidden = true);
+    const sep = head.closest("section, div")?.previousElementSibling; return;
+  }
+  if (anterior) {
+    head.querySelector(".num").textContent = L(`Frente a ${anterior.toLowerCase()}`, `Versus ${anterior}`);
+    head.querySelector("h2").textContent = L(`${actual} frente a ${anterior.toLowerCase()}`, `${actual} versus ${anterior}`);
+  }
+  document.getElementById("trend-desc").textContent = nMeses === 2
+    ? L(`Publicaciones y engagement solo con publicaciones propias y sin atípicas.`, `Posts and engagement only with own posts and excluding outliers.`)
+    : L(`Publicaciones y engagement solo con publicaciones propias y sin atípicas.`, `Posts and engagement only with own posts and excluding outliers.`);
   const M = [
     { k: "seguidores", label: L("Seguidores", "Followers"), f: v => fmt(v) },
     { k: "n_posts", label: L("Publicaciones", "Posts"), f: v => fmt(v) },
@@ -974,10 +987,10 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
       note = `<div class="t-note">${L("Medición al", "Measured on")} ${isoDay(B.account.snapshot_fecha)}.</div>`;
     const card = document.createElement("div");
     card.className = "trend-card";
-    card.innerHTML = `<div class="t-label">${m.label}</div><div class="t-val">${last === null ? "—" : m.f(last)}</div>${delta}` +
-      (idx.length >= 2 ? `<div class="t-chart"><canvas aria-label="${m.label}"></canvas></div>` : "") + note;
+    const antes = (cmp.length >= 2 && s[i0] != null) ? `<div class="t-note">${ML[i0]}: <strong>${m.f(s[i0])}</strong></div>` : "";
+    card.innerHTML = `<div class="t-label">${m.label}</div><div class="t-val">${last === null ? "—" : m.f(last)}</div>${delta}${antes}` + note;
     grid.appendChild(card);
-    if (idx.length >= 2) {
+    if (false) {
       new Chart(card.querySelector("canvas"), {
         type: "line",
         data: { labels, datasets: [{ data: s, borderColor: COLOR, backgroundColor: rgba(COLOR, .12), fill: true, borderWidth: 2,
@@ -990,8 +1003,8 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
       });
     }
   });
-  if (frases.length) learn("l-trend", L(`Frente al mes anterior (${rango}): ${frases.join(", ")}.`,
-                                        `Versus the previous month (${rango}): ${frases.join(", ")}.`));
+  if (frases.length) learn("l-trend", L(`Frente a ${anterior.toLowerCase()}: ${frases.join(", ")}.`,
+                                        `Versus ${anterior}: ${frases.join(", ")}.`));
 })();
 
 // ════════════════════════════════════════════════════════════
