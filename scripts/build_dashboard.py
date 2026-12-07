@@ -422,6 +422,13 @@ def _creators_perfiles(cfg: dict | None) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def competencia(client_id: str, period: str) -> dict | None:
+    """Benchmark frente a la competencia (benchmark/<cliente>/<período>.json). Lo arma el OptiPlex sin Apify
+    (~/ops/benchmark); si no hay archivo para el período, la pestaña Competencia no aparece."""
+    path = ROOT / "benchmark" / client_id / f"{period}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def creators_block(ps: list[dict], cfg: dict | None = None) -> dict:
     """Contenido de creadores: publicaciones de otras cuentas en colaboración con la cuenta.
 
@@ -733,6 +740,7 @@ def build_period(cfg, sb, all_posts, period, available) -> bool:
         "ventana": {"desde": start.date().isoformat(), "hasta": end.date().isoformat()},
         "semanas": semanas,
         "channels": channels,
+        "competencia": competencia(client_id, period),
     }
 
     # Audiencia exportada de Instagram (edad, género, países, ciudades): archivo opcional por cliente

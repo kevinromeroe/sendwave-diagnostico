@@ -404,6 +404,40 @@
   .cr-vs { font-size: 12px; color: var(--muted); margin-top: -6px; }
   .cr-card blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: #fffdf2; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #444; }
   .cr-mini { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; }
+  /* Competencia (benchmark, 7-dic-2026) */
+  .cp-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }
+  .cp-table { border-collapse: collapse; width: 100%; min-width: 720px; font-variant-numeric: tabular-nums; }
+  .cp-table th, .cp-table td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13.5px; }
+  .cp-table thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--bg-soft); }
+  .cp-table tbody th { text-align: left; font-weight: 600; } .cp-table tbody th a { color: var(--ink); text-decoration: none; }
+  .cp-table small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+  .cp-table tr.sw { background: #fffbd6; } .cp-table tbody tr:last-child > * { border-bottom: 0; }
+  .cp-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px; }
+  .cp-row { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; font-size: 12.5px; margin-top: 7px; }
+  .cp-row .lbl { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cp-bar { position: relative; height: 22px; background: var(--bg-soft); border-radius: 6px; overflow: hidden; }
+  .cp-bar i { position: absolute; inset: 0 auto 0 0; background: #c4bbb0; border-radius: 6px; } .cp-bar i.sw { background: var(--brand); }
+  .cp-bar b { position: relative; padding-left: 8px; line-height: 22px; font-size: 12px; } .cp-bar i.sw.dark + b { color: #fff; }
+  .cp-bals { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 12px; }
+  .cp-bal { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; background: #fff; }
+  .cp-bal.sw { border-color: var(--brand); box-shadow: inset 4px 0 0 var(--accent); }
+  .cp-bal header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .cp-bal h4 { margin: 0; font-size: 15px; } .cp-bal header span { color: var(--muted); font-size: 12px; }
+  .cp-stack { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #d8d1c4; } .cp-stack span { display: block; height: 100%; }
+  .cp-pos { background: #2f7d32; } .cp-neg { background: #c0392b; } .cp-neu { background: #d8d1c4; }
+  .cp-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-soft); } .cp-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .cp-temas small { display: block; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; margin: 4px 0 3px; }
+  .cp-chip { display: inline-block; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); margin: 0 4px 4px 0; color: var(--ink-soft); }
+  .cp-chip.neg { background: #fbe9e7; color: #8e2a1f; } .cp-chip.pos { background: #e7f3e8; color: #1e5e22; }
+  .cp-q { margin: 0; padding: 8px 12px; font-size: 12.5px; color: #444; border-radius: 0 8px 8px 0; border-left: 3px solid #d8d1c4; overflow-wrap: anywhere; }
+  .cp-q.neg { border-left-color: #c0392b; background: #fdf3f1; } .cp-q.pos { border-left-color: #2f7d32; background: #f1f8f1; }
+  .cp-small { font-size: 11.5px; color: #8a5a00; background: #fff4d6; border-radius: 6px; padding: 6px 9px; }
+  .cp-bests { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }
+  .cp-best { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 3px; min-width: 0; background: #fff; }
+  .cp-best:hover { border-color: var(--brand); } .cp-best.sw { background: #fffbd6; }
+  .cp-best .who { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .cp-best b { font: 28px/1 var(--font-display); color: var(--brand); } .cp-best .u { font-size: 12px; color: var(--muted); }
+  .cp-best p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; } .cp-best .d { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--brand); font-weight: 600; }
+  .cp-hz { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 85ch; } .cp-hz strong { color: var(--brand); }
 </style>
 </head>
 <body>
@@ -568,6 +602,27 @@
 </section>
 
 <!-- ============ HALLAZGOS ============ -->
+<section class="tab" id="tab-competencia">
+  <div class="section-head">
+    <div class="num" data-en="Competitors">Competencia</div>
+    <h2 data-en="How SendWave compares with its competitors on Instagram">Cómo le va a SendWave frente a sus competidores en Instagram</h2>
+    <div class="desc" id="cp-desc"></div>
+  </div>
+  <h3 style="font-size:16px;margin-top:8px" data-en="Key findings">Hallazgos</h3>
+  <ol class="cp-hz" id="cp-hz"></ol>
+  <h3 style="font-size:16px;margin-top:28px" data-en="Month comparison">Comparativo del mes</h3>
+  <p class="note" id="cp-note1"></p>
+  <div class="cp-scroll"><table class="cp-table" id="cp-table"></table></div>
+  <div class="cp-charts"><div class="chart-card"><h3 data-en="Engagement rate">Tasa de interacción</h3><div id="cp-g-tasa"></div></div>
+    <div class="chart-card"><h3 data-en="Typical views per reel">Vistas típicas por reel</h3><div id="cp-g-vis"></div></div></div>
+  <h3 style="font-size:16px;margin-top:28px" data-en="Comment balance">Balanza de comentarios</h3>
+  <p class="note" id="cp-note2"></p>
+  <div class="cp-bals" id="cp-bals"></div>
+  <h3 style="font-size:16px;margin-top:28px" data-en="Each brand's best post">La mejor publicación de cada marca</h3>
+  <div class="cp-bests" id="cp-bests"></div>
+  <p class="note" id="cp-fuente" style="margin-top:20px"></p>
+</section>
+
 <section class="tab" id="tab-hallazgos">
   <div class="section-head">
     <div class="num" data-en="Findings and recommendations">Hallazgos y recomendaciones</div>
@@ -754,7 +809,7 @@ document.getElementById("pdf-btn").addEventListener("click", () =>
 const TABS = [
   { id: "resumen", label: L("Resumen", "Summary") }, { id: "desempeno", label: L("Desempeño", "Performance") },
   { id: "publicaciones", label: L("Publicaciones", "Posts") }, { id: "categorias", label: L("Categorías", "Categories") },
-  { id: "audiencia", label: L("Audiencia", "Audience") }, { id: "creadores", label: L("Creadores", "Creators") }, { id: "hallazgos", label: L("Hallazgos", "Findings") },
+  { id: "audiencia", label: L("Audiencia", "Audience") }, { id: "creadores", label: L("Creadores", "Creators") }, { id: "competencia", label: L("Competencia", "Competitors") }, { id: "hallazgos", label: L("Hallazgos", "Findings") },
 ];
 (function mountTabs() {
   const nav = document.getElementById("tabs"), drawer = document.getElementById("menu-drawer");
@@ -1154,6 +1209,51 @@ function heatmapHTML(m, rowLabels, colLabels, color, gridCols) {
       <td class="num">${fmt(x.compartidos)}</td><td class="num">${x.views == null ? "—" : fmt(x.views)}</td>
       <td><a href="${esc(x.url)}" target="_blank" rel="noopener">${L("ver", "view")} →</a></td></tr>`;
   }).join("") + "</tbody>";
+})();
+
+// ════════════════════════════════════════════════════════════
+// Competencia (benchmark sin Apify; Kevin, 7-dic-2026)
+(function competencia() {
+  const C = DATA.competencia;
+  if (!C || !(C.cuentas || []).length) { document.querySelectorAll('[data-tab="competencia"]').forEach(b => b.hidden = true); return; }
+  const TEMA = { "tarifas y tipo de cambio": "fees and exchange rate", "rapidez": "speed", "servicio al cliente": "customer service",
+    "app y experiencia": "app and experience", "confianza y seguridad": "trust and security", "problema con un envío": "problem with a transfer",
+    "promoción o sorteo": "promotion or giveaway", "emoción y familia": "emotion and family", "otro": "other" };
+  const tm = x => L(x, TEMA[x] || x);
+  const kk = v => v == null ? "—" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", EN ? "." : ",") + " M" : v >= 1e4 ? Math.round(v / 1e3) + L(" mil", "K") : fmt(Math.round(v));
+  const pct = (v, d) => v.toFixed(d).replace(".", EN ? "." : ",") + " %";
+  const A = C.cuentas;
+  document.getElementById("cp-desc").textContent = L(`Las cuentas de SendWave frente a los ${A.filter(a => !a.sendwave).length} competidores que definió el cliente. Publicaciones del período, interacción, vistas de reels y lo que dice la gente en los comentarios.`,
+    `SendWave's accounts versus the ${A.filter(a => !a.sendwave).length} competitors chosen by the client. Posts in the period, engagement, reel views and what people say in the comments.`);
+  const hz = L(C.hallazgos, (C.hallazgos_en || []).length ? C.hallazgos_en : C.hallazgos) || [];
+  document.getElementById("cp-hz").innerHTML = hz.map(h => `<li><strong>${esc(h.titulo)}</strong> ${esc(h.texto)}</li>`).join("");
+  document.getElementById("cp-note1").textContent = L("La interacción típica es la mediana de me gusta + comentarios por publicación: no se deja mover por un sorteo o una pieza viral. La tasa la compara con el tamaño de la cuenta.",
+    "Typical engagement is the median of likes + comments per post, so a giveaway or a viral post does not skew it. The rate compares it with the size of the account.");
+  document.getElementById("cp-table").innerHTML = `<thead><tr><th style="text-align:left">${L("Cuenta", "Account")}</th><th>${L("Seguidores", "Followers")}</th><th>${L("Publicaciones", "Posts")}</th><th>${L("Interacción típica", "Typical engagement")}</th><th>${L("Tasa de interacción", "Engagement rate")}</th><th>${L("Vistas típicas por reel", "Typical views per reel")}</th></tr></thead><tbody>` +
+    A.map(a => `<tr class="${a.sendwave ? "sw" : ""}"><th><a href="https://www.instagram.com/${esc(a.handle)}/" target="_blank" rel="noopener">${esc(a.nombre)}</a><small>@${esc(a.handle)}</small></th>
+      <td>${kk(a.seguidores)}</td><td>${fmt(a.publicaciones)}</td><td>${kk(a.interaccion_mediana)}<small>${L("prom.", "avg.")} ${kk(a.interaccion_promedio)}</small></td>
+      <td>${pct(a.tasa, 2)}</td><td>${kk(a.vistas_mediana)}<small>${fmt(a.reels)} reels</small></td></tr>`).join("") + "</tbody>";
+  const barras = (campo, txt) => { const mx = Math.max(...A.map(a => a[campo] || 0)) || 1;
+    return [...A].sort((x, y) => (y[campo] || 0) - (x[campo] || 0)).map(a => { const w = a[campo] ? Math.max(2, a[campo] / mx * 100) : 0;
+      return `<div class="cp-row"><span class="lbl">${esc(a.nombre)}</span><div class="cp-bar"><i class="${a.sendwave ? "sw" : ""}${w > 25 ? " dark" : ""}" style="width:${w.toFixed(1)}%"></i><b style="padding-left:${w > 25 ? "8px" : `calc(${w.toFixed(1)}% + 8px)`}">${txt(a[campo])}</b></div></div>`; }).join(""); };
+  document.getElementById("cp-g-tasa").innerHTML = barras("tasa", v => pct(v || 0, 2));
+  document.getElementById("cp-g-vis").innerHTML = barras("vistas_mediana", kk);
+  document.getElementById("cp-note2").textContent = L("Cada comentario leído se clasificó como positivo, neutro o negativo hacia la marca, con su tema. Los neutros son en su mayoría menciones a amigos, emojis y participaciones en sorteos.",
+    "Each comment read was classified as positive, neutral or negative towards the brand, with its topic. Neutral ones are mostly friend mentions, emojis and giveaway entries.");
+  const chips = (ts, cls) => ts.length ? ts.map(([t, q]) => `<span class="cp-chip ${cls}">${esc(tm(t))} · ${q}</span>`).join("") : `<span class="cp-chip">${L("sin casos", "none")}</span>`;
+  document.getElementById("cp-bals").innerHTML = A.map(a => { const b = a.balanza, t = b.total || 1, p = b.pos / t * 100, u = b.neu / t * 100, n = b.neg / t * 100;
+    return `<article class="cp-bal${a.sendwave ? " sw" : ""}"><header><h4>${esc(a.nombre)}</h4><span>${fmt(b.total)} ${L("comentarios", "comments")}</span></header>
+      <div class="cp-stack"><span class="cp-pos" style="width:${p}%"></span><span class="cp-neu" style="width:${u}%"></span><span class="cp-neg" style="width:${n}%"></span></div>
+      <div class="cp-leg"><span><i class="cp-pos"></i>${pct(p, 0)} ${L("positivos", "positive")}</span><span><i class="cp-neu"></i>${pct(u, 0)} ${L("neutros", "neutral")}</span><span><i class="cp-neg"></i>${pct(n, 0)} ${L("negativos", "negative")}</span></div>
+      ${a.muestra_pequena ? `<div class="cp-small">${L(`Muestra pequeña: solo ${b.total} comentarios en el mes. Los porcentajes son orientativos.`, `Small sample: only ${b.total} comments in the month. Percentages are indicative.`)}</div>` : ""}
+      <div class="cp-temas"><small>${L("De qué se quejan", "What they complain about")}</small>${chips(a.temas_neg, "neg")}<small>${L("Qué elogian", "What they praise")}</small>${chips(a.temas_pos, "pos")}</div>
+      ${a.ejemplo_neg ? `<blockquote class="cp-q neg">“${esc(a.ejemplo_neg)}”</blockquote>` : ""}${a.ejemplo_pos ? `<blockquote class="cp-q pos">“${esc(a.ejemplo_pos)}”</blockquote>` : ""}</article>`; }).join("");
+  document.getElementById("cp-bests").innerHTML = A.filter(a => a.mejor).map(a => { const m = a.mejor;
+    return `<a class="cp-best${a.sendwave ? " sw" : ""}" href="https://www.instagram.com/p/${esc(m.codigo)}/" target="_blank" rel="noopener"><span class="who">${esc(a.nombre)}</span>
+      <b>${kk(m.interaccion)}</b><span class="u">${L("interacciones", "interactions")}${m.vistas ? " · " + kk(m.vistas) + " " + L("vistas", "views") : ""}</span>
+      <p>${esc(m.texto || "")}${(m.texto || "").length >= 160 ? "…" : ""}</p><span class="d">${m.fecha} · ${L("ver publicación", "view post")} →</span></a>`; }).join("");
+  document.getElementById("cp-fuente").textContent = L(`Fuente: perfiles públicos de Instagram leídos sin sesión el ${C.leido}. Incluye todo lo publicado en cada perfil, también colaboraciones. Hasta 40 comentarios por publicación. El crecimiento de seguidores se mide desde diciembre de 2026.`,
+    `Source: public Instagram profiles read without logging in on ${C.leido}. Includes everything posted on each profile, collaborations too. Up to 40 comments per post. Follower growth is measured from December 2026.`);
 })();
 
 // ════════════════════════════════════════════════════════════

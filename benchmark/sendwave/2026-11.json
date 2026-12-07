@@ -1,0 +1,478 @@
+{
+ "periodo": "2026-11",
+ "leido": "2026-12-07",
+ "cuentas": [
+  {
+   "handle": "sendwaveapp_latam",
+   "nombre": "SendWave Latam",
+   "sendwave": true,
+   "seguidores": 125379,
+   "publicaciones": 63,
+   "interaccion_mediana": 57,
+   "interaccion_promedio": 17776,
+   "tasa": 0.045,
+   "vistas_mediana": 10026.5,
+   "reels": 48,
+   "balanza": {
+    "pos": 287,
+    "neu": 463,
+    "neg": 27,
+    "total": 777
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "problema con un envío",
+     6
+    ],
+    [
+     "app y experiencia",
+     2
+    ],
+    [
+     "confianza y seguridad",
+     2
+    ]
+   ],
+   "temas_pos": [
+    [
+     "emoción y familia",
+     31
+    ],
+    [
+     "app y experiencia",
+     18
+    ],
+    [
+     "promoción o sorteo",
+     6
+    ]
+   ],
+   "ejemplo_neg": "Está Haití que no son ni latino ni hispanos ,pero falta panamá que es el país que verdaderamente une toda latinoamericana,que error más técnico de conocimiento geográfico",
+   "ejemplo_pos": "Amo este nuevo contenido😍😂 y deja que llegues a mi edad (40) hablamos de cosas más relevantes como tazas de café, el jardín y no salir porque el plan de dormir es delicioso y TOP😂",
+   "mejor": {
+    "codigo": "DfiuxtGOxX4",
+    "fecha": "2026-11-10",
+    "interaccion": 1051053,
+    "vistas": 12504007,
+    "texto": "Futbol de Barrio 🎙️Jose Raul y Jose Mario - Sendwave gana dinero a través del tipo de cambio. Las tasas de cambio (FX) están sujetas a variación. Para calificar"
+   }
+  },
+  {
+   "handle": "sendwaveappbrasil",
+   "nombre": "SendWave Brasil",
+   "sendwave": true,
+   "seguidores": 39264,
+   "publicaciones": 22,
+   "interaccion_mediana": 26.5,
+   "interaccion_promedio": 212,
+   "tasa": 0.067,
+   "vistas_mediana": 1305.0,
+   "reels": 12,
+   "balanza": {
+    "pos": 26,
+    "neu": 151,
+    "neg": 1,
+    "total": 178
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "tarifas y tipo de cambio",
+     1
+    ]
+   ],
+   "temas_pos": [
+    [
+     "app y experiencia",
+     2
+    ],
+    [
+     "rapidez",
+     1
+    ],
+    [
+     "confianza y seguridad",
+     1
+    ]
+   ],
+   "ejemplo_neg": "I always compare prices, but TapTap always pays more!! 🤔",
+   "ejemplo_pos": "Que notícia boa! Celebrar a segunda temporada do Tudo Delas em Boston, com um painel de mulheres que inspiram, deve ser muito especial. Vi seu post aqui e fiquei feliz por esse novo capítulo — sucesso nessa celebração!",
+   "mejor": {
+    "codigo": "DfxlJm_vZGd",
+    "fecha": "2026-11-15",
+    "interaccion": 1667,
+    "vistas": 32877,
+    "texto": "um dia morar fora foi SONHO, hoje é REALIDADE🥹🫵🏻\n\ne tenho certeza que ainda vou anunciar que toda minha família vai tá imigrando e morando aqui comigo! ❤️\n\nPass"
+   }
+  },
+  {
+   "handle": "taptapsendbrasil",
+   "nombre": "Taptap Send Brasil",
+   "sendwave": false,
+   "seguidores": 39303,
+   "publicaciones": 39,
+   "interaccion_mediana": 193,
+   "interaccion_promedio": 1186,
+   "tasa": 0.491,
+   "vistas_mediana": 8680.0,
+   "reels": 32,
+   "balanza": {
+    "pos": 94,
+    "neu": 484,
+    "neg": 28,
+    "total": 606
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "app y experiencia",
+     14
+    ],
+    [
+     "promoción o sorteo",
+     3
+    ],
+    [
+     "tarifas y tipo de cambio",
+     2
+    ]
+   ],
+   "temas_pos": [
+    [
+     "emoción y familia",
+     9
+    ],
+    [
+     "app y experiencia",
+     8
+    ],
+    [
+     "promoción o sorteo",
+     5
+    ]
+   ],
+   "ejemplo_neg": "Sempre usei taptap send, porém o meu ficou fora do ar por uns 2 dias seguidos. Entrava no aplicativo falava em manutenção para tentar mais tarde.",
+   "ejemplo_pos": "Eu amo Portugal de março até dezembro . E AMO o Brasil agora de dezembro até depois do carnaval . Todos os anos é assim . E sempre envio com a @taptapsendbrasil 🫶🏻",
+   "mejor": {
+    "codigo": "Dfr8H-sNpqA",
+    "fecha": "2026-11-13",
+    "interaccion": 14364,
+    "vistas": 180135,
+    "texto": "PUB | quem me dera que fossem só 10 🤣\n.\n.\n.\nTapTap Send Payments Co., licensed as a Money Transmitter by the New York State Department of Financial Services. NM"
+   }
+  },
+  {
+   "handle": "felixnobrasil",
+   "nombre": "Félix Brasil",
+   "sendwave": false,
+   "seguidores": 1985,
+   "publicaciones": 17,
+   "interaccion_mediana": 11,
+   "interaccion_promedio": 13,
+   "tasa": 0.554,
+   "vistas_mediana": 466,
+   "reels": 5,
+   "balanza": {
+    "pos": 4,
+    "neu": 4,
+    "neg": 12,
+    "total": 20
+   },
+   "muestra_pequena": true,
+   "temas_neg": [
+    [
+     "confianza y seguridad",
+     8
+    ],
+    [
+     "problema con un envío",
+     2
+    ],
+    [
+     "servicio al cliente",
+     1
+    ]
+   ],
+   "temas_pos": [
+    [
+     "emoción y familia",
+     1
+    ],
+    [
+     "servicio al cliente",
+     1
+    ]
+   ],
+   "ejemplo_neg": "Fralde esse aplicativo tem 4 dias que mandei meu dinheiro não chegou eles não resolvem",
+   "ejemplo_pos": "Obrigado, @felixnobrasil, por trazer educação financeira e, neste caso, também histórica! ❤️",
+   "mejor": {
+    "codigo": "DgBN8n8F0Tk",
+    "fecha": "2026-11-21",
+    "interaccion": 29,
+    "vistas": null,
+    "texto": "Eles resolvem em três palavras. 🇺🇸 A gente precisa de um parágrafo e um “tá?” no final. 😊\nㅤ\nMorar nos EUA ensina muita coisa, mas o jeito brasileiro de falar a "
+   }
+  },
+  {
+   "handle": "wise_no_brasil",
+   "nombre": "Wise Brasil",
+   "sendwave": false,
+   "seguidores": 129438,
+   "publicaciones": 13,
+   "interaccion_mediana": 167,
+   "interaccion_promedio": 184,
+   "tasa": 0.129,
+   "vistas_mediana": 6734.5,
+   "reels": 6,
+   "balanza": {
+    "pos": 39,
+    "neu": 44,
+    "neg": 45,
+    "total": 128
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "problema con un envío",
+     17
+    ],
+    [
+     "servicio al cliente",
+     11
+    ],
+    [
+     "confianza y seguridad",
+     6
+    ]
+   ],
+   "temas_pos": [
+    [
+     "app y experiencia",
+     5
+    ],
+    [
+     "emoción y familia",
+     2
+    ]
+   ],
+   "ejemplo_neg": "Perdi acesso ao meu e-mail antigo e troquei de número, não consigo entrar na minha conta nem para redefinir senha, o suporte não dá retorno nenhum, por favor só quero ter acesso novamente!!!@wise_no_brasil",
+   "ejemplo_pos": "Cheguei hoje dos EUA e usei meu cartão da Wise em tudo que foi estabelecimento comercial sem problemas.  Super aprovado!",
+   "mejor": {
+    "codigo": "Df97XmZBDjT",
+    "fecha": "2026-11-20",
+    "interaccion": 399,
+    "vistas": 12153,
+    "texto": "qual vocês escolheriam? 👀💸\n\n•\n\n#stroopwaffle #preços #europa #review"
+   }
+  },
+  {
+   "handle": "moneygram",
+   "nombre": "MoneyGram",
+   "sendwave": false,
+   "seguidores": 117144,
+   "publicaciones": 20,
+   "interaccion_mediana": 35.0,
+   "interaccion_promedio": 225,
+   "tasa": 0.03,
+   "vistas_mediana": 3690.0,
+   "reels": 18,
+   "balanza": {
+    "pos": 39,
+    "neu": 39,
+    "neg": 3,
+    "total": 81
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "servicio al cliente",
+     2
+    ],
+    [
+     "rapidez",
+     1
+    ]
+   ],
+   "temas_pos": [
+    [
+     "app y experiencia",
+     9
+    ],
+    [
+     "emoción y familia",
+     2
+    ],
+    [
+     "tarifas y tipo de cambio",
+     1
+    ]
+   ],
+   "ejemplo_neg": "Y tardan demasiado en llegar",
+   "ejemplo_pos": "Facilita muchísimo más el envío de dinero encima a muchísimos países",
+   "mejor": {
+    "codigo": "Dfao0HShpwN",
+    "fecha": "2026-11-06",
+    "interaccion": 1654,
+    "vistas": 63068,
+    "texto": "Vivir en otro país es una experiencia increíble, pero también significa aprender a resolver muchas cosas a la distancia. 🇦🇷🇧🇷\n\nPor eso hoy quiero compartirles l"
+   }
+  },
+  {
+   "handle": "westernunion",
+   "nombre": "Western Union",
+   "sendwave": false,
+   "seguidores": 500991,
+   "publicaciones": 11,
+   "interaccion_mediana": 73,
+   "interaccion_promedio": 2573,
+   "tasa": 0.015,
+   "vistas_mediana": 6605,
+   "reels": 11,
+   "balanza": {
+    "pos": 20,
+    "neu": 88,
+    "neg": 32,
+    "total": 140
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "problema con un envío",
+     18
+    ],
+    [
+     "servicio al cliente",
+     7
+    ],
+    [
+     "confianza y seguridad",
+     3
+    ]
+   ],
+   "temas_pos": [
+    [
+     "app y experiencia",
+     7
+    ],
+    [
+     "emoción y familia",
+     7
+    ]
+   ],
+   "ejemplo_neg": "Why is it so hard to talk to a live agent about an issue I’m having with my money order! Whats even worse is that you put a 48 hour time constraint for documentation!",
+   "ejemplo_pos": "Thank you for sharing this, Eileen! Staying connected and supporting loved ones across borders means so much to many families.",
+   "mejor": {
+    "codigo": "DfjGJPxxetK",
+    "fecha": "2026-11-10",
+    "interaccion": 21252,
+    "vistas": 287484,
+    "texto": "If you are an islander you know this call 🤣 so grateful to be able to help my family back in the islands and @westernunion make that process convenient and easi"
+   }
+  },
+  {
+   "handle": "remitly",
+   "nombre": "Remitly",
+   "sendwave": false,
+   "seguidores": 129375,
+   "publicaciones": 17,
+   "interaccion_mediana": 36,
+   "interaccion_promedio": 3714,
+   "tasa": 0.028,
+   "vistas_mediana": 4766,
+   "reels": 15,
+   "balanza": {
+    "pos": 11,
+    "neu": 112,
+    "neg": 39,
+    "total": 162
+   },
+   "muestra_pequena": false,
+   "temas_neg": [
+    [
+     "problema con un envío",
+     23
+    ],
+    [
+     "confianza y seguridad",
+     5
+    ],
+    [
+     "app y experiencia",
+     3
+    ]
+   ],
+   "temas_pos": [
+    [
+     "confianza y seguridad",
+     1
+    ],
+    [
+     "app y experiencia",
+     1
+    ]
+   ],
+   "ejemplo_neg": "Your interac transactions have not gone through in 48hours now and you been holding my funds and that of others, delaying payment on recipients side. This is ridiculous and unacceptable, to say the least!",
+   "ejemplo_pos": "No reason to transfer money overseas, but i absolutely love this commercial, 😂😂😂",
+   "mejor": {
+    "codigo": "DfYVUsyzco9",
+    "fecha": "2026-11-06",
+    "interaccion": 61379,
+    "vistas": 1708845,
+    "texto": "Excited to announce the new global partnership with Jasprit Bumrah 🤝 Remitly. Go behind the scenes of our new ad launching soon…\n\n#MoneyTransfers #DeliverYourWa"
+   }
+  }
+ ],
+ "hallazgos": [
+  {
+   "titulo": "SendWave tiene la conversación más limpia del grupo.",
+   "texto": "Solo el 3 % de los comentarios de SendWave Latam y el 1 % de SendWave Brasil son negativos. En Wise Brasil son el 35 %, en Remitly el 24 % y en Western Union el 23 %."
+  },
+  {
+   "titulo": "La gente se queja de lo mismo en la competencia: plata que no llega.",
+   "texto": "En Wise Brasil, Remitly y Western Union el tema negativo número uno es un problema con un envío: dinero retenido, verificaciones que se repiten y demoras de días. Es el espacio para que SendWave hable de rapidez y confianza."
+  },
+  {
+   "titulo": "Taptap Send es el rival directo en Brasil, y hoy va adelante.",
+   "texto": "Tiene los mismos seguidores que SendWave Brasil (39 mil), pero su publicación típica logra 7 veces más interacción (193 frente a 26) y su reel típico 6,6 veces más vistas (8.680 frente a 1.305). Su punto débil: 14 quejas porque la app se cae o queda en mantenimiento."
+  },
+  {
+   "titulo": "SendWave Latam lidera en volumen y en vistas.",
+   "texto": "Publicó 63 piezas en noviembre, más que cualquier competidor, y su reel típico llega a 10 mil vistas, el más alto del grupo. Su tasa de interacción (0,05 %) es baja para su tamaño: hay espacio para piezas que inviten a comentar."
+  },
+  {
+   "titulo": "Las cuentas globales tienen mucho público y poca interacción.",
+   "texto": "Western Union, Remitly y MoneyGram suman 750 mil seguidores, pero su publicación típica no pasa de 73 interacciones. Su tamaño no se traduce en conversación."
+  },
+  {
+   "titulo": "El precio está en la conversación.",
+   "texto": "En SendWave Brasil, el único comentario que compara marcas dice que Taptap Send paga más. Vale la pena mostrar el tipo de cambio de SendWave frente al de Taptap Send en Brasil."
+  }
+ ],
+ "hallazgos_en": [
+  {
+   "titulo": "SendWave has the cleanest conversation in the group.",
+   "texto": "Only 3% of SendWave Latam comments and 1% of SendWave Brasil comments are negative. Wise Brasil has 35%, Remitly 24% and Western Union 23%."
+  },
+  {
+   "titulo": "Competitors' customers complain about the same thing: money that doesn't arrive.",
+   "texto": "At Wise Brasil, Remitly and Western Union the top negative topic is a problem with a transfer: held funds, repeated verifications and delays of several days. This is the space for SendWave to talk about speed and trust."
+  },
+  {
+   "titulo": "Taptap Send is the direct rival in Brazil, and it is ahead today.",
+   "texto": "It has the same followers as SendWave Brasil (39K), but its typical post gets 7 times more interactions (193 vs 26) and its typical reel 6.6 times more views (8,680 vs 1,305). Its weak spot: 14 complaints because the app goes down or is under maintenance."
+  },
+  {
+   "titulo": "SendWave Latam leads in volume and views.",
+   "texto": "It published 63 posts in November, more than any competitor, and its typical reel reaches 10K views, the highest in the group. Its engagement rate (0.05%) is low for its size: there is room for posts that invite comments."
+  },
+  {
+   "titulo": "Global accounts have a large audience and little interaction.",
+   "texto": "Western Union, Remitly and MoneyGram add up to 750K followers, but their typical post gets no more than 73 interactions. Their size does not turn into conversation."
+  },
+  {
+   "titulo": "Price is part of the conversation.",
+   "texto": "On SendWave Brasil, the only comment comparing brands says Taptap Send pays more. It is worth showing SendWave's exchange rate against Taptap Send's in Brazil."
+  }
+ ]
+}
