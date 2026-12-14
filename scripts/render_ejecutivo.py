@@ -15,23 +15,23 @@ E = html.escape
 W, H = 1600, 900
 UI = {
     "es": dict(conf="Confidencial para SendWave", mas="Para más información", res="Resultados", vs="frente al mes anterior",
-               seg="Seguidores al 14 dic", prop="Publicaciones propias (todas, incluye atípicas)", col="Colaboraciones con creadores",
-               meta="Meta de diciembre", porconf="Por confirmar", meta_d="seguidores al 31 de diciembre", hoy="Seguidores al 14 dic",
+               seg="Seguidores al 9 dic", prop="Publicaciones propias (todas, incluye atípicas)", col="Colaboraciones con creadores",
+               meta="Meta de diciembre", porconf="Por confirmar", meta_d="seguidores al 31 de diciembre", hoy="Seguidores al 9 dic",
                faltan="Faltan", nec="Ritmo necesario", ritmo="Ritmo de noviembre", hz="Hallazgos", bien="Lo que funcionó", frena="Lo que frena",
                mp="Mejores y peores", mpr="Publicaciones propias", mejores="Las 3 mejores publicaciones", peores="Las 3 peores publicaciones",
                inter="interacciones", plan="Plan de acción", plan_r="Diciembre y enero", acc="Acción", dato="Dato", cuando="Cuándo", mide="Cómo se mide",
-               comp="Competencia", val="Para validar", val_t="Lo que necesitamos confirmar", tapa="Noviembre en {n}: qué pasó y qué hacemos",
+               comp="Competencia", val="Para validar", val_t="Lo que necesitamos confirmar", tapa="{n}: qué pasó y qué hacemos",
                periodo="1 al 30 de noviembre de 2026", interacc="Interacciones = me gusta + comentarios.",
                comp_t="SendWave frente a su competencia en noviembre", cnota="Perfiles públicos, noviembre", cta="Cuenta", cseg="Seguidores", cpub="Publicaciones",
                cint="Interacción típica", ctasa="Tasa", cvis="Vistas típicas por reel",
                ctnota="Perfiles leídos el {f}. Para comparar igual contra igual, incluye todo lo publicado en cada perfil, también colaboraciones."),
     "en": dict(conf="Confidential for SendWave", mas="For more information", res="Results", vs="versus the previous month",
-               seg="Followers on Dec 14", prop="Own posts (all, including outliers)", col="Creator collaborations",
-               meta="December goal", porconf="To be confirmed", meta_d="followers by December 31", hoy="Followers on Dec 14",
+               seg="Followers on Dec 9", prop="Own posts (all, including outliers)", col="Creator collaborations",
+               meta="December goal", porconf="To be confirmed", meta_d="followers by December 31", hoy="Followers on Dec 9",
                faltan="Remaining", nec="Required pace", ritmo="November pace", hz="Findings", bien="What worked", frena="What holds it back",
                mp="Best and worst", mpr="Own posts", mejores="Top 3 posts", peores="Bottom 3 posts",
                inter="interactions", plan="Action plan", plan_r="December and January", acc="Action", dato="Data point", cuando="When", mide="How it is measured",
-               comp="Competitors", val="To validate", val_t="What we need to confirm", tapa="November in {n}: what happened and what we do",
+               comp="Competitors", val="To validate", val_t="What we need to confirm", tapa="{n}: what happened and what we do",
                periodo="November 1 to 30, 2026", interacc="Interactions = likes + comments.",
                comp_t="SendWave versus its competitors in November", cnota="Public profiles, November", cta="Account", cseg="Followers", cpub="Posts",
                cint="Typical engagement", ctasa="Rate", cvis="Typical views per reel",
@@ -92,6 +92,7 @@ h1.sm{font-size:48px}
 .vi{display:flex;flex-direction:column;gap:4px;align-items:flex-end} .vi .hims img{width:84px;height:84px} .vn{font-size:14px;color:#7a7570;max-width:270px;text-align:right}
 table.ct{font-size:18px} table.ct td,table.ct th{padding:9px 14px} table.ct .r{text-align:right} table.ct tr.sw td{background:#fffbd6} table.ct td span{color:#6f6a63;font-size:15px}
 ul.chz{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px;font-size:18px;line-height:1.35} ul.chz b{color:#3C0F19}
+.res{font-size:19px} .nota.vent{font-size:15px;color:#6f6a63;border-top:1px solid #ECE6DA;padding-top:8px}
 .txt{font-size:26px;line-height:1.5;color:#333;margin:0}
 .val{border:3px dashed #FFEC00;background:#fffbe0;border-radius:16px;padding:24px 28px;font-size:26px;line-height:1.5}
 """ % (W, H, W, H)
@@ -126,10 +127,10 @@ def deck(d: dict, lang: str, link: str) -> str:
     k = c["kpis"]
     fila = lambda xs: "".join(f'<div class="k"><small>{E(a)}</small><b>{b}</b><span class="{cl}">{E(dl)}</span></div>' for a, b, dl, cl in xs)
     out = [f'<section class="s cover"><div class="eb">SendWave · Datalítica</div><div><h1>{E(t["tapa"].format(n=c["nombre"]))}</h1>'
-           f'<p>{E(c["handle"])} · {t["periodo"]}</p></div><a class="band" href="{E(link)}">{t["mas"]}: sendwave.datalitica.com.co/2026-11/</a></section>']
+           f'<p>{E(c["handle"])} · {E(c.get("periodo") or t["periodo"])}</p></div><a class="band" href="{E(link)}">{t["mas"]}: sendwave.datalitica.com.co/2026-11/</a></section>']
     out.append(sl(f'1 · {t["res"]}', t["vs"], f'<h1>{E(c["titulos"][0])}</h1><div class="kg"><div class="ks"><small>{t["seg"]}</small><b>{k["seg"][0]}</b><span>{E(k["seg"][1])}</span></div>'
-                  f'<div class="grp"><span class="lab">{t["prop"]}</span><div class="k3">{fila(k["propias"])}</div><span class="lab">{t["col"]}</span><div class="k3">{fila(k["colab"])}</div></div></div>'
-                  f'<p class="res">{E(c["resumen"])}</p>'))
+                  f'<div class="grp"><span class="lab">{E(k.get("lab1", t["prop"]))}</span><div class="k3">{fila(k["propias"])}</div><span class="lab">{E(k.get("lab2", t["col"]))}</span><div class="k3">{fila(k.get("reels") or k["colab"])}</div></div></div>'
+                  f'<p class="res">{E(c["resumen"])}</p>' + (f'<p class="nota vent">{E(c["nota_ventana"])}</p>' if c.get("nota_ventana") else "")))
     n = 2
     if c.get("meta"):
         m = c["meta"]
