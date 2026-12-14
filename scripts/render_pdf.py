@@ -52,6 +52,9 @@ def _open(page, url):
 
 
 SITIO = "https://sendwave.datalitica.com.co"
+CLIENTE = "sendwave"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_ejecutivo  # noqa: E402
 ANCHO, MARGEN = 1400, 40
 
 # Kevin, 7-dic-2026: el PDF debe verse IGUAL a la web, como un print (el contrato pide enviar el PDF).
@@ -124,6 +127,11 @@ def render(periods):
                 url, link = f"{BASE}/{per}/{q}", f"{SITIO}/{per}/{q}"
                 pie = (["For more information, visit", "Page", "of"] if lang == "en"
                        else ["Para más información, visite", "Página", "de"])
+                out = Path(per) / f"reporte-{acc}{'-en' if lang == 'en' else ''}.pdf"
+                # Kevin, 14-dic-2026: si la cuenta tiene informe ejecutivo para el período, el PDF es SOLO la presentación
+                if render_ejecutivo.pdf(browser, BASE, CLIENTE, per, acc, lang, link, out):
+                    print(f"  ✓ {out} ({out.stat().st_size // 1024} KB, presentación ejecutiva)")
+                    continue
                 print(f"→ Renderizando {url}")
                 page = browser.new_page(viewport={"width": ANCHO, "height": 1000}, device_scale_factor=1.5)
                 page.emulate_media(media="screen")

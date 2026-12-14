@@ -65,6 +65,9 @@
 # Competencia (benchmark sin Apify, 7-dic-2026)
 !/benchmark/
 !/benchmark/**
+# Informe ejecutivo (presentación del botón PDF, 14-dic-2026)
+!/ejecutivo/
+!/ejecutivo/**
 
 # -------------------------------------------------------------
 # Configuración no sensible

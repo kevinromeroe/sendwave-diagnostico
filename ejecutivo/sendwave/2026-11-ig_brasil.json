@@ -1,0 +1,680 @@
+{
+ "es": {
+  "nombre": "Brasil",
+  "handle": "@sendwaveappbrasil",
+  "kpis": {
+   "seg": [
+    "39.203",
+    "▲ +181 desde el 29 oct (39.022)"
+   ],
+   "propias": [
+    [
+     "Publicaciones",
+     "13",
+     "▲ +2 vs oct (11)",
+     "up"
+    ],
+    [
+     "Engagement total",
+     "198",
+     "▼ −3.006 vs oct (3.204)",
+     "down"
+    ],
+    [
+     "Eng. por publicación",
+     "15,2",
+     "▼ −276,1 vs oct (291,3)",
+     "down"
+    ]
+   ],
+   "colab": [
+    [
+     "Publicaciones",
+     "9",
+     "▼ −3 vs oct (12)",
+     "down"
+    ],
+    [
+     "Engagement total",
+     "4.907",
+     "▼ −4.311 vs oct (9.218)",
+     "down"
+    ],
+    [
+     "Eng. por publicación",
+     "545,2",
+     "▼ −222,9 vs oct (768,2)",
+     "down"
+    ]
+   ]
+  },
+  "resumen": "Brasil casi no crece: al 14 de diciembre tiene 39.203 seguidores, 181 más que el 29 de octubre. Sus publicaciones propias pasaron de 11 a 13, pero su engagement cayó de 3.204 a 198 (octubre tuvo una publicación atípica de unas 2.460 interacciones). Las colaboraciones bajaron de 12 a 9 y su engagement de 9.218 a 4.907. Lo que mejor funcionó fue la identidad: el reel de Viva LATAM del 11 de noviembre llegó a 4.308 vistas.",
+  "meta": null,
+  "titulos": [
+   "Casi sin crecimiento y con menos interacción",
+   "El reel y la identidad brasileña conectan",
+   "Mucha promoción en carrusel y audiencia que no envía",
+   "Identidad arriba, recordatorios de promoción abajo"
+  ],
+  "bien": [
+   "Reel de Viva LATAM: 4.308 vistas.",
+   "Reel: 23,2 frente a 6,0 el carrusel.",
+   "Viva LATAM: los comentarios positivos del mes."
+  ],
+  "frena": [
+   "Seguidores casi quietos: +181 desde el 29 de octubre, y bajando desde el 2 de noviembre.",
+   "8 de 13 piezas fueron de promoción, con una mediana de 9 interacciones.",
+   "El 81,3 % de la audiencia vive en Brasil, donde se recibe el dinero."
+  ],
+  "mp_nota": "Las 3 mejores son reels de identidad (Viva LATAM y vida brasileña); las 3 peores, recordatorios de promoción en carrusel o foto.",
+  "mejores": [
+   {
+    "codigo": "DfnNG1ChnvJ",
+    "cuando": "11 nov · Reel",
+    "texto": "VIVA LATAM! Sua cultura merece ser celebrada",
+    "interacciones": "47",
+    "extra": "4.308 vistas",
+    "imagen": "/assets/thumbs/ig_brasil-d35a3493df91.jpg"
+   },
+   {
+    "codigo": "DfVKiDNB5f-",
+    "cuando": "4 nov · Reel",
+    "texto": "Quer ganhar sua camiseta exclusiva Viva LATAM?",
+    "interacciones": "29",
+    "extra": "507 vistas",
+    "imagen": "/assets/thumbs/ig_brasil-65d680f786c6.jpg"
+   },
+   {
+    "codigo": "Dfzs8thPICy",
+    "cuando": "16 nov · Reel",
+    "texto": "Vivendo no modo BR",
+    "interacciones": "24",
+    "extra": "833 vistas",
+    "imagen": "/assets/thumbs/ig_brasil-520c147880ac.jpg"
+   }
+  ],
+  "peores": [
+   {
+    "codigo": "DgLSBEHj4Pf",
+    "cuando": "25 nov · Carrusel",
+    "texto": "Seu código está esperando",
+    "interacciones": "5",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-9f715f4a7c2b.jpg"
+   },
+   {
+    "codigo": "DgNg8IKoLMm",
+    "cuando": "26 nov · Carrusel",
+    "texto": "Dia de Ação de Graças",
+    "interacciones": "5",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-6bf95be049c5.jpg"
+   },
+   {
+    "codigo": "DgSoNP-vdkS",
+    "cuando": "28 nov · Foto",
+    "texto": "Último dia para completar 3 indicações",
+    "interacciones": "6",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-61eeb5452362.jpg"
+   }
+  ],
+  "plan": [
+   [
+    "Línea propia para Brasil (no traducida)",
+    "+150 seguidores en el mes",
+    "Dic–Ene",
+    "Seguidores por semana"
+   ],
+   [
+    "Reel por defecto",
+    "Reel 23,2 frente a carrusel 6,0",
+    "Dic",
+    "% de piezas en reel (nov: 46 %)"
+   ],
+   [
+    "Identidad brasileña y Viva LATAM",
+    "Reel del 11 nov: 4.308 vistas",
+    "Dic–Ene",
+    "Vistas por reel"
+   ],
+   [
+    "Hablarle a quien recibe y a quien envía",
+    "81,3 % en Brasil; 10,4 % en EE. UU. y Portugal",
+    "Ene",
+    "Interacción por tipo de pieza"
+   ],
+   [
+    "Menos promoción, y en reel",
+    "8 de 13 piezas, mediana 9",
+    "Dic",
+    "Interacción de promociones"
+   ],
+   [
+    "Mostrar el tipo de cambio frente a Taptap Send",
+    "Comentario: «TapTap always pays more»",
+    "Ene",
+    "Comentarios sobre precio"
+   ]
+  ],
+  "comp": "Frente a Taptap Send Brasil, Félix Brasil, Wise Brasil y Western Union Brasil, SendWave Brasil va atrás en alcance: Taptap Send tiene los mismos 39 mil seguidores, publicó casi el doble y su publicación típica logra 7 veces más interacción. Wise Brasil tiene alcance, pero 35 % de quejas por dinero retenido. SendWave Brasil tiene la conversación más limpia del grupo.",
+  "validar": "Piezas con pauta · si Brasil tendrá meta de seguidores en enero · creadores de comunidad para enero.",
+  "bien_imagenes": [
+   [
+    {
+     "codigo": "DfnNG1ChnvJ",
+     "imagen": "/assets/thumbs/ig_brasil-d35a3493df91.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "Dfzs8thPICy",
+     "imagen": "/assets/thumbs/ig_brasil-520c147880ac.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DfVKiDNB5f-",
+     "imagen": "/assets/thumbs/ig_brasil-65d680f786c6.jpg"
+    }
+   ]
+  ],
+  "frena_visual": [
+   {
+    "titulo": "Seguidores de Brasil, 28 oct al 14 dic",
+    "serie": [
+     [
+      "28 oct",
+      39031
+     ],
+     [
+      "2 nov",
+      39304
+     ],
+     [
+      "13 nov",
+      39250
+     ],
+     [
+      "18 nov",
+      39274
+     ],
+     [
+      "25 nov",
+      39240
+     ],
+     [
+      "30 nov",
+      39207
+     ],
+     [
+      "3 dic",
+      39182
+     ],
+     [
+      "9 dic",
+      39265
+     ],
+     [
+      "14 dic",
+      39203
+     ]
+    ]
+   },
+   {
+    "titulo": "Piezas por tipo de contenido",
+    "barras": [
+     [
+      "Promoción",
+      8,
+      "8",
+      1
+     ],
+     [
+      "Alianza",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Tendencia",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Producto",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Estacional",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Interacción",
+      1,
+      "1",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgLSBEHj4Pf",
+      "imagen": "/assets/thumbs/ig_brasil-9f715f4a7c2b.jpg"
+     },
+     {
+      "codigo": "DgSoNP-vdkS",
+      "imagen": "/assets/thumbs/ig_brasil-61eeb5452362.jpg"
+     },
+     {
+      "codigo": "Dfc7CuJucE6",
+      "imagen": "/assets/thumbs/ig_brasil-9db2e276862d.jpg"
+     }
+    ],
+    "img_nota": "Promociones con menos interacción: 5, 6 y 8"
+   },
+   {
+    "titulo": "Seguidores por país (exportación de noviembre)",
+    "barras": [
+     [
+      "Brasil",
+      81.3,
+      "81,3 %",
+      1
+     ],
+     [
+      "Estados Unidos",
+      5.5,
+      "5,5 %",
+      0
+     ],
+     [
+      "Portugal",
+      4.9,
+      "4,9 %",
+      0
+     ],
+     [
+      "España",
+      1.2,
+      "1,2 %",
+      0
+     ],
+     [
+      "Francia",
+      1.1,
+      "1,1 %",
+      0
+     ],
+     [
+      "Alemania",
+      0.9,
+      "0,9 %",
+      0
+     ]
+    ]
+   }
+  ],
+  "comp_hz": [
+   {
+    "titulo": "Taptap Send es el rival directo, y hoy va adelante.",
+    "texto": "Tiene los mismos seguidores que SendWave Brasil (39 mil), pero publicó casi el doble (39 piezas frente a 22), su publicación típica logra 7 veces más interacción (193 frente a 26) y su reel típico 6,6 veces más vistas (8.680 frente a 1.305). Su punto débil: 14 quejas porque la app se cae o queda en mantenimiento."
+   },
+   {
+    "titulo": "Wise Brasil tiene alcance, pero una conversación muy negativa.",
+    "texto": "Con solo 13 publicaciones, su reel típico llega a 6.735 vistas, 5 veces el de SendWave Brasil. Pero el 35 % de sus comentarios son quejas: dinero retenido, verificaciones y cuentas bloqueadas. Es el espacio para que SendWave hable de rapidez y confianza."
+   },
+   {
+    "titulo": "Western Union Brasil casi no está activo.",
+    "texto": "Con 9 mil seguidores, publicó una sola pieza en noviembre."
+   },
+   {
+    "titulo": "El precio está en la conversación.",
+    "texto": "El único comentario que compara marcas en SendWave Brasil dice que Taptap Send paga más. Vale la pena mostrar el tipo de cambio de SendWave frente al de Taptap Send."
+   }
+  ]
+ },
+ "en": {
+  "nombre": "Brasil",
+  "handle": "@sendwaveappbrasil",
+  "kpis": {
+   "seg": [
+    "39,203",
+    "▲ +181 since Oct 29 (39,022)"
+   ],
+   "propias": [
+    [
+     "Posts",
+     "13",
+     "▲ +2 vs Oct (11)",
+     "up"
+    ],
+    [
+     "Total engagement",
+     "198",
+     "▼ −3,006 vs Oct (3,204)",
+     "down"
+    ],
+    [
+     "Eng. per post",
+     "15.2",
+     "▼ −276.1 vs Oct (291.3)",
+     "down"
+    ]
+   ],
+   "colab": [
+    [
+     "Posts",
+     "9",
+     "▼ −3 vs Oct (12)",
+     "down"
+    ],
+    [
+     "Total engagement",
+     "4,907",
+     "▼ −4,311 vs Oct (9,218)",
+     "down"
+    ],
+    [
+     "Eng. per post",
+     "545.2",
+     "▼ −222.9 vs Oct (768.2)",
+     "down"
+    ]
+   ]
+  },
+  "resumen": "Brasil is barely growing: on December 14 it has 39,203 followers, 181 more than on October 29. Its own posts went from 11 to 13, but their engagement fell from 3,204 to 198 (October had an outlier post with about 2,460 interactions). Collaborations went down from 12 to 9 and their engagement from 9,218 to 4,907. What worked best was identity: the Viva LATAM reel of November 11 reached 4,308 views.",
+  "meta": null,
+  "titulos": [
+   "Almost no growth and less interaction",
+   "Reels and Brazilian identity connect",
+   "Lots of promos in carousels and an audience that doesn't send",
+   "Identity on top, promo reminders at the bottom"
+  ],
+  "bien": [
+   "Viva LATAM reel: 4,308 views.",
+   "Reels: 23.2 vs 6.0 for carousels.",
+   "Viva LATAM: the positive comments of the month."
+  ],
+  "frena": [
+   "Followers almost flat: +181 since Oct 29, and declining since Nov 2.",
+   "8 of 13 posts were promotions, with a median of 9 interactions.",
+   "81.3% of the audience lives in Brazil, where money is received."
+  ],
+  "mp_nota": "The top 3 are identity reels (Viva LATAM and Brazilian life); the bottom 3, promo reminders as carousel or photo.",
+  "mejores": [
+   {
+    "codigo": "DfnNG1ChnvJ",
+    "cuando": "Nov 11 · Reel",
+    "texto": "VIVA LATAM! Your culture deserves to be celebrated",
+    "interacciones": "47",
+    "extra": "4.308 views",
+    "imagen": "/assets/thumbs/ig_brasil-d35a3493df91.jpg"
+   },
+   {
+    "codigo": "DfVKiDNB5f-",
+    "cuando": "Nov 4 · Reel",
+    "texto": "Want to win your exclusive Viva LATAM T-shirt?",
+    "interacciones": "29",
+    "extra": "507 views",
+    "imagen": "/assets/thumbs/ig_brasil-65d680f786c6.jpg"
+   },
+   {
+    "codigo": "Dfzs8thPICy",
+    "cuando": "Nov 16 · Reel",
+    "texto": "Living in BR mode",
+    "interacciones": "24",
+    "extra": "833 views",
+    "imagen": "/assets/thumbs/ig_brasil-520c147880ac.jpg"
+   }
+  ],
+  "peores": [
+   {
+    "codigo": "DgLSBEHj4Pf",
+    "cuando": "Nov 25 · Carousel",
+    "texto": "Your code is waiting",
+    "interacciones": "5",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-9f715f4a7c2b.jpg"
+   },
+   {
+    "codigo": "DgNg8IKoLMm",
+    "cuando": "Nov 26 · Carousel",
+    "texto": "Thanksgiving",
+    "interacciones": "5",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-6bf95be049c5.jpg"
+   },
+   {
+    "codigo": "DgSoNP-vdkS",
+    "cuando": "Nov 28 · Photo",
+    "texto": "Last day to complete 3 referrals",
+    "interacciones": "6",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_brasil-61eeb5452362.jpg"
+   }
+  ],
+  "plan": [
+   [
+    "Brazil's own content line (not translated)",
+    "+150 followers in the month",
+    "Dec–Jan",
+    "Followers per week"
+   ],
+   [
+    "Reels by default",
+    "Reel 23.2 vs carousel 6.0",
+    "Dec",
+    "% of posts as reels (Nov: 46%)"
+   ],
+   [
+    "Brazilian identity and Viva LATAM",
+    "Nov 11 reel: 4,308 views",
+    "Dec–Jan",
+    "Views per reel"
+   ],
+   [
+    "Speak to those who receive and those who send",
+    "81.3% in Brazil; 10.4% in the US and Portugal",
+    "Jan",
+    "Engagement by post type"
+   ],
+   [
+    "Fewer promos, and as reels",
+    "8 of 13 posts, median 9",
+    "Dec",
+    "Promo engagement"
+   ],
+   [
+    "Show the exchange rate vs Taptap Send",
+    "Comment: “TapTap always pays more”",
+    "Jan",
+    "Comments about price"
+   ]
+  ],
+  "comp": "Against Taptap Send Brasil, Félix Brasil, Wise Brasil and Western Union Brasil, SendWave Brasil is behind in reach: Taptap Send has the same 39K followers, posted almost twice as much and its typical post gets 7 times more engagement. Wise Brasil has reach, but 35% of complaints about held funds. SendWave Brasil has the cleanest conversation in the group.",
+  "validar": "Paid posts · whether Brasil will have a follower goal in January · community creators for January.",
+  "bien_imagenes": [
+   [
+    {
+     "codigo": "DfnNG1ChnvJ",
+     "imagen": "/assets/thumbs/ig_brasil-d35a3493df91.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "Dfzs8thPICy",
+     "imagen": "/assets/thumbs/ig_brasil-520c147880ac.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DfVKiDNB5f-",
+     "imagen": "/assets/thumbs/ig_brasil-65d680f786c6.jpg"
+    }
+   ]
+  ],
+  "frena_visual": [
+   {
+    "titulo": "Brasil followers, Oct 28 to Dec 14",
+    "serie": [
+     [
+      "Oct 28",
+      39031
+     ],
+     [
+      "Nov 2",
+      39304
+     ],
+     [
+      "Nov 13",
+      39250
+     ],
+     [
+      "Nov 18",
+      39274
+     ],
+     [
+      "Nov 25",
+      39240
+     ],
+     [
+      "Nov 30",
+      39207
+     ],
+     [
+      "Dec 3",
+      39182
+     ],
+     [
+      "Dec 9",
+      39265
+     ],
+     [
+      "Dec 14",
+      39203
+     ]
+    ]
+   },
+   {
+    "titulo": "Posts by content type",
+    "barras": [
+     [
+      "Promotion",
+      8,
+      "8",
+      1
+     ],
+     [
+      "Partnership",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Trend",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Product",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Seasonal",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Interaction",
+      1,
+      "1",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgLSBEHj4Pf",
+      "imagen": "/assets/thumbs/ig_brasil-9f715f4a7c2b.jpg"
+     },
+     {
+      "codigo": "DgSoNP-vdkS",
+      "imagen": "/assets/thumbs/ig_brasil-61eeb5452362.jpg"
+     },
+     {
+      "codigo": "Dfc7CuJucE6",
+      "imagen": "/assets/thumbs/ig_brasil-9db2e276862d.jpg"
+     }
+    ],
+    "img_nota": "Lowest-engagement promotions: 5, 6 and 8"
+   },
+   {
+    "titulo": "Followers by country (November export)",
+    "barras": [
+     [
+      "Brazil",
+      81.3,
+      "81.3%",
+      1
+     ],
+     [
+      "United States",
+      5.5,
+      "5.5%",
+      0
+     ],
+     [
+      "Portugal",
+      4.9,
+      "4.9%",
+      0
+     ],
+     [
+      "Spain",
+      1.2,
+      "1.2%",
+      0
+     ],
+     [
+      "France",
+      1.1,
+      "1.1%",
+      0
+     ],
+     [
+      "Germany",
+      0.9,
+      "0.9%",
+      0
+     ]
+    ]
+   }
+  ],
+  "comp_hz": [
+   {
+    "titulo": "Taptap Send is the direct rival, and it is ahead today.",
+    "texto": "It has the same followers as SendWave Brasil (39K), but it posted almost twice as much (39 posts vs 22), its typical post gets 7 times more interactions (193 vs 26) and its typical reel 6.6 times more views (8,680 vs 1,305). Its weak spot: 14 complaints because the app goes down or is under maintenance."
+   },
+   {
+    "titulo": "Wise Brasil has reach, but a very negative conversation.",
+    "texto": "With only 13 posts, its typical reel reaches 6,735 views, 5 times SendWave Brasil's. But 35% of its comments are complaints: held funds, verifications and blocked accounts. This is the space for SendWave to talk about speed and trust."
+   },
+   {
+    "titulo": "Western Union Brasil is barely active.",
+    "texto": "With 9K followers, it published a single post in November."
+   },
+   {
+    "titulo": "Price is part of the conversation.",
+    "texto": "The only comment comparing brands on SendWave Brasil says Taptap Send pays more. It is worth showing SendWave's exchange rate against Taptap Send's."
+   }
+  ]
+ }
+}

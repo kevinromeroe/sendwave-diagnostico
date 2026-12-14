@@ -1,0 +1,676 @@
+{
+ "es": {
+  "nombre": "LATAM",
+  "handle": "@sendwaveapp_latam",
+  "kpis": {
+   "seg": [
+    "126.910",
+    "▲ +12.153 desde el 29 oct (114.757)"
+   ],
+   "propias": [
+    [
+     "Publicaciones",
+     "26",
+     "▲ +14 vs oct (12)",
+     "up"
+    ],
+    [
+     "Engagement total",
+     "2.102",
+     "▲ +1.658 vs oct (444)",
+     "up"
+    ],
+    [
+     "Eng. por publicación",
+     "80,8",
+     "▲ +43,8 vs oct (37,0)",
+     "up"
+    ]
+   ],
+   "colab": [
+    [
+     "Publicaciones",
+     "39",
+     "▲ +17 vs oct (22)",
+     "up"
+    ],
+    [
+     "Engagement total",
+     "1.076.539",
+     "▲ +514.285 vs oct (562.254)",
+     "up"
+    ],
+    [
+     "Eng. por publicación",
+     "27.603",
+     "▲ +2.046 vs oct (25.557)",
+     "up"
+    ]
+   ]
+  },
+  "resumen": "Al 14 de diciembre LATAM tiene 126.910 seguidores, 12.153 más que el 29 de octubre. Sus publicaciones propias pasaron de 12 a 26 y su engagement de 444 a 2.102, impulsado por 3 publicaciones de humor dominicano que sumaron 1.590 interacciones. Las colaboraciones con creadores pasaron de 22 a 39 y sumaron 1,08 millones de interacciones; la de @franknarra superó los 12,1 millones de vistas.",
+  "meta": {
+   "meta": "130.000",
+   "hoy": "126.910",
+   "pct": 97.6,
+   "faltan": "3.090",
+   "nec": "~182 por día (14 al 31 dic)",
+   "ritmo": "~238 por día (3 al 14 dic)"
+  },
+  "titulos": [
+   "Más seguidores, más piezas y más interacción",
+   "El contenido dominicano y el reel mueven la cuenta",
+   "Sorteos que no se entienden y producción amontonada",
+   "Humor dominicano arriba, recordatorios de promoción abajo"
+  ],
+  "bien": [
+   "Contenido dominicano: 3 atípicas, 1.590 interacciones.",
+   "Reel: el doble que la foto (29,6 frente a 15,8).",
+   "@franknarra: 41 veces su promedio."
+  ],
+  "frena": [
+   "Sorteos solo para EE. UU.: ahí vive el 18,4 % de los seguidores.",
+   "15 de 23 piezas típicas salieron en una sola semana (23 al 29 nov).",
+   "Pocas piezas en reel: 10 de 23, y el reel rinde el doble."
+  ],
+  "mp_nota": "Las 3 mejores son de humor y referencias dominicanas o de Navidad; las 3 peores, recordatorios de promoción en foto o carrusel.",
+  "mejores": [
+   {
+    "codigo": "DgRMdKvt0fj",
+    "cuando": "27 nov · Foto",
+    "texto": "Meme de la remesa, tono dominicano",
+    "interacciones": "1.087",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-c33e9a8dad37.jpg"
+   },
+   {
+    "codigo": "DgJQu_1tC2F",
+    "cuando": "24 nov · Foto",
+    "texto": "Concurso La Casa de Alofoke 3",
+    "interacciones": "306",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-75e85761187e.jpg"
+   },
+   {
+    "codigo": "DgYuBoqtqSF",
+    "cuando": "30 nov · Reel",
+    "texto": "«Querido Santa»",
+    "interacciones": "197",
+    "extra": "5.475 vistas",
+    "imagen": "/assets/thumbs/ig_latam-9b26511a57ec.jpg"
+   }
+  ],
+  "peores": [
+   {
+    "codigo": "DgQvBlWgs_B",
+    "cuando": "28 nov · Foto",
+    "texto": "Último día para completar 3 referidos",
+    "interacciones": "7",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-2f18ab81235a.jpg"
+   },
+   {
+    "codigo": "DgN_ujsH5yy",
+    "cuando": "26 nov · Carrusel",
+    "texto": "Thanksgiving: gracias por la familia",
+    "interacciones": "9",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-944d5882d704.jpg"
+   },
+   {
+    "codigo": "DgQvVPHgwwb",
+    "cuando": "27 nov · Foto",
+    "texto": "¿Quieres compartir tu código? Texto para referidos",
+    "interacciones": "11",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-d2dfaa071e84.jpg"
+   }
+  ],
+  "plan": [
+   [
+    "Sorteos con un solo camino y quién participa al inicio",
+    "Solo el 18,4 % vive en EE. UU.",
+    "Dic",
+    "Interacción del sorteo frente a la típica (22,3)"
+   ],
+   [
+    "Reel por defecto en sorteos y promociones",
+    "Reel 29,6 frente a foto 15,8",
+    "Dic",
+    "% de piezas en reel (nov: 43 %)"
+   ],
+   [
+    "Contenido dominicano en LATAM",
+    "Atípicas: 1.590 interacciones",
+    "Hasta 31 dic",
+    "Seguidores frente a la meta"
+   ],
+   [
+    "Probar martes 12:00 con piezas fuertes",
+    "Muestra pequeña: 12:00 = 33, martes = 50",
+    "Dic",
+    "Interacción por franja"
+   ],
+   [
+    "Repartir 3 a 4 piezas por semana",
+    "15 de 23 en una semana",
+    "Dic–Ene",
+    "Piezas por semana"
+   ],
+   [
+    "Repetir creadores que superan su promedio",
+    "@franknarra 41×",
+    "Ene",
+    "Pieza frente al promedio del creador"
+   ]
+  ],
+  "comp": "Frente a Taptap Send Latam, Félix, Western Union, MoneyGram y Remitly, SendWave Latam lidera en volumen (63 piezas, con colaboraciones) y en vistas por reel (10 mil). Taptap Send Latam logra la misma interacción típica con 7 veces menos seguidores. En la competencia la queja principal es plata que no llega: hay espacio para hablar de rapidez y confianza.",
+  "validar": "Meta de 130.000 en LATAM al 31 dic · meta de enero · piezas con pauta · código oficial de cada sorteo.",
+  "bien_imagenes": [
+   [
+    {
+     "codigo": "DgRMdKvt0fj",
+     "imagen": "/assets/thumbs/ig_latam-c33e9a8dad37.jpg"
+    },
+    {
+     "codigo": "DgJQu_1tC2F",
+     "imagen": "/assets/thumbs/ig_latam-75e85761187e.jpg"
+    },
+    {
+     "codigo": "DgYuBoqtqSF",
+     "imagen": "/assets/thumbs/ig_latam-9b26511a57ec.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DgNpBPUgMqT",
+     "imagen": "/assets/thumbs/ig_latam-788a0569205c.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DfiuxtGOxX4",
+     "imagen": "/assets/thumbs/ig_latam-5c295f443c79.jpg"
+    }
+   ]
+  ],
+  "frena_visual": [
+   {
+    "titulo": "Seguidores por país (exportación de noviembre)",
+    "barras": [
+     [
+      "Rep. Dominicana",
+      28.4,
+      "28,4 %",
+      0
+     ],
+     [
+      "Estados Unidos",
+      18.4,
+      "18,4 %",
+      1
+     ],
+     [
+      "México",
+      13.3,
+      "13,3 %",
+      0
+     ],
+     [
+      "Argentina",
+      6.6,
+      "6,6 %",
+      0
+     ],
+     [
+      "Colombia",
+      5.6,
+      "5,6 %",
+      0
+     ],
+     [
+      "Venezuela",
+      3.2,
+      "3,2 %",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgTaeX5Af0F",
+      "imagen": "/assets/thumbs/ig_latam-4d1452f552d7.jpg"
+     }
+    ],
+    "img_nota": "Sorteo Cero Drama, 28 nov: 17 interacciones"
+   },
+   {
+    "titulo": "Piezas típicas por semana",
+    "barras": [
+     [
+      "26 oct–1 nov",
+      1,
+      "1",
+      0
+     ],
+     [
+      "2–8 nov",
+      2,
+      "2",
+      0
+     ],
+     [
+      "9–15 nov",
+      0,
+      "0",
+      0
+     ],
+     [
+      "16–22 nov",
+      5,
+      "5",
+      0
+     ],
+     [
+      "23–29 nov",
+      15,
+      "15",
+      1
+     ]
+    ]
+   },
+   {
+    "titulo": "Interacción promedio por formato",
+    "barras": [
+     [
+      "Reel · 10 piezas",
+      29.6,
+      "29,6",
+      1
+     ],
+     [
+      "Carrusel · 4",
+      18.5,
+      "18,5",
+      0
+     ],
+     [
+      "Foto · 9",
+      15.8,
+      "15,8",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgQvBlWgs_B",
+      "imagen": "/assets/thumbs/ig_latam-2f18ab81235a.jpg"
+     },
+     {
+      "codigo": "DgN_ujsH5yy",
+      "imagen": "/assets/thumbs/ig_latam-944d5882d704.jpg"
+     },
+     {
+      "codigo": "DgQvVPHgwwb",
+      "imagen": "/assets/thumbs/ig_latam-d2dfaa071e84.jpg"
+     }
+    ],
+    "img_nota": "Las 3 peores: foto y carrusel"
+   }
+  ],
+  "comp_hz": [
+   {
+    "titulo": "SendWave Latam lidera en volumen y en vistas.",
+    "texto": "Publicó 63 piezas en noviembre (Félix: 53; Taptap Send Latam: 42) y su reel típico llega a 10 mil vistas, el más alto del grupo (Taptap Send Latam: 8.271; Western Union: 6.605)."
+   },
+   {
+    "titulo": "Taptap Send Latam saca más de su comunidad.",
+    "texto": "Con 17 mil seguidores, siete veces menos que SendWave Latam, logra la misma interacción típica por publicación (60 frente a 57). Su tasa es 0,36 %; la de SendWave Latam, 0,05 %. Hay espacio para piezas que inviten a comentar."
+   },
+   {
+    "titulo": "Tuvo el golpe viral del mes, pero es uno solo.",
+    "texto": "La colaboración con @franknarra sumó 1,1 millones de interacciones, 18 veces la mejor pieza de la competencia (Remitly, 61 mil)."
+   },
+   {
+    "titulo": "En la competencia la queja es plata que no llega y falta de confianza.",
+    "texto": "Félix acumula 39 quejas por problemas con envíos y 35 de confianza; Taptap Send Latam, 21 por fallas de la app y 18 por envíos; en Remitly y Western Union el tema negativo número uno también son los envíos. Es el espacio para que SendWave hable de rapidez y confianza."
+   }
+  ]
+ },
+ "en": {
+  "nombre": "LATAM",
+  "handle": "@sendwaveapp_latam",
+  "kpis": {
+   "seg": [
+    "126,910",
+    "▲ +12,153 since Oct 29 (114,757)"
+   ],
+   "propias": [
+    [
+     "Posts",
+     "26",
+     "▲ +14 vs Oct (12)",
+     "up"
+    ],
+    [
+     "Total engagement",
+     "2,102",
+     "▲ +1,658 vs Oct (444)",
+     "up"
+    ],
+    [
+     "Eng. per post",
+     "80.8",
+     "▲ +43.8 vs Oct (37.0)",
+     "up"
+    ]
+   ],
+   "colab": [
+    [
+     "Posts",
+     "39",
+     "▲ +17 vs Oct (22)",
+     "up"
+    ],
+    [
+     "Total engagement",
+     "1,076,539",
+     "▲ +514,285 vs Oct (562,254)",
+     "up"
+    ],
+    [
+     "Eng. per post",
+     "27,603",
+     "▲ +2,046 vs Oct (25,557)",
+     "up"
+    ]
+   ]
+  },
+  "resumen": "On December 14 LATAM has 126,910 followers, 12,153 more than on October 29. Its own posts went from 12 to 26 and their engagement from 444 to 2,102, driven by 3 Dominican humor posts that added up to 1,590 interactions. Creator collaborations went from 22 to 39 and added up to 1.08 million interactions; the @franknarra one passed 12.1 million views.",
+  "meta": {
+   "meta": "130,000",
+   "hoy": "126,910",
+   "pct": 97.6,
+   "faltan": "3,090",
+   "nec": "~182 per day (Dec 14–31)",
+   "ritmo": "~238 per day (Dec 3–14)"
+  },
+  "titulos": [
+   "More followers, more posts and more interaction",
+   "Dominican content and reels move the account",
+   "Giveaways people don't understand and crowded production",
+   "Dominican humor on top, promo reminders at the bottom"
+  ],
+  "bien": [
+   "Dominican content: 3 outliers, 1,590 interactions.",
+   "Reels: twice the photo (29.6 vs 15.8).",
+   "@franknarra: 41 times his average."
+  ],
+  "frena": [
+   "Giveaways only for the US: 18.4% of followers live there.",
+   "15 of 23 regular posts went out in a single week (Nov 23–29).",
+   "Few posts as reels: 10 of 23, and reels perform twice as well."
+  ],
+  "mp_nota": "The top 3 are Dominican humor or Christmas posts; the bottom 3, promo reminders as photo or carousel.",
+  "mejores": [
+   {
+    "codigo": "DgRMdKvt0fj",
+    "cuando": "Nov 27 · Photo",
+    "texto": "Remittance meme, Dominican tone",
+    "interacciones": "1.087",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-c33e9a8dad37.jpg"
+   },
+   {
+    "codigo": "DgJQu_1tC2F",
+    "cuando": "Nov 24 · Photo",
+    "texto": "La Casa de Alofoke 3 contest",
+    "interacciones": "306",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-75e85761187e.jpg"
+   },
+   {
+    "codigo": "DgYuBoqtqSF",
+    "cuando": "Nov 30 · Reel",
+    "texto": "“Dear Santa”",
+    "interacciones": "197",
+    "extra": "5.475 views",
+    "imagen": "/assets/thumbs/ig_latam-9b26511a57ec.jpg"
+   }
+  ],
+  "peores": [
+   {
+    "codigo": "DgQvBlWgs_B",
+    "cuando": "Nov 28 · Photo",
+    "texto": "Last day to complete 3 referrals",
+    "interacciones": "7",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-2f18ab81235a.jpg"
+   },
+   {
+    "codigo": "DgN_ujsH5yy",
+    "cuando": "Nov 26 · Carousel",
+    "texto": "Thanksgiving: thankful for family",
+    "interacciones": "9",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-944d5882d704.jpg"
+   },
+   {
+    "codigo": "DgQvVPHgwwb",
+    "cuando": "Nov 27 · Photo",
+    "texto": "Want to share your code? Referral text",
+    "interacciones": "11",
+    "extra": "",
+    "imagen": "/assets/thumbs/ig_latam-d2dfaa071e84.jpg"
+   }
+  ],
+  "plan": [
+   [
+    "Giveaways with a single path and who can enter up front",
+    "Only 18.4% live in the US",
+    "Dec",
+    "Giveaway engagement vs typical (22.3)"
+   ],
+   [
+    "Reels by default for giveaways and promotions",
+    "Reel 29.6 vs photo 15.8",
+    "Dec",
+    "% of posts as reels (Nov: 43%)"
+   ],
+   [
+    "Keep Dominican content in LATAM",
+    "Outliers: 1,590 interactions",
+    "Until Dec 31",
+    "Followers vs the goal"
+   ],
+   [
+    "Test Tuesday 12:00 with strong posts",
+    "Small sample: 12:00 = 33, Tuesday = 50",
+    "Dec",
+    "Engagement by time slot"
+   ],
+   [
+    "Spread 3 to 4 posts per week",
+    "15 of 23 in one week",
+    "Dec–Jan",
+    "Posts per week"
+   ],
+   [
+    "Repeat creators who beat their average",
+    "@franknarra 41×",
+    "Jan",
+    "Post vs creator's average"
+   ]
+  ],
+  "comp": "Against Taptap Send Latam, Félix, Western Union, MoneyGram and Remitly, SendWave Latam leads in volume (63 posts, with collaborations) and in views per reel (10K). Taptap Send Latam gets the same typical engagement with 7 times fewer followers. Competitors' main complaint is money that doesn't arrive: there is room to talk about speed and trust.",
+  "validar": "Goal of 130,000 in LATAM by Dec 31 · January goal · paid posts · official code for each giveaway.",
+  "bien_imagenes": [
+   [
+    {
+     "codigo": "DgRMdKvt0fj",
+     "imagen": "/assets/thumbs/ig_latam-c33e9a8dad37.jpg"
+    },
+    {
+     "codigo": "DgJQu_1tC2F",
+     "imagen": "/assets/thumbs/ig_latam-75e85761187e.jpg"
+    },
+    {
+     "codigo": "DgYuBoqtqSF",
+     "imagen": "/assets/thumbs/ig_latam-9b26511a57ec.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DgNpBPUgMqT",
+     "imagen": "/assets/thumbs/ig_latam-788a0569205c.jpg"
+    }
+   ],
+   [
+    {
+     "codigo": "DfiuxtGOxX4",
+     "imagen": "/assets/thumbs/ig_latam-5c295f443c79.jpg"
+    }
+   ]
+  ],
+  "frena_visual": [
+   {
+    "titulo": "Followers by country (November export)",
+    "barras": [
+     [
+      "Dominican Rep.",
+      28.4,
+      "28.4%",
+      0
+     ],
+     [
+      "United States",
+      18.4,
+      "18.4%",
+      1
+     ],
+     [
+      "Mexico",
+      13.3,
+      "13.3%",
+      0
+     ],
+     [
+      "Argentina",
+      6.6,
+      "6.6%",
+      0
+     ],
+     [
+      "Colombia",
+      5.6,
+      "5.6%",
+      0
+     ],
+     [
+      "Venezuela",
+      3.2,
+      "3.2%",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgTaeX5Af0F",
+      "imagen": "/assets/thumbs/ig_latam-4d1452f552d7.jpg"
+     }
+    ],
+    "img_nota": "Cero Drama giveaway, Nov 28: 17 interactions"
+   },
+   {
+    "titulo": "Regular posts per week",
+    "barras": [
+     [
+      "Oct 26–Nov 1",
+      1,
+      "1",
+      0
+     ],
+     [
+      "Nov 2–8",
+      2,
+      "2",
+      0
+     ],
+     [
+      "Nov 9–15",
+      0,
+      "0",
+      0
+     ],
+     [
+      "Nov 16–22",
+      5,
+      "5",
+      0
+     ],
+     [
+      "Nov 23–29",
+      15,
+      "15",
+      1
+     ]
+    ]
+   },
+   {
+    "titulo": "Average engagement by format",
+    "barras": [
+     [
+      "Reel · 10 posts",
+      29.6,
+      "29.6",
+      1
+     ],
+     [
+      "Carousel · 4",
+      18.5,
+      "18.5",
+      0
+     ],
+     [
+      "Photo · 9",
+      15.8,
+      "15.8",
+      0
+     ]
+    ],
+    "imagenes": [
+     {
+      "codigo": "DgQvBlWgs_B",
+      "imagen": "/assets/thumbs/ig_latam-2f18ab81235a.jpg"
+     },
+     {
+      "codigo": "DgN_ujsH5yy",
+      "imagen": "/assets/thumbs/ig_latam-944d5882d704.jpg"
+     },
+     {
+      "codigo": "DgQvVPHgwwb",
+      "imagen": "/assets/thumbs/ig_latam-d2dfaa071e84.jpg"
+     }
+    ],
+    "img_nota": "Bottom 3: photo and carousel"
+   }
+  ],
+  "comp_hz": [
+   {
+    "titulo": "SendWave Latam leads in volume and views.",
+    "texto": "It published 63 posts in November (Félix: 53; Taptap Send Latam: 42) and its typical reel reaches 10K views, the highest in the group (Taptap Send Latam: 8,271; Western Union: 6,605)."
+   },
+   {
+    "titulo": "Taptap Send Latam gets more out of its community.",
+    "texto": "With 17K followers, seven times fewer than SendWave Latam, it gets the same typical engagement per post (60 vs 57). Its rate is 0.36%; SendWave Latam's, 0.05%. There is room for posts that invite comments."
+   },
+   {
+    "titulo": "It had the viral hit of the month, but only one.",
+    "texto": "The collaboration with @franknarra added up to 1.1 million interactions, 18 times the competitors' best post (Remitly, 61K)."
+   },
+   {
+    "titulo": "Competitors' complaints: money that doesn't arrive and lack of trust.",
+    "texto": "Félix has 39 complaints about problems with transfers and 35 about trust; Taptap Send Latam, 21 about app failures and 18 about transfers; at Remitly and Western Union the top negative topic is also transfers. This is the space for SendWave to talk about speed and trust."
+   }
+  ]
+ }
+}
