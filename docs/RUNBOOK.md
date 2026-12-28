@@ -80,3 +80,22 @@ En el log del workflow, cada cuenta reporta `✓ N publicaciones en el período 
 | CLIENT_ID | `sendwave` |
 | Zona horaria | America/Bogota (UTC-5) |
 | Costo Apify estimado | diagnóstico: ~0,5–1 USD · mes: ~0,2 USD (tope de 0,60 USD por cuenta y corrida) |
+
+## TikTok: lector común sin Chrome (desde el 28-dic-2026)
+
+Decisión de Kevin (28-dic-2026): TikTok se lee con el **lector común de Datalítica** `~/ops/tiktok-ytdlp/tiktok_sin_sesion.py`
+(yt-dlp + JSON público del perfil; sin sesión, sin Chrome, sin Apify). Trae vistas, me gusta, comentarios, compartidos,
+guardados y seguidores. Lo que TikTok no entrega queda en `null` (nunca 0). Orden: **1)** lector común → **2)** Chrome sin
+sesión, solo en videos sueltos (el perfil da captcha) → **3)** Apify, solo si Kevin lo decide. Guía completa:
+`~/ops/tiktok-ytdlp/README.md`. Ya en producción en Comapan (`scripts/captura_optiplex.py`).
+
+```bash
+P=~/ops/tiktok-ytdlp/.venv/bin/python; L=~/ops/tiktok-ytdlp/tiktok_sin_sesion.py
+$P $L perfil <usuario_tiktok> --desde AAAA-MM-DD --salida /tmp/tt.json
+```
+
+**En este proyecto:** hoy no hay cuentas de TikTok. Si se agrega una (sección 5), usar el lector común con `perfil` en vez
+de copiar los actores de Apify de Comapan; el patrón está en `capturar_tt` de `scripts/captura_optiplex.py` de Comapan.
+- Última línea: `LEIDO <n>` o `FALLO: <motivo>`. Si da **429** (demasiadas consultas en la hora desde el OptiPlex),
+  esperar y reintentar más tarde; no insistir. Si falla por un cambio de TikTok: `.venv/bin/pip install -U "yt-dlp[default]"` en `~/ops/tiktok-ytdlp`.
+- Las vistas de más de 10 mil vienen redondeadas («12.9K»), igual que en Chrome.
